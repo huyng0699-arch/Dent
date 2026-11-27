@@ -168,6 +168,20 @@ Nhóm quanh chóp được vẽ khi ổ có nguồn hoạt động, cả trướ
 
 Các mục nguồn tra cứu được gỡ khỏi HTML. Nội dung hồ sơ và thuật ngữ được giữ. Nền sáng, hình răng/vi khuẩn cũ, nhãn tương phản và hình mở đầu là thay đổi trình bày; không tham gia bộ sinh số ngẫu nhiên.
 
+## Định vị, trình bày và kết quả trong 0.3.4.11
+
+R46 là răng cối lớn thứ nhất hàm dưới phải theo FDI. Trong cảnh khuôn mặt nhìn đối diện, phải của bệnh nhân nằm bên trái màn hình và răng được chọn ở cung dưới. Lát cắt tiếp theo nhìn từ phía má hàm dưới phải; thứ tự hiển thị là R47–R46–R45 từ trái sang phải màn hình. Vị trí nội bộ trong mã giữ ký hiệu 5/6/7; nhãn hiển thị và dữ liệu xuất dùng R45/R46/R47. Chân ở phía R45 là chân gần, chân phía R47 là chân xa. Giải phẫu chọn cho minh họa là R45 một chân, R46 hai chân và R47 hai chân; không quy số chân này thành quy tắc cho mọi cá thể. Đối chiếu FDI: [NSW Health, mục Charting and Tooth Identification](https://www.health.nsw.gov.au/policies/manuals/Documents/pmm-a275-a279.pdf).
+
+Mở đầu là hình vector bé gái không tên. Camera tiến đến miệng, vùng R46 đã đánh dấu trên cung dưới, chuyển sang lát cắt toàn cảnh rồi đến bề mặt. Chuyển cảnh dùng đồng hồ giao diện, không làm diễn tiến bệnh chạy trước. Người dùng sau đó có thể xem hoặc bỏ qua tour khoanh sáng từng điều khiển. Tour giữ riêng trạng thái tạm dừng người dùng.
+
+Canvas dùng chiều cao logic cố định và chiều rộng theo tỷ lệ vùng hiển thị. Kích thước cửa sổ chỉ thay đổi phép chiếu và camera, không thay đổi nguồn nhiễm hay bộ sinh số ngẫu nhiên. Các phép chiếu, kéo hình, điểm chạm nhãn và vùng chạm răng đã cùng đổi sang hướng nhìn từ phía má. Phần trăm dùng đường viền chữ mảnh để giữ sắc độ nhẹ trên nền men/ngà.
+
+Các điểm kết quan sát gồm khu trú kéo dài, nhánh nang, áp xe khu trú, có đường dẫn lưu, lan rộng, biểu hiện toàn thân và hồi phục. Kết quả là ảnh chụp trạng thái của thuật toán, không phải tiên lượng lâm sàng. Một nhánh đã được xem chỉ được tự mở kết quả một lần trong lượt; người dùng có thể tiếp tục quan sát hoặc can thiệp. Các mốc tuổi mô hình phục vụ nhịp trình bày, không phải thời gian phát bệnh thực tế.
+
+Trạng thái hồi phục chỉ được trình bày khi nguồn nội nha và nguồn quanh chóp liên quan đã giảm dưới ngưỡng mô hình, cả hai chóp đạt trạng thái repaired và không còn nguồn nha chu thông thương chưa xử lý. Nếu quanh chóp đã hồi phục nhưng còn bệnh nha chu độc lập không thông thương, kết quả ghi riêng tình trạng đó và vẫn cho phép chăm sóc nha chu. Kết quả dẫn lưu giữ nút xử lý nguồn; không gọi giảm mủ là hết nhiễm khuẩn.
+
+Lượt mới tạo mã khởi tạo mới và xóa trạng thái kết quả đã xem. Nút tiếp tục giữ nguyên tình huống. Nội dung mô hình, ma trận, bám dính và các hệ số bệnh sinh của 0.3.4.10 được giữ. Khác biệt về quỹ đạo khi người dùng đóng/mở tour hoặc kết quả là do mô hình được tạm dừng khi các lớp giao diện đó đang mở.
+
 ## Nguồn nền tảng
 
 1. [ORCA/IADR: Terminology of Dental Caries and Dental Caries Management](https://pubmed.ncbi.nlm.nih.gov/31590168/).
