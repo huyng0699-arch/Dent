@@ -6,14 +6,14 @@ Lát cắt giúp người sử dụng liên hệ một thao tác với thay đ�
 
 ## Đối chiếu cơ chế với y văn
 
-| Thành phần | Điều y văn hỗ trợ | Cách biểu diễn trong bản 0.3.4.6 |
+| Thành phần | Điều y văn hỗ trợ | Cách biểu diễn trong bản 0.3.4.9 |
 | --- | --- | --- |
 | Sinh thái sâu răng | Mất khoáng liên quan cộng đồng biofilm, dinh dưỡng và nhiều yếu tố vật chủ/môi trường [1]. | Cơ chất, hoạt động sinh acid, sức đệm và bảo vệ cùng tác động vào cân bằng khoáng. |
-| Nước bọt | Làm sạch, sức đệm và môi trường khoáng là những chức năng có liên quan [2]. | Các chỉ số lưu lượng/sức đệm tương đối làm thay đổi tốc độ hồi pH và rửa trôi. Ngủ làm giảm lưu lượng tương đối. Nước rửa trôi không được đồng nhất với phục hồi chức năng tuyến. |
-| Ma trận và vi môi trường | Glucan và cấu trúc EPS ảnh hưởng tổ chức biofilm; điều kiện cục bộ có thể khác trung bình [3]. | Bề dày và ma trận tạo chênh lệch pH tương đối giữa 27 vùng bề mặt. |
+| Nước bọt | Làm sạch, sức đệm và môi trường khoáng là những chức năng có liên quan [2]. | Nước và giấc ngủ điều chỉnh hồi pH theo hàm nền 0.3.4.3. Lưu lượng/sức đệm tương đối là chỉ số quan sát bổ sung, không được hồi tiếp lần nữa vào cùng phương trình pH. |
+| Ma trận và vi môi trường | Glucan và cấu trúc EPS ảnh hưởng tổ chức biofilm; điều kiện cục bộ có thể khác trung bình [3]. | 27 vùng theo dõi mật độ, EPS, phần nền trưởng thành và lớp bám lỏng. pH dùng lại chỉ số bề mặt chung; không mô tả gradient pH định lượng giữa các vùng. |
 | Nuôi dưỡng chéo | Veillonella dùng lactate; tương tác với S. mutans phụ thuộc chủng và môi trường, có thể hỗ trợ biofilm trong thí nghiệm [4]. | Một phần lactate được chuyển sang chỉ số acid hữu cơ khác; cơ chế không biến Veillonella thành chất trung hòa acid. |
-| Cạnh tranh | Trong điều kiện thí nghiệm có oxy, S. sanguinis/S. gordonii có thể ức chế S. mutans qua H₂O₂ [5]. | Chỉ số H₂O₂ tương đối phụ thuộc thành viên và oxy tương đối, ảnh hưởng trọng số sinh trưởng. |
-| Chải răng | Chải răng loại bỏ một phần mảng bám; kỹ thuật, thời gian và vùng tiếp cận ảnh hưởng hiệu quả [6]. | Đầu bàn chải tác động theo tọa độ. Tế bào ở vùng xa hoặc trong mô sâu được giữ lại; không xóa sạch cả hệ vi sinh khi kết thúc thao tác. |
+| Cạnh tranh | Trong điều kiện thí nghiệm có oxy, S. sanguinis/S. gordonii có thể ức chế S. mutans qua H₂O₂ [5]. | Chỉ số H₂O₂ tương đối phụ thuộc thành viên và oxy tương đối; trong 0.3.4.9 đây là chỉ số quan sát, không thay thế cách chọn tế bào sinh trưởng của hàm nền. |
+| Chải răng | Chải răng loại bỏ một phần mảng bám; kỹ thuật, thời gian và vùng tiếp cận ảnh hưởng hiệu quả [6]. | Lượt quét làm giảm tế bào bề mặt theo tọa độ; kết thúc lượt quét xóa các đơn vị bề mặt tiếp cận được để giữ hành vi nền 0.3.4.3. Giữ mô sâu và phần nền trưởng thành. Đây là phép giản lược hình ảnh, không đại diện hiệu quả chải răng 100%. |
 | Fluoride và khoáng | Fluoride hỗ trợ bảo vệ khoáng và kiểm soát tổn thương sớm; pH tới hạn không phải hằng số cho mọi môi trường [7,8]. | Điều chỉnh cân bằng mất/tái khoáng trong giai đoạn sớm. Mốc 5,5 là quy ước của mô hình. |
 | Trám bít hố rãnh | Hướng dẫn ADA/AAPD hỗ trợ sử dụng phù hợp ở răng hàm lành hoặc tổn thương mặt nhai chưa tạo hốc [9]. | Can thiệp sẵn có trước tạo hốc, bảo vệ tại vùng rãnh. Bề mặt ngoài vẫn có hoạt động biofilm; các tế bào được phủ kín giảm tiếp cận cơ chất. |
 | Phức hợp ngà–tủy | Ngà và tủy tham gia đáp ứng viêm, phòng vệ và sửa chữa trước tác động từ tổn thương [10]. | Tra cứu giải phẫu và mục cơ chế giải thích đáp ứng mô; không gán một loại vi khuẩn duy nhất cho mỗi chẩn đoán. |
@@ -27,7 +27,7 @@ Lát cắt giúp người sử dụng liên hệ một thao tác với thay đ�
 sinh acid = hoạt động đại diện × độ sẵn có cơ chất
 lactate tiếp theo = lactate + tạo thành − được sử dụng − được rửa trôi
 acid hữu cơ khác tiếp theo = giá trị hiện tại + phần chuyển hóa − rửa trôi
-pH tiến dần về mức đích chịu ảnh hưởng sinh acid, lớp bám và sức đệm
+pH tiến dần về mức đích chịu ảnh hưởng sinh acid, lớp bám, nước và giấc ngủ theo hàm nền
 cân bằng khoáng = mất khoáng có điều chỉnh bảo vệ − hỗ trợ tái khoáng
 ```
 
@@ -37,14 +37,14 @@ Các hệ số như mức bảo vệ `0.88` tại trung tâm lớp trám bít, t
 
 ### Mô hình bề mặt
 
-- 27 vùng được dùng cho lớp bám và pH cục bộ.
+- 27 vùng được dùng cho mật độ và các thành phần lớp bám; các giá trị pH vị trí bằng chỉ số bề mặt chung trong 0.3.4.9.
 - Lớp bám dày làm giảm oxy tương đối. Đây là phép minh họa gradient, không phải mô phỏng khuếch tán oxy có đơn vị vật lý.
-- Khả năng chịu acid và các tương tác làm thay đổi lựa chọn tế bào sinh trưởng. Hệ số không phải xếp hạng độc lực của loài.
+- Cách chọn tế bào phân chia và phân bố chỗ bám kế thừa 0.3.4.3. Khi đủ số đơn vị hiển thị, một sự kiện tiếp nhận thay thế tối đa một đơn vị bề mặt; cộng đồng tiếp tục biến đổi mà không vượt giới hạn.
 - Thời điểm và vị trí xuất hiện của 20 loài là lựa chọn trình bày; các loài có thể tồn tại ở nhiều vị trí và bối cảnh ngoài đời.
 
 ### Can thiệp
 
-- Chải răng có lượt quét tự động và điều khiển bằng kéo. Hiệu ứng cơ học tập trung tại đầu bàn chải; các thành phần mảng bám giảm dần theo tiếp xúc.
+- Chải răng có lượt quét tự động trong ba giây mô hình, giữ nguyên thời gian nền. Sau lượt quét, giữ ma trận trưởng thành, giảm EPS và có mười giây mô hình trước tái lập. Các thời gian này không phải thời lượng hay hiệu quả lâm sàng.
 - Fluoride trong thao tác chải được mô tả riêng với tác dụng cơ học.
 - Trám bít là hàng rào cục bộ. Nó không tạo phục hồi cho phần mô đã tạo hốc và không làm toàn miệng miễn nhiễm sâu răng.
 - Điều trị mô sâu, trám, nội nha, dẫn lưu và khẩn cấp là các nhánh được giản lược. Chỉ định thực tế còn phụ thuộc loại răng, chẩn đoán, khả năng phục hồi và tình trạng người bệnh.
@@ -70,7 +70,7 @@ Lịch sử giữ tối đa 180 mẫu. CSV gồm:
 
 ## Thiết kế giáo dục
 
-Người sử dụng quan sát trước, tương tác và đối chiếu thay đổi, sau đó mở nội dung giải thích khi cần. Hồ sơ loài, cơ chế, khái niệm, giải phẫu và nguồn tham khảo liên kết với nhau. Âm thanh và chuyển động tạo phản hồi cho thao tác; không được dùng làm chỉ số chẩn đoán.
+Người sử dụng quan sát trước, tương tác và đối chiếu thay đổi, sau đó mở nội dung giải thích khi cần. Hồ sơ loài, cơ chế, khái niệm và giải phẫu liên kết với nhau. Nguồn đối chiếu nằm trong tài liệu phát triển, không hiển thị trong ứng dụng. Âm thanh và chuyển động tạo phản hồi cho thao tác; không được dùng làm chỉ số chẩn đoán.
 
 Các tổng quan về giáo dục tương tác trong nha khoa là cơ sở tham khảo thiết kế [14]. Hiệu quả học tập của chính sản phẩm này chưa được đo bằng nghiên cứu người dùng; kiểm thử phần mềm không xác lập hiệu quả giáo dục.
 
@@ -140,6 +140,18 @@ CSV quanh chóp của 0.3.4.8 có 11 cột; thêm `root_source_relative` và `pe
 
 Nền vùng xương được vẽ một lần vào canvas tĩnh rồi dùng lại. Thay đổi này và thay đổi giới hạn kéo camera không tham gia bộ sinh ngẫu nhiên của mô hình. Các kiểm tra tái lập được chạy cả khi thay đổi số lần vẽ.
 
+## Hiệu chỉnh bề mặt và đồ họa trong 0.3.4.9
+
+Hàm nền của 0.3.4.3 được lưu trong `tests/fixtures/baseline-0343.json` cùng SHA-256 của tệp gốc. Đối chiếu tự động kiểm tra cách làm mượt mật độ, tích lũy EPS, giữ phần nền trưởng thành, pH, số lượng trước ngưỡng hiển thị, đường đi vào ngà/ống tủy và thời gian tái lập sau chải. Các kiểm tra này xác nhận hành vi mã, không chứng nhận một mô hình sinh học định lượng.
+
+Giới hạn đồ họa là 175 đơn vị bề mặt thường, 245 khi tăng tạm thời và 90 mỗi nhóm vùng sâu; mỗi đợt vào mô sâu tối đa 9. Một đơn vị có thể được vẽ như cầu khuẩn đơn, chuỗi, cặp hoặc bó sợi. Lịch sử đếm đơn vị thuật toán, không đếm từng hạt của hình vẽ, không quy đổi CFU hay nồng độ. Các giới hạn phục vụ khả năng quan sát và hiệu năng.
+
+Lỗi ngừng tiếp nhận loài khi chạm giới hạn được sửa bằng thay thế tối đa một đơn vị bề mặt tiếp cận được trong một sự kiện tiếp nhận. Mô sâu không bị thay thế bởi sự kiện này. Quần thể dưới ngưỡng giữ cách phân chia nền. Tỷ lệ sự kiện `0.17`, danh sách loài minh họa và thời gian mở nhóm là tham số trình bày, không suy ra từ tỷ lệ quần thể người. Phát triển cộng đồng là quá trình có bám dính, tương tác và thay đổi thành phần; cơ sở quan sát là nghiên cứu enamel-chip của Diaz và cộng sự (2006), DOI 10.1128/AEM.72.4.2837-2848.2006. Phương thức giới hạn hình vẽ và thay thế là suy luận triển khai riêng.
+
+Nhóm quanh chóp được vẽ khi ổ có nguồn hoạt động, cả trước tạo mủ. Nhóm gắn với nhánh sinh mủ cần đủ mủ hoặc lan rộng; không dùng sự hiện diện của một loài làm chẩn đoán nang hay áp xe. Hai nguồn nội nha–nha chu và bố trí răng kế cận giữ mô hình 0.3.4.8.
+
+Các mục nguồn tra cứu được gỡ khỏi HTML. Nội dung hồ sơ và thuật ngữ được giữ. Nền sáng, hình răng/vi khuẩn cũ, nhãn tương phản và hình mở đầu là thay đổi trình bày; không tham gia bộ sinh số ngẫu nhiên.
+
 ## Nguồn nền tảng
 
 1. [ORCA/IADR: Terminology of Dental Caries and Dental Caries Management](https://pubmed.ncbi.nlm.nih.gov/31590168/).
@@ -157,4 +169,5 @@ Nền vùng xương được vẽ một lần vào canvas tĩnh rồi dùng lạ
 13. [SDCEP: Acute apical abscess](https://www.acutedentalproblems.sdcep.org.uk/guidance/management-of-oral-conditions/common-oral-conditions/acute-apical-abscess/).
 14. [Effect of game-based teaching on the oral health of children: systematic review of randomized trials](https://pubmed.ncbi.nlm.nih.gov/39087211/).
 
-Từng hồ sơ vi sinh còn có nguồn nghiên cứu riêng và liên kết danh pháp LPSN. Danh pháp và nơi cư trú được đối chiếu thêm với [eHOMD](https://www.homd.org/taxa/taxon_table).
+Danh pháp vi sinh được đối chiếu trong tài liệu phát triển; ứng dụng không chứa liên kết tra cứu ngoài. Danh pháp và nơi cư trú được đối chiếu thêm với [eHOMD](https://www.homd.org/taxa/taxon_table).
+
