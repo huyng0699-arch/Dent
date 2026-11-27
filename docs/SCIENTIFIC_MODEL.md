@@ -6,14 +6,14 @@ Lát cắt giúp người sử dụng liên hệ một thao tác với thay đ�
 
 ## Đối chiếu cơ chế với y văn
 
-| Thành phần | Điều y văn hỗ trợ | Cách biểu diễn trong bản 0.3.4.9 |
+| Thành phần | Điều y văn hỗ trợ | Cách biểu diễn trong bản 0.3.4.10 |
 | --- | --- | --- |
 | Sinh thái sâu răng | Mất khoáng liên quan cộng đồng biofilm, dinh dưỡng và nhiều yếu tố vật chủ/môi trường [1]. | Cơ chất, hoạt động sinh acid, sức đệm và bảo vệ cùng tác động vào cân bằng khoáng. |
 | Nước bọt | Làm sạch, sức đệm và môi trường khoáng là những chức năng có liên quan [2]. | Nước và giấc ngủ điều chỉnh hồi pH theo hàm nền 0.3.4.3. Lưu lượng/sức đệm tương đối là chỉ số quan sát bổ sung, không được hồi tiếp lần nữa vào cùng phương trình pH. |
 | Ma trận và vi môi trường | Glucan và cấu trúc EPS ảnh hưởng tổ chức biofilm; điều kiện cục bộ có thể khác trung bình [3]. | 27 vùng theo dõi mật độ, EPS, phần nền trưởng thành và lớp bám lỏng. pH dùng lại chỉ số bề mặt chung; không mô tả gradient pH định lượng giữa các vùng. |
 | Nuôi dưỡng chéo | Veillonella dùng lactate; tương tác với S. mutans phụ thuộc chủng và môi trường, có thể hỗ trợ biofilm trong thí nghiệm [4]. | Một phần lactate được chuyển sang chỉ số acid hữu cơ khác; cơ chế không biến Veillonella thành chất trung hòa acid. |
-| Cạnh tranh | Trong điều kiện thí nghiệm có oxy, S. sanguinis/S. gordonii có thể ức chế S. mutans qua H₂O₂ [5]. | Chỉ số H₂O₂ tương đối phụ thuộc thành viên và oxy tương đối; trong 0.3.4.9 đây là chỉ số quan sát, không thay thế cách chọn tế bào sinh trưởng của hàm nền. |
-| Chải răng | Chải răng loại bỏ một phần mảng bám; kỹ thuật, thời gian và vùng tiếp cận ảnh hưởng hiệu quả [6]. | Lượt quét làm giảm tế bào bề mặt theo tọa độ; kết thúc lượt quét xóa các đơn vị bề mặt tiếp cận được để giữ hành vi nền 0.3.4.3. Giữ mô sâu và phần nền trưởng thành. Đây là phép giản lược hình ảnh, không đại diện hiệu quả chải răng 100%. |
+| Cạnh tranh | Trong điều kiện thí nghiệm có oxy, S. sanguinis/S. gordonii có thể ức chế S. mutans qua H₂O₂ [5]. | Chỉ số H₂O₂ tương đối phụ thuộc thành viên và oxy tương đối; trong 0.3.4.10 chỉ số này điều chỉnh sinh trưởng tương đối của nhóm mutans. Hệ số không được diễn giải thành hiệu lực kháng khuẩn lâm sàng. |
+| Chải răng | Chải răng loại bỏ một phần mảng bám; kỹ thuật, thời gian và vùng tiếp cận ảnh hưởng hiệu quả [6]. | Lượt quét làm giảm tế bào theo tọa độ và mức che chở của phần nền. Kết thúc không đặt toàn bộ sinh khối bằng không; giữ pellicle, phần ma trận, mô sâu và tế bào còn lại. Không có bộ đếm chờ cố định trước tái tiếp nhận. |
 | Fluoride và khoáng | Fluoride hỗ trợ bảo vệ khoáng và kiểm soát tổn thương sớm; pH tới hạn không phải hằng số cho mọi môi trường [7,8]. | Điều chỉnh cân bằng mất/tái khoáng trong giai đoạn sớm. Mốc 5,5 là quy ước của mô hình. |
 | Trám bít hố rãnh | Hướng dẫn ADA/AAPD hỗ trợ sử dụng phù hợp ở răng hàm lành hoặc tổn thương mặt nhai chưa tạo hốc [9]. | Can thiệp sẵn có trước tạo hốc, bảo vệ tại vùng rãnh. Bề mặt ngoài vẫn có hoạt động biofilm; các tế bào được phủ kín giảm tiếp cận cơ chất. |
 | Phức hợp ngà–tủy | Ngà và tủy tham gia đáp ứng viêm, phòng vệ và sửa chữa trước tác động từ tổn thương [10]. | Tra cứu giải phẫu và mục cơ chế giải thích đáp ứng mô; không gán một loại vi khuẩn duy nhất cho mỗi chẩn đoán. |
@@ -37,14 +37,14 @@ Các hệ số như mức bảo vệ `0.88` tại trung tâm lớp trám bít, t
 
 ### Mô hình bề mặt
 
-- 27 vùng được dùng cho mật độ và các thành phần lớp bám; các giá trị pH vị trí bằng chỉ số bề mặt chung trong 0.3.4.9.
+- 27 vùng được dùng cho mật độ và các thành phần lớp bám; các giá trị pH vị trí bằng chỉ số bề mặt chung trong 0.3.4.10.
 - Lớp bám dày làm giảm oxy tương đối. Đây là phép minh họa gradient, không phải mô phỏng khuếch tán oxy có đơn vị vật lý.
-- Cách chọn tế bào phân chia và phân bố chỗ bám kế thừa 0.3.4.3. Khi đủ số đơn vị hiển thị, một sự kiện tiếp nhận thay thế tối đa một đơn vị bề mặt; cộng đồng tiếp tục biến đổi mà không vượt giới hạn.
-- Thời điểm và vị trí xuất hiện của 20 loài là lựa chọn trình bày; các loài có thể tồn tại ở nhiều vị trí và bối cảnh ngoài đời.
+- Phân chia có chu kỳ riêng sau bám ổn định, phụ thuộc cơ chất, sản phẩm trao đổi chất, pH tương đối, cạnh tranh và mật độ cục bộ. Tiếp nhận và rời bề mặt là các quá trình riêng; không đột ngột thay loài trên cùng một tế bào.
+- Danh sách 20 loài là tập minh họa. Điều kiện bám và nguồn cung điều chỉnh nhóm bề mặt; các loài có thể tồn tại ở nhiều vị trí và bối cảnh ngoài đời.
 
 ### Can thiệp
 
-- Chải răng có lượt quét tự động trong ba giây mô hình, giữ nguyên thời gian nền. Sau lượt quét, giữ ma trận trưởng thành, giảm EPS và có mười giây mô hình trước tái lập. Các thời gian này không phải thời lượng hay hiệu quả lâm sàng.
+- Chải răng có lượt quét tự động ba giây mô hình. Ma trận điều chỉnh mức tiếp cận; sau quét giữ phần nền và tế bào còn lại. Tiếp nhận từ nước bọt tiếp tục theo điều kiện bám. Thời lượng và hệ số là tham số trình bày, không phải hiệu quả lâm sàng.
 - Fluoride trong thao tác chải được mô tả riêng với tác dụng cơ học.
 - Trám bít là hàng rào cục bộ. Nó không tạo phục hồi cho phần mô đã tạo hốc và không làm toàn miệng miễn nhiễm sâu răng.
 - Điều trị mô sâu, trám, nội nha, dẫn lưu và khẩn cấp là các nhánh được giản lược. Chỉ định thực tế còn phụ thuộc loại răng, chẩn đoán, khả năng phục hồi và tình trạng người bệnh.
@@ -140,7 +140,23 @@ CSV quanh chóp của 0.3.4.8 có 11 cột; thêm `root_source_relative` và `pe
 
 Nền vùng xương được vẽ một lần vào canvas tĩnh rồi dùng lại. Thay đổi này và thay đổi giới hạn kéo camera không tham gia bộ sinh ngẫu nhiên của mô hình. Các kiểm tra tái lập được chạy cả khi thay đổi số lần vẽ.
 
-## Hiệu chỉnh bề mặt và đồ họa trong 0.3.4.9
+## Bám dính và hình thành biofilm trong 0.3.4.10
+
+Trạng thái khởi tạo là một trường men vừa được làm sạch, không phải toàn bộ khoang miệng vô khuẩn. Bể vi sinh trong nước bọt tiếp tục cung cấp tế bào; pellicle là lớp hấp phụ không có tế bào, được vẽ tách khỏi ma trận vi khuẩn. Nguồn: Heller và cộng sự (2016), DOI 10.1128/AEM.03984-15; Diaz và cộng sự (2006), DOI 10.1128/AEM.72.4.2837-2848.2006.
+
+Thuật toán phân biệt vận chuyển thụ động, tiếp xúc tạm thời, thiết lập bám ổn định, phân chia và rời bề mặt. Nhóm Streptococcus/Actinomyces minh họa được ưu tiên trong pha đầu. Trình tự của từng loài không bị ấn định; thành phần phụ thuộc nguồn cung và điều kiện tại vùng bám. Không mô phỏng toàn bộ đa dạng vi sinh bằng tám loài bề mặt đang chọn.
+
+Mỗi đơn vị bám ổn định có chu kỳ riêng; dinh dưỡng và điều kiện cục bộ tích lũy tiến độ của nó. Tế bào con có cùng loài với mẹ, xuất hiện lân cận và có tuổi mới. Tế bào khác loài được đưa đến qua dòng nước bọt hoặc đồng bám dính. Việc bấm ăn thay đổi cơ chất, không tạo trực tiếp các đợt nhân bản đồng loạt.
+
+Veillonella có thể tiếp xúc với bề mặt nhưng cần lactate sẵn có để sinh trưởng trong mô hình; carbohydrate của thức ăn không trực tiếp nuôi dưỡng loài này. Nguồn: Periasamy & Kolenbrander (2010), DOI 10.1128/JB.01631-09. F. nucleatum được phép tham gia cộng đồng bề mặt có đối tác, ma trận và điều kiện oxy tương đối; không chỉ xuất hiện ở quanh chóp.
+
+Ma trận được tổng hợp tại nơi đã có tế bào bám ổn định. Có phần tổng hợp nền chung và phần tăng với nhóm tạo glucan khi có sucrose. Các vi cụm và màng mảnh phát triển trước lớp bám dày; nơi chưa có tế bào không tự sinh EPS. Nguồn về S. mutans/Gtf và sucrose: Koo và cộng sự (2010), DOI 10.1128/JB.01649-09. Khả năng tổng hợp glucan của S. sobrinus được đối chiếu thêm với DOI 10.1128/JB.173.3.989-996.1991. Kết quả trên hệ thí nghiệm này không được tổng quát thành “mọi EPS đều cần S. mutans hoặc sucrose”.
+
+Các chỉ số 27 vùng theo dõi mật độ, ma trận và lactate tương đối. pH vẫn là chỉ số bề mặt chung; mô hình không giải vận chuyển phản ứng hay cân bằng điện tích. Pellicle, ma trận và tế bào có biểu diễn đồ họa riêng. Chải làm giảm sinh khối theo mức tiếp cận; sự bám trở lại phụ thuộc nguồn cung và nền còn lại, thay cho đợt tái xuất hiện nhiều đơn vị cùng lúc sau thời gian chờ cố định.
+
+Các hằng số tốc độ tạo pellicle, thời gian vận chuyển/thiết lập, chu kỳ phân chia, trọng số tiếp nhận, tốc độ tổng hợp ma trận và giới hạn 175 đơn vị là tham số thiết kế của mô hình giáo dục. Chưa có phép quy đổi giây mô hình thành giờ sinh học hoặc hiệu chuẩn số lượng theo CFU. Kiểm thử xác nhận các ràng buộc nhân quả của thuật toán, không xác lập tốc độ sinh học thực. Nhật ký nội bộ tiếp xúc/thiết lập/phân chia/rời bề mặt giới hạn 240 sự kiện; không thêm bảng nguồn tra cứu vào giao diện.
+
+## Lịch sử hiệu chỉnh bề mặt và đồ họa trong 0.3.4.9
 
 Hàm nền của 0.3.4.3 được lưu trong `tests/fixtures/baseline-0343.json` cùng SHA-256 của tệp gốc. Đối chiếu tự động kiểm tra cách làm mượt mật độ, tích lũy EPS, giữ phần nền trưởng thành, pH, số lượng trước ngưỡng hiển thị, đường đi vào ngà/ống tủy và thời gian tái lập sau chải. Các kiểm tra này xác nhận hành vi mã, không chứng nhận một mô hình sinh học định lượng.
 
