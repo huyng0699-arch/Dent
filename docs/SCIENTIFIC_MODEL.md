@@ -74,7 +74,55 @@ Người sử dụng quan sát trước, tương tác và đối chiếu thay đ
 
 Các tổng quan về giáo dục tương tác trong nha khoa là cơ sở tham khảo thiết kế [14]. Hiệu quả học tập của chính sản phẩm này chưa được đo bằng nghiên cứu người dùng; kiểm thử phần mềm không xác lập hiệu quả giáo dục.
 
-## Nguồn chính
+## Diễn tiến tự phân nhánh trong 0.3.4.7
+
+Các pha 0–4 giữ phần diễn tiến thân răng và ống tủy. Từ vùng quanh chóp, chỉ mục 5–7 là nhóm trạng thái hiển thị, không còn là một chuỗi thời gian bắt buộc đến biểu hiện toàn thân. Mỗi chóp của răng 6 có trạng thái riêng: hoạt động nguồn, viêm, mô hạt, mủ, đáp ứng biểu mô, mất xương, đường dẫn lưu và mức lan rộng. Những đặc điểm này có thể cùng tồn tại.
+
+Điều kiện đầu của mỗi lượt được sinh từ mã khởi tạo: khả năng khu trú tương đối của vật chủ, hoạt tính nguồn, xu hướng đáp ứng biểu mô, khả năng dẫn lưu, hàng rào mô và trở lực lan về mỗi phía. Một phần tình huống có mất bám dính nha chu từ trước. Hệ số chọn tình huống `0.28` là tham số tạo sự đa dạng, không phải tỷ lệ viêm nha chu trong dân số. Nút bắt đầu lại tạo mã mới; nhập lại mã cũ tái lập cùng điều kiện. Bộ sinh số dùng cho nhánh nằm trong trạng thái mô hình; vẽ và phát âm thanh không sử dụng nó.
+
+Trong mỗi bước tính, các trọng số chuyển diễn tiến đủ điều kiện được ký hiệu `lambda[k]`. Xác suất có một sự kiện trong bước là:
+
+```text
+P(có sự kiện trong dt) = 1 - exp(-sum(lambda[k]) * dt)
+P(chọn k | đã có sự kiện) = lambda[k] / sum(lambda[k])
+```
+
+Đây là phương thức lấy mẫu thuật toán, không phải phương trình đã được hiệu chuẩn bằng đoàn hệ người bệnh. Trọng số được tính lại theo trạng thái; các hệ số và ngưỡng thời gian chỉ có đơn vị thời gian mô hình.
+
+| Chuyển diễn tiến | Điều kiện được kiểm tra trong thuật toán |
+| --- | --- |
+| Mô hạt viêm | Có nguồn hoạt động, đủ thời gian viêm đại diện và ít mủ. |
+| Đáp ứng tạo nang | Có viêm kéo dài, mô hạt, nguồn hoạt động, xu hướng đáp ứng biểu mô và ít mủ tại thời điểm khởi phát. |
+| Tạo mủ | Có nguồn hoạt động; trọng số tăng với hoạt tính nguồn và giảm với khả năng khu trú. |
+| Hình thành đường dẫn lưu | Có mủ và tổn thương mô; trở lực mô và khả năng dẫn lưu điều chỉnh trọng số. Đường cần phát triển đến bề mặt trước khi có tác dụng dẫn lưu đầy đủ. |
+| Lan rộng | Có mủ, tổn thương mô và điều kiện thuận lợi cho lan; dẫn lưu làm giảm tải mủ nên có thể làm thay đổi diễn tiến tiếp theo. |
+| Hồi phục | Sau kiểm soát nguồn, viêm và mủ giảm nhanh hơn mất xương. Đáp ứng biểu mô tồn tại lâu hơn; mô hình chưa phân loại nang túi và nang thực sự hay dự báo nhu cầu phẫu thuật nang. |
+
+Hình nang là minh họa mô học cho trạng thái đã được thuật toán tạo ra. Chẩn đoán nang thực tế cần đối chiếu lâm sàng và mô bệnh học; hình thấu quang đơn thuần không xác định nang. Cơ sở: [AAE về bệnh học quanh chóp](https://www.aae.org/specialty/a-concise-guide-to-pathology-within-endodontics/).
+
+### Đường dò và mô nha chu
+
+Đường dẫn lưu được vẽ ngoài mô cứng của răng, đi đến niêm mạc hoặc khe nướu. Dẫn lưu qua khe nướu đơn độc không được đồng nhất với mất bám dính nha chu phối hợp. Trạng thái nội nha–nha chu trong bản này cần nền bệnh nha chu, mất bám dính đại diện và thông thương với vùng nội nha. Thao tác chăm sóc nha chu thay đổi điều kiện duy trì bệnh, không xóa tức thì toàn bộ mất xương.
+
+Hệ sợi dây chằng được thể hiện với các nhóm mào xương ổ, ngang, chéo, chóp và liên chân. Đầu sợi liên kết xê măng và xương là sợi Sharpey. Các cấu trúc được phóng đại nhằm quan sát; ảnh không dùng đo chiều rộng dây chằng hay khoảng bám dính. Nguồn: [El Chaar & Abitbol, giải phẫu nha chu](https://catalogimages.wiley.com/images/db/pdf/9781119793557.excerpt.pdf) và [hướng dẫn EFP](https://onlinelibrary.wiley.com/doi/10.1111/jcpe.70166).
+
+### Răng kế cận và phạm vi lan
+
+Răng 5 nằm bên trái có một chân. Răng 6 ở giữa có hai chân. Răng 7 bên phải có hai chân với hình chân riêng. Đây là bố trí răng vĩnh viễn được chọn cho hình minh họa theo yêu cầu sản phẩm; số thứ tự chưa quy về mã răng bốn góc phần tư.
+
+Phạm vi ảnh hưởng quanh chóp được đối chiếu với vị trí các chóp lân cận và trở lực lan mỗi phía. Chỉ khi trường tổn thương chạm vùng quanh chân răng, các chỉ số viêm và mất xương của răng đó mới tăng. Bản này giữ tủy răng 5 và 7 còn sống; chưa mô hình hóa nguồn nhiễm ống tủy độc lập tại hai răng này. Tổn thương quanh chóp lan gần một răng không đủ để gán hoại tử tủy cho răng đó.
+
+Phần lan mô mềm đang là trường không gian giản lược, chưa phân đoạn đầy đủ các khoang cân cơ, không tính cơ sinh học hay khuếch tán có đơn vị vật lý. Hướng lan phụ thuộc hình học và tham số trở lực đã công khai. Các kết quả không phải dự đoán vị trí nhiễm khuẩn ở người bệnh.
+
+### Toàn thân và theo dõi
+
+Chỉ số biểu hiện toàn thân tăng trong một số tình huống lan rộng và được theo dõi riêng với nguồn nhiễm, tải mủ và phạm vi mô mềm. Nó không phải SOFA, không xác lập sepsis và không biến tất cả các tình huống thành kết cục toàn thân. Nguồn định nghĩa: [Sepsis-3](https://jamanetwork.com/journals/jama/fullarticle/2492881).
+
+Sau can thiệp, đường dò, mô quanh chóp và xương có nhịp hồi phục khác nhau; cơ sở lâm sàng tham khảo là [nghiên cứu theo dõi răng có đường dò sau nội nha](https://pubmed.ncbi.nlm.nih.gov/33991021/). Tốc độ hồi phục trong mã là tham số minh họa, không lấy trực tiếp từ tỷ lệ thành công hay thời gian trong nghiên cứu.
+
+Lịch sử quanh chóp giữ tối đa 180 mẫu, nhật ký giữ 32 sự kiện. CSV riêng gồm phiên bản, mã khởi tạo, thời gian mô hình, nguồn nhiễm, mủ, lan mô mềm, biểu hiện toàn thân, viêm nha chu răng 5 và răng 7. Tất cả các cột sinh học là chỉ số tương đối.
+
+## Nguồn nền tảng
 
 1. [ORCA/IADR: Terminology of Dental Caries and Dental Caries Management](https://pubmed.ncbi.nlm.nih.gov/31590168/).
 2. [Lenander-Lumikari & Loimaranta: Saliva and dental caries](https://pubmed.ncbi.nlm.nih.gov/10553245/).

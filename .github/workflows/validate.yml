@@ -1,0 +1,63 @@
+name: Validate and package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to the already configured GitHub Pages site
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oral-simulation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check the model and interactions
+        run: node --test tests/model.test.cjs
+      - name: Package one standalone HTML
+        run: |
+          mkdir -p _site
+          cp HOST_ZERO_v0.3.4.7.html _site/index.html
+      - name: Save the runnable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: oral-simulation
+          path: _site/index.html
+          if-no-files-found: error
+      - name: Prepare the Pages artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check the existing Pages configuration
+        uses: actions/configure-pages@v5
+      - name: Publish the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
