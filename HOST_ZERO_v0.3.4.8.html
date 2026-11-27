@@ -1,0 +1,1238 @@
+<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mô phỏng vi sinh khoang miệng · 0.3.4.8</title><meta name="description" content="Interactive Scientific Simulation &amp; Oral Health Education. Mô phỏng khoa học tương tác và giáo dục sức khỏe răng miệng."></head><body style="margin:0;background:#211720">
+<div id="hz343" class="booting">
+<style>
+#hz343{position:relative;max-width:490px;margin:auto;background:#211720;overflow:hidden;border-radius:7px;color:#f5e3dc;font-family:monospace;isolation:isolate}
+#hz343 *{box-sizing:border-box}
+#hz343 canvas{display:block;width:100%;height:auto;touch-action:none}
+#hz343 button{font:inherit;color:#ead2df;cursor:pointer;touch-action:manipulation}
+#hz343 button:disabled{opacity:.35}
+#hz343 [hidden]{display:none!important}
+#hz343 .brand{position:absolute;top:12px;left:12px;font-size:16px;font-weight:900;letter-spacing:2px;pointer-events:none}
+#hz343 .ver{position:absolute;top:31px;left:13px;font-size:9px;color:#849c8d;pointer-events:none}
+#hz343 .ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:39px;height:39px;padding:9px;border:1px solid #75907c40;background:#30202cd9;border-radius:7px}
+#hz343 .ib:active{background:#3c5646}
+#hz343 svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#hz343 .gear{position:absolute;right:9px;top:9px;width:34px;height:34px;color:#8ca692;background:#251b2688;border-color:#79917b25}
+#hz343 .acid{position:absolute;right:12px;top:49px;width:29px;height:23px;pointer-events:none}
+#hz343 .bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;pointer-events:none}
+#hz343 .bar button{pointer-events:auto}
+#hz343 .space{flex:1}
+#hz343 .action{width:41px;height:41px;color:#d5e3c9;background:#243b2ed9}
+#hz343 .quiet{background:#251b268e;color:#8da895}
+#hz343 .percent{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;min-width:47px;text-shadow:0 1px 5px #000;transition:color .35s}
+#hz343 .tray{position:absolute;bottom:62px;left:10px;max-width:calc(100% - 20px);display:flex;flex-wrap:wrap;gap:6px;padding:7px;background:#2b1c29ed;border:1px solid #78978055;border-radius:8px}
+#hz343 .special{color:#e3c989;background:#393922;border-color:#b89d5d70}
+#hz343 .panel{position:absolute;left:11px;right:11px;bottom:62px;max-height:77%;overflow:auto;background:#261b29f8;border:1px solid #79957d99;border-radius:8px;padding:14px;box-shadow:0 8px 35px #0006}
+#hz343 .top{top:53px;bottom:auto}
+#hz343 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;font-size:12px;letter-spacing:1px}
+#hz343 .close{width:27px;height:27px;padding:5px}
+#hz343 .sub{font-size:11px;color:#c8afba;line-height:1.5}
+#hz343 .name{font-size:17px;font-style:italic;line-height:1.4;margin:10px 0}
+#hz343 .description{font:13px/1.6 system-ui,sans-serif;color:#d2e1d3}
+#hz343 .atlas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#hz343 .tile{min-width:0;background:#172923;border:1px solid #6b88735e;border-radius:5px;padding:7px 3px;height:65px}
+#hz343 .tile small{display:block;font-size:8px;overflow:hidden}
+#hz343 .tile svg{width:23px;height:23px;display:block;margin:4px auto}
+#hz343 .settings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+#hz343 .settings small{display:block;font-size:10px;margin-top:6px;color:#ceb1c4}
+#hz343 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+#hz343 .choice{background:#192b23;border:1px solid #6d8d7055;border-radius:6px;padding:9px 3px;font-size:10px}
+#hz343 .choice[aria-pressed=true]{border-color:#b0c79e;background:#30483a;color:#dfe9d6}
+#hz343 .choice svg{display:block;width:43px;height:31px;margin:0 auto 5px}
+#hz343 .count{position:absolute;top:-4px;right:-4px;background:#eab493;color:#14211b;border-radius:8px;font-size:8px;padding:2px 4px}
+#hz343 .event{display:flex;align-items:center;gap:11px;text-align:left;width:100%;padding:12px 8px;margin:8px 0;border-radius:6px;background:#243a2e;border:1px solid #70896c65}
+#hz343 .event svg{width:28px;min-width:28px;height:28px;color:#e0c88d}
+#hz343 .event strong{display:block;font:600 12px/1.5 system-ui,sans-serif}
+#hz343 .event small{display:block;font:11px/1.5 system-ui,sans-serif;color:#b5c7b6;margin-top:4px}
+#hz343 .hint{position:absolute;right:12px;top:16%;width:63px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;color:#f5e2d4;filter:drop-shadow(0 1px 3px #21141f);animation:h343hint 2s ease-in-out infinite}
+#hz343 .hint svg{width:43px;height:43px}
+#hz343 .hint small{font-size:10px;letter-spacing:1px}
+@keyframes h343hint{0%,100%{opacity:.32;transform:scale(.96)}50%{opacity:.8;transform:scale(1.04)}}
+:root{color-scheme:dark}body{min-height:100vh;display:grid;place-items:center;background:#140f16!important}#hz343{--paper:#fff0e7;--muted:#c8afba;--accent:#f3ad98;--gold:#edcf99;width:100%;max-width:560px;background:#211720;color:var(--paper);border-radius:18px;box-shadow:0 25px 100px #0006;font-family:system-ui,-apple-system,sans-serif}#hz343 .stage{position:relative;isolation:isolate;overflow:hidden;border-radius:18px 18px 0 0}#hz343 button{color:var(--paper)}#hz343 button:focus-visible,#hz343 a:focus-visible,#hz343 input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}#hz343 .brand{top:17px;left:18px;font:800 17px/1.1 system-ui;letter-spacing:2px}#hz343 .ver{top:40px;left:19px;color:var(--muted);font:11px system-ui}#hz343 .levelTag{position:absolute;top:66px;left:18px;pointer-events:none;font:600 14px/1.3 system-ui;color:#f0cec2;text-shadow:0 1px 7px #000}#hz343 .gear{right:14px;top:14px}#hz343 .ib{border-color:#bca0b34a;background:#30222eea;border-radius:10px}#hz343 .ib:active{background:#65404f}#hz343 .acid{top:56px;right:18px;width:34px;height:29px}#hz343 .bar{left:14px;right:14px;bottom:14px;gap:9px}#hz343 .action{background:#774650;color:#ffded0}#hz343 .quiet{background:#241a26df;color:#dbc6d4}#hz343 .percent{font:700 18px system-ui}#hz343 .tray{bottom:66px;left:14px;gap:7px;padding:9px;background:#2b1e2bed;border-color:#ba94a45c}#hz343 .special{color:#edcf99;background:#4b3540}#hz343 .hint{top:19%;right:14px;width:auto;min-width:72px;max-width:102px;height:auto;padding:11px 9px;border:1px solid #e7ad9b90;border-radius:17px;background:#3b2531e8;color:#ffceb7;filter:none;animation:none;box-shadow:0 4px 24px #0005;z-index:2}#hz343 .hint::before{content:'';position:absolute;inset:-5px;border:1px solid #eeb59c88;border-radius:22px;animation:gentlePing 2.8s infinite;pointer-events:none}#hz343 .hint svg{width:30px;height:30px}#hz343 .hint small{font:600 12px/1.3 system-ui;letter-spacing:0}#hz343 .learn{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:96px;padding:16px 18px;text-align:left;border:0;border-top:1px solid #a7819450;border-radius:0 0 18px 18px;background:#2a1c29;color:var(--paper);z-index:3}#hz343 .learn>span:first-child{flex:1;min-width:0}#hz343 .learn strong{display:block;color:#f6bb9f;font-size:13px;line-height:1.5;margin-bottom:4px}#hz343 .learn .hintText{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#ead7dd;font:14px/1.5 system-ui}#hz343 .learn .info{width:25px;height:25px;border:1px solid #bd96a8;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font:italic 16px Georgia}#hz343 .learn[disabled]{opacity:1;cursor:default}#hz343 .learn[disabled] .info{visibility:hidden}#hz343 .panel{top:65px;bottom:66px;left:10px;right:10px;max-height:none;padding:20px;background:#261b29fa;border:1px solid #a7809677;border-radius:16px;box-shadow:0 10px 60px #000b;z-index:8;overscroll-behavior:contain;scrollbar-color:#886272 #261b29}#hz343 .panel.top{top:65px;bottom:auto;max-height:78%}#hz343 .head{font-size:14px;letter-spacing:.5px;position:sticky;top:-20px;margin:-20px -20px 18px;padding:17px 18px;background:#291d2afa;z-index:2;border-bottom:1px solid #b18b9c35}#hz343 .close{width:32px;height:32px;padding:7px;flex-shrink:0}#hz343 .sub{color:var(--muted);font:13px/1.65 system-ui}#hz343 .description{font:15px/1.75 system-ui;color:#eedee5}#hz343 .name{font-size:22px;overflow-wrap:anywhere;color:#fff0e7}#hz343 .profileHero{padding:8px 0 14px;text-align:center}#hz343 .profileHero canvas{width:100%;height:auto;max-height:136px;object-fit:contain;border:1px solid #92718b4a;border-radius:14px;background:radial-gradient(ellipse at center,#503443,#211723)}#hz343 .profileHero .tag{color:#f6bd9f;font:600 13px/1.5 system-ui;margin:13px 0 6px}#hz343 .profileHero .name{font-style:italic;line-height:1.3;margin:5px 0}#hz343 .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#a4859933;border:1px solid #a4859933;border-radius:12px;overflow:hidden;margin:8px 0 20px}#hz343 .facts>div{padding:12px;background:#302131}#hz343 .facts small{display:block;color:#bf9eaf;font-size:12px;margin-bottom:5px}#hz343 .facts strong{display:block;color:#f0e0e4;font:500 14px/1.5 system-ui}#hz343 .articleSection{margin:18px 0}#hz343 .articleSection h3{font-size:14px;color:#f6bd9f;margin:0 0 7px}#hz343 .articleSection p{margin:0;font:15px/1.75 system-ui;color:#ecdae1}#hz343 .sourceList{margin-top:20px;padding-top:14px;border-top:1px solid #ab84973a;font:13px/1.6 system-ui}#hz343 .sourceList summary{cursor:pointer;color:#e0b6c8}#hz343 .sourceList a{display:block;color:#edcda9;margin:10px 0;overflow-wrap:anywhere;text-decoration-thickness:1px;text-underline-offset:4px}#hz343 .note{font:12px/1.6 system-ui;color:#bea3b2;margin-top:14px}#hz343 .atlasNav{display:flex;gap:6px;margin:12px 0}#hz343 .atlasNav button{flex:1;padding:10px 5px;background:#372637;border:1px solid #9e7b9140;border-radius:9px;font:600 13px system-ui}#hz343 .atlasNav button[aria-pressed=true]{background:#79505a;border-color:#eab69b90}#hz343 input{width:100%;padding:12px;border:1px solid #a8849b70;border-radius:9px;background:#1c1520;color:#f7e8e7;font:14px system-ui}#hz343 input::placeholder{color:#b59bae}#hz343 .atlas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#hz343 .tile{height:auto;min-height:132px;padding:12px 9px;text-align:left;border-radius:12px;background:#302131;border-color:#a47c963b;display:flex;flex-direction:column;align-items:flex-start}#hz343 .tile canvas{width:72px!important;height:44px!important;margin:0 0 5px!important}#hz343 .tile strong{font:italic 600 13px/1.4 system-ui;overflow-wrap:anywhere;color:#f5e1e6}#hz343 .tile small{margin-top:5px;font:11px/1.4 system-ui;white-space:normal;color:#bda3b4}#hz343 .tile .seen{color:#edbd94}#hz343 .count{background:#f0bd96;color:#352131}#hz343 .event{background:#382536;border-color:#b4949b55;border-radius:11px;padding:13px 12px}#hz343 .event svg{color:#efbd99}#hz343 .event strong{font-size:14px}#hz343 .event small{font-size:13px;color:#cdb1c1}#hz343 .settings small{font:13px system-ui;color:#cdb1c1}#hz343 .choice{background:#362433;border-color:#a87b9355;font:12px system-ui;padding:12px 4px}#hz343 .choice[aria-pressed=true]{background:#71434e;border-color:#e9ac93;color:#fff1de}#hz343 .glossItem{padding:14px 0;border-bottom:1px solid #94708440}#hz343 .glossItem strong{color:#f2c6a7;font-size:15px}#hz343 .glossItem p{font:14px/1.7 system-ui;color:#e3d0dc;margin:7px 0 0}#hz343 .backButton{width:100%;font:600 14px system-ui;padding:12px;border:1px solid #a9849b70;background:#432c3e;border-radius:10px;margin-top:14px}#hz343 .intro{position:absolute;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 35%,#6f3b43 0,#3b2536 42%,#211723 85%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 25px;color:#fff0e3;overflow:hidden}#hz343 .intro::before{content:'';position:absolute;inset:0;opacity:.1;pointer-events:none;background:repeating-linear-gradient(25deg,transparent 0 3px,#eac9ad22 4px 5px)}#hz343 .introbrand{font:800 14px system-ui;letter-spacing:4px;position:relative}#hz343 .intro .eyebrow{font:600 12px system-ui;letter-spacing:2px;color:#e7b899;margin-top:17px}#hz343 .portrait{width:min(100%,380px);flex:1;min-height:140px;max-height:340px;display:grid;place-items:center;position:relative}#hz343 .portrait svg{width:100%;height:100%;stroke:none;stroke-width:0;fill:none;overflow:visible;transition:transform 1.5s cubic-bezier(.2,.8,.2,1)}#hz343 .intro h1{font:650 clamp(27px,6.7vw,38px)/1.14 system-ui;letter-spacing:-1.2px;margin:0 0 12px;color:#fff0df;max-width:400px;position:relative}#hz343 .intro p{font:14px/1.6 system-ui;color:#dfc0c8;margin:0 auto 18px;max-width:350px;position:relative}#hz343 .primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;border:1px solid #ffcfad80;border-radius:15px;background:#f1b293;color:#392331;font:800 19px system-ui;box-shadow:0 7px 24px #110b1455;position:relative}#hz343 .primary svg{width:24px;height:24px;color:#392331}#hz343 .intro .introver{font:11px system-ui;color:#b992a5;margin-top:14px;position:relative}#hz343 .intro .openMouth{opacity:0;transform-origin:180px 190px;transition:opacity .3s,transform .65s;transform:scaleY(.3)}#hz343 .intro .smile{transition:opacity .25s}#hz343 .intro[data-phase=mouth] .openMouth{opacity:1;transform:scaleY(1)}#hz343 .intro[data-phase=mouth] .smile{opacity:0}#hz343 .intro[data-phase=mouth] .portrait svg{transform:scale(1.36) translateY(-18px)}#hz343 .intro[data-phase=mouth] .primary{opacity:0;pointer-events:none}#hz343 .intro .posteriorRing{opacity:0}#hz343 .intro[data-phase=mouth] .posteriorRing{opacity:1;transition:opacity .6s .7s}#hz343 .intro .teach{display:none;width:100%;height:100%;position:relative;flex-direction:column;text-align:left}#hz343 .intro[data-phase=teach]>:not(.teach){display:none}#hz343 .intro[data-phase=teach] .teach{display:flex}#hz343 .teachTop{display:flex;align-items:center;justify-content:space-between;font:800 13px system-ui;letter-spacing:2px;color:#eac3ad}#hz343 .textButton{border:0;padding:7px 0;background:none;color:#ddbec9;font:13px system-ui;text-decoration:underline;text-underline-offset:4px;letter-spacing:0}#hz343 .teachArt{flex:1;min-height:110px;max-height:300px;display:grid;place-items:center;position:relative}#hz343 .teachArt canvas{width:auto;max-width:100%;height:100%;max-height:285px;object-fit:contain;filter:drop-shadow(0 15px 25px #100b14aa)}#hz343 .teachIcon{display:flex;align-items:center;justify-content:center;gap:25px;color:#efc098;width:100%}#hz343 .teachIcon svg{width:65px;height:65px}#hz343 .teach h2{font:650 clamp(23px,5.5vw,31px)/1.2 system-ui;letter-spacing:-.6px;margin:15px 0 12px;color:#fff0df}#hz343 .teach p{margin:0 0 23px;font:15px/1.7 system-ui;max-width:none}#hz343 .teachBottom{margin-top:auto}#hz343 .stepDots{display:flex;gap:6px;margin:14px 0}#hz343 .stepDots span{height:4px;flex:1;border-radius:2px;background:#7c5366}#hz343 .stepDots span.on{background:#f2bc99}#hz343.booting .brand,#hz343.booting .ver,#hz343.booting .gear,#hz343.booting .levelTag,#hz343.booting .bar,#hz343.booting .acid{visibility:hidden}#hz343 .readBadge{font:600 12px system-ui;color:#dcab90;margin:0 0 12px}#hz343 .empty{font:14px/1.7 system-ui;color:#d2b3c5;padding:20px 0}#hz343 .progressLine{height:4px;background:#574050;border-radius:3px;margin-top:14px;overflow:hidden}#hz343 .progressLine>span{display:block;height:100%;background:#ecb18c;transition:width .2s}
+@keyframes gentlePing{0%{opacity:.65;transform:scale(.98)}75%,100%{opacity:0;transform:scale(1.15)}}
+@media(max-width:400px){#hz343{border-radius:0}#hz343 .stage{border-radius:0}#hz343 .intro{padding:20px}#hz343 .intro h1{font-size:29px}#hz343 .intro .portrait{max-height:245px}#hz343 .facts>div{padding:9px}#hz343 .panel{padding:16px}#hz343 .head{top:-16px;margin:-16px -16px 16px;padding:14px}#hz343 .learn{min-height:104px;padding:13px 16px}#hz343 .hint{right:12px;min-width:65px;padding:8px 6px}#hz343 .intro .teachArt{max-height:210px}}
+@media(prefers-reduced-motion:reduce){#hz343 *,#hz343 *::before{animation:none!important;transition:none!important}}
+#hz343{width:min(100%,calc(66.6667dvh - 72px));min-width:min(100%,320px)}#hz343 .portrait{min-height:90px}
+#hz343 .portrait{flex:1 1 0;min-height:0}#hz343 .portrait svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:400px){#hz343 .intro .eyebrow{display:none}#hz343 .intro .introbrand{margin-bottom:10px}}
+
+#hz343{width:min(100%,calc(66.6667dvh - 88px))}#hz343 .brand{font-size:12px;letter-spacing:1.2px}#hz343 .levelTag{font-size:15px}#hz343 .bar{gap:7px}#hz343 .bar .ib{width:38px;height:38px;padding:9px;flex-shrink:0}#hz343 .percent{font-size:17px;min-width:42px}#hz343 .acid{border:0;background:transparent;padding:0;pointer-events:auto;cursor:pointer;border-radius:8px}#hz343 .acid:hover{background:#ffffff0d}#hz343 .learn{min-height:120px}#hz343 .learn .hintText{font-size:15px;line-height:1.55}#hz343 .introbrand{font-size:12px;letter-spacing:2px}#hz343.booting .learn{display:none}#hz343 .teachTop{gap:12px}#hz343 .teachTop>span{font-size:11px;letter-spacing:1px;max-width:150px}#hz343 .teachTop .textButton{white-space:nowrap}#hz343 .facts{grid-template-columns:repeat(2,minmax(0,1fr))}#hz343 .facts strong{overflow-wrap:anywhere}#hz343 .articleSection p,#hz343 .description{font-size:16px;line-height:1.72}#hz343 .discoveryArt{display:grid;place-items:center;padding:18px;color:#eac3a5}#hz343 .discoveryArt svg{width:65px;height:65px}#hz343 .controlsDetails{padding:13px 0;border-top:1px solid #b4949b33;font-size:14px}#hz343 .controlsDetails:first-of-type{margin-top:18px}#hz343 .controlsDetails summary{cursor:pointer;color:#e9c7d4}#hz343 .rangeLabel{display:block;margin:16px 0;font-size:14px;color:#e9d2db}#hz343 .rangeLabel input{display:block;width:100%;margin-top:10px;accent-color:#e6ad94}#hz343 input[type=range]{padding:0;height:22px;background:none;border:0;cursor:pointer}#hz343 .chartLegend{display:flex;flex-wrap:wrap;gap:8px 13px;margin:12px 0 18px;color:#d7bfce;font-size:12px}#hz343 .chartLegend span{display:inline-flex;align-items:center;gap:5px}#hz343 .chartLegend i{display:inline-block;width:8px;height:8px;border-radius:50%}#hz343 #h343history{border:1px solid #9c73864a;border-radius:12px}#hz343 button{transition:background-color .15s,box-shadow .15s}#hz343 .ib:hover,#hz343 .tile:hover,#hz343 .event:hover{border-color:#edb6a4a0;box-shadow:0 0 0 1px #edb6a420}#hz343 .ib:active,#hz343 .tile:active,#hz343 .event:active{transform:translateY(1px)}#hz343 .intro p{max-width:340px}#hz343 .booting .learn{visibility:hidden}
+@media(max-width:400px){#hz343 .brand{font-size:11px;letter-spacing:.8px}#hz343 .bar{left:10px;right:10px;gap:6px}#hz343 .bar .ib{width:35px;height:37px;padding:8px}#hz343 .percent{min-width:38px;font-size:16px}#hz343 .learn{min-height:122px}#hz343 .teachTop>span{max-width:125px;font-size:10px}#hz343 .intro h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){#hz343 *,#hz343 *::before{animation:none!important;transition:none!important}}
+
+</style>
+<div class="stage">
+<canvas id="h343cv" width="360" height="540" aria-label="VI SINH KHOANG MIỆNG"></canvas>
+<div id="h343level" class="levelTag"></div>
+<div class="brand">VI SINH KHOANG MIỆNG</div><div class="ver">V0.3.4.8</div>
+<button id="h343gear" class="ib gear" aria-label="Cài đặt"></button>
+<button id="h343acid" class="acid" type="button" aria-label="Xem môi trường và lịch sử pH"></button>
+<button id="h343hint" class="hint" aria-label="Chải răng" hidden></button>
+<div class="bar">
+<button id="h343action" class="ib action" aria-label="Tác vụ"></button>
+<span id="h343percent" class="percent">0%</span><div class="space"></div>
+<button id="h343play" class="ib quiet" aria-label="Tạm dừng"></button>
+<button id="h343audio" class="ib quiet" aria-label="Bật âm thanh"></button>
+<button id="h343camera" class="ib quiet" aria-label="Camera"></button>
+<button id="h343book" class="ib quiet" aria-label="Kho tri thức"></button>
+</div>
+<div id="h343tray" class="tray" hidden></div>
+<div id="h343panel" class="panel" hidden></div>
+<div id="h343intro" class="intro" data-phase="welcome">
+ <div class="introbrand">MÔ PHỎNG KHOA HỌC</div>
+ 
+ <div class="portrait" aria-hidden="true">
+ <svg viewBox="0 0 360 300">
+  <defs><radialGradient id="skin345" cx=".43" cy=".3" r=".8"><stop stop-color="#ffe0bb"/><stop offset=".65" stop-color="#f1b58b"/><stop offset="1" stop-color="#cc836b"/></radialGradient><linearGradient id="shirt345" x2=".7" y2="1"><stop stop-color="#df997a"/><stop offset="1" stop-color="#9c5762"/></linearGradient><linearGradient id="hair345" x2=".8" y2="1"><stop stop-color="#56313b"/><stop offset="1" stop-color="#291e2b"/></linearGradient></defs>
+  <ellipse cx="180" cy="268" rx="127" ry="17" fill="#160e1a" opacity=".2"/>
+  <path d="M65 293Q67 246 119 237L150 221H210L241 237Q293 246 295 293Z" fill="url(#shirt345)"/>
+  <path d="M151 205V235Q180 261 209 235V205" fill="#e4a181"/>
+  <path d="M119 237Q145 261 180 261Q215 261 241 237" fill="none" stroke="#f4b79a" stroke-width="5"/>
+  <ellipse cx="95" cy="155" rx="17" ry="24" fill="#e2a080"/><ellipse cx="265" cy="155" rx="17" ry="24" fill="#e2a080"/>
+  <path d="M102 113Q103 50 179 46Q257 49 258 113L257 172Q252 226 180 239Q108 226 103 172Z" fill="url(#skin345)"/>
+  <path d="M98 143Q81 69 125 42Q163 11 211 39Q270 35 268 117L258 148L249 105Q227 100 209 79Q180 116 119 102L109 148Z" fill="url(#hair345)"/>
+  <path d="M117 77Q158 38 202 53M134 87Q170 66 187 57" fill="none" stroke="#88544d" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+  <path d="M122 133Q136 125 148 132M212 132Q225 125 239 133" fill="none" stroke="#57313b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M125 153Q137 140 149 153M211 153Q223 140 235 153" fill="none" stroke="#4c2d37" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="121" cy="175" rx="15" ry="7" fill="#d87f7b" opacity=".45"/><ellipse cx="239" cy="175" rx="15" ry="7" fill="#d87f7b" opacity=".45"/>
+  <path d="M178 153Q171 170 181 171" fill="none" stroke="#ce8e75" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="smile"><path d="M146 186Q180 201 214 186Q202 215 180 216Q158 215 146 186Z" fill="#773747"/><path d="M149 187Q180 198 211 187L204 198Q180 205 156 198Z" fill="#fff2d8"/><path d="M167 210Q181 202 195 210Q181 220 167 210" fill="#e38584"/></g>
+  <g class="openMouth"><path d="M137 184Q180 168 223 184Q229 230 180 233Q131 230 137 184Z" fill="#522335"/><path d="M145 185Q180 173 215 185L211 196Q180 187 149 196Z" fill="#fff0d5"/><path d="M152 221Q180 203 208 221Q180 237 152 221Z" fill="#d4747f"/><path d="M153 219Q180 226 207 219L202 224Q180 229 158 224Z" fill="#f8e6c8"/><path d="M208 194q4-7 10-1l-1 10q-5 4-10-1Z" fill="#fff5dd"/><path d="M211 195l3 4 3-4M214 199v4" fill="none" stroke="#b49b82" stroke-width="1"/>
+  <g class="posteriorRing"><circle cx="213" cy="198" r="16" fill="none" stroke="#f5c992" stroke-width="2"/><path d="M229 198L278 185" fill="none" stroke="#f5c992" stroke-width="1.2"/><rect x="268" y="164" width="75" height="25" rx="9" fill="#392236"/><text x="305" y="181" fill="#ffe0b2" font-size="12" text-anchor="middle" font-family="system-ui">Răng hàm</text></g></g>
+ </svg>
+ </div>
+ <h1>Một nụ cười.<br>Một thế giới bên trong.</h1>
+ <p id="h343openingText">Từ nụ cười đến bề mặt một chiếc răng hàm.</p>
+ <button id="h343begin" class="primary" type="button"><svg viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg>CHƠI</button>
+ <div class="introver">v0.3.4.8</div>
+ <div class="teach">
+  <div class="teachTop"><span>VI SINH KHOANG MIỆNG</span><button id="h343skip" class="textButton" type="button">Bỏ qua hướng dẫn</button></div>
+  <div id="h343teachArt" class="teachArt"></div>
+  <h2 id="h343teachTitle"></h2><p id="h343teachText"></p>
+  <div class="teachBottom"><div id="h343steps" class="stepDots" aria-hidden="true"></div><button id="h343next" class="primary" type="button">Tiếp tục</button><button id="h343previous" class="textButton" type="button" style="margin-top:10px">Quay lại</button></div>
+ </div>
+</div>
+
+</div>
+<button id="h343learn" class="learn" type="button" aria-label="Đọc gợi ý và nguồn y văn"><span><strong id="h343learnTitle"></strong><span id="h343learnText" class="hintText"></span></span><span class="info" aria-hidden="true">i</span></button>
+<script>
+(()=>{
+"use strict";
+const root=document.getElementById('hz343'),$=s=>root.querySelector('#h343'+s),cv=$('cv'),g=cv.getContext('2d');
+const W=360,H=540,WH=1480,L=15,R=345,T=Math.PI*2;
+cv.width=W*2;cv.height=H*2;g.scale(2,2);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,u)=>a+(b-a)*u,rand=(a,b)=>a+random()*(b-a);
+const smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
+const durations=[17,25,24,29,32,18,30,38],colors=['#edcda7','#e5e7b1','#e1bf78','#d99a68','#d98690','#bba1df','#e6a36e','#ef6568'];
+const icons={
+pause:'<path d="M9 5v14M15 5v14" stroke-width="3"/>',play:'<path d="m8 5 12 7-12 7z"/>',
+zoom:'<circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6M7 10h6M10 7v6"/>',
+wide:'<path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
+normal:'<path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><circle cx="12" cy="12" r="3"/>',
+up:'<path d="m5 15 7-7 7 7" stroke-width="2.3"/>',down:'<path d="m5 9 7 7 7-7" stroke-width="2.3"/>',
+book:'<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3M6 11h3M15 8h3M15 11h3"/>',
+gear:'<path d="m10 3 4 0 1 3 3 1 3-1 1 4-2 2v2l2 2-2 4-3-1-2 1-1 2h-4l-1-3-3-1-2 1-2-4 2-2v-2l-2-2 2-4 3 1 2-1z"/><circle cx="12" cy="12" r="3"/>',
+eat:'<path d="m8 8 8-2 2 9-8 3zM8 8 2 5l3 7-2 5 7-1M16 6l6-3-2 7 2 5-4-1"/>',
+water:'<path d="M12 3c-2 5-7 9-7 13a7 7 0 0 0 14 0c0-4-5-8-7-13zM8 16c0 2 1 3 3 4"/>',
+brush:'<path d="M3 20h3L18 8l-3-3L3 17zM13 5l4-3 5 5-4 3M15 3l5 5M12 6l5 5"/>',
+sleep:'<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10z"/>',
+fluoride:'<path d="M12 3 3 7v6q0 5 9 9 9-4 9-9V7zM8 12h8M12 8v8"/>',
+control:'<path d="m8 8 8-2 2 9-8 3zM8 8 2 5l3 7-2 5 7-1M3 3l18 18"/>',
+special:'<path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6zM20 2v5M17.5 4.5h5"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8Q2 7 6 3Q10 1 12 8Q14 1 18 3Q22 7 12 8"/>',
+exam:'<path d="M4 3v7a5 5 0 0 0 10 0V3M2 3h4M12 3h4M9 15v2a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="11" r="3"/>',
+fill:'<path d="M4 5Q8 1 12 5Q16 1 20 5Q23 9 18 15L16 21L12 14L8 21L6 15Q1 9 4 5zM9 6h6v4H9z"/>',
+drill:'<path d="M5 21l8-10-4-3-8 10zM9 8l5-5 6 3-2 7-5-2M19 5l3-2"/>',
+root:'<path d="M4 5Q8 1 12 5Q16 1 20 5Q23 9 18 15L16 21L12 14L8 21L6 15Q1 9 4 5zM12 7v5l-3 7M12 12l3 7"/>',
+medicine:'<path d="M7 20a5 5 0 0 1-4-8l9-9a5 5 0 0 1 8 6l-9 9a5 5 0 0 1-4 2zM8 8l8 8"/>',
+drain:'<path d="M3 18l10-10 3 3L6 21zM12 7l5-5 5 5-5 5M18 17c-1 2-3 4-1 5s4-1 1-5z"/>',
+hospital:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h6M12 5v6M9 21v-6h6v6"/>',
+sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8M19 5q8 7 0 14"/>',
+mute:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6M22 9l-6 6"/>',
+speed:'<path d="m4 6 8 6-8 6zM13 6l8 6-8 6z"/>',
+reset:'<path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/>',
+close:'<path d="m6 6 12 12M18 6 6 18"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24">${icons[n]||icons.normal}</svg>`;
+const icon=(id,n)=>{$(id).innerHTML=svg(n)};
+icon('gear','gear');
+let seed=782;function sr(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+function layer(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function rect(c,x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function line(c,x,y,X,Y,f,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+function oval(c,x,y,rx,ry,f,s){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,T);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=.7;c.stroke()}}
+function path(c,d,f,s,w=1){let p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(p)}return p}
+function txt(c,s,x,y,f='#f5e3dc',size=10){c.font=size+'px monospace';c.fillStyle=f;c.fillText(s,x,y)}
+/* Retained anatomy */
+function surface(x){return 147+23*Math.exp(-((x-180)**2)/1500)-13*Math.exp(-((x-92)**2)/1400)-11*Math.exp(-((x-268)**2)/1300)+11*Math.pow(Math.abs(x-180)/180,5)}
+function dej(x){return 236+22*Math.exp(-((x-180)**2)/2600)+2.6*Math.sin(x*.145)+1.2*Math.cos(x*.063)}
+const ENTRY=surface(180),canal=(y,side=-1)=>180+side*52*smooth((y-490)/100);
+const rootD='M62 342 C67 388 89 444 90 480 L102 755 Q108 838 128 838 Q149 839 151 805 L166 640 Q180 601 194 640 L209 805 Q211 839 232 838 Q252 838 258 755 L270 480 C271 444 293 388 298 342';
+const edge=new Path2D(rootD),outer=new Path2D();
+outer.moveTo(L,surface(L));for(let x=L+1;x<=R;x++)outer.lineTo(x,surface(x));
+outer.bezierCurveTo(361,220,332,294,298,342);outer.bezierCurveTo(293,388,271,444,270,480);outer.lineTo(258,755);
+outer.quadraticCurveTo(252,838,232,838);outer.quadraticCurveTo(211,839,209,805);outer.lineTo(194,640);outer.quadraticCurveTo(180,601,166,640);
+outer.lineTo(151,805);outer.quadraticCurveTo(149,839,128,838);outer.quadraticCurveTo(108,838,102,755);outer.lineTo(90,480);
+outer.bezierCurveTo(89,444,67,388,62,342);outer.bezierCurveTo(28,294,-1,220,L,surface(L));outer.closePath();
+const enamel=new Path2D();enamel.moveTo(L,surface(L));for(let x=L+1;x<=R;x++)enamel.lineTo(x,surface(x));
+enamel.bezierCurveTo(361,220,332,294,298,342);enamel.bezierCurveTo(308,311,325,dej(294)+9,294,dej(294));
+for(let x=293;x>=66;x--)enamel.lineTo(x,dej(x));enamel.bezierCurveTo(35,dej(66)+9,52,311,62,342);
+enamel.bezierCurveTo(28,294,-1,220,L,surface(L));enamel.closePath();
+const pulp=new Path2D('M100 365 Q110 342 126 367 Q143 405 180 410 Q217 405 234 367 Q250 342 260 365 L248 475 Q238 530 240 590 L238 830 Q232 837 225 830 L218 610 Q215 548 180 535 Q145 548 142 610 L135 830 Q128 837 122 830 L120 590 Q122 530 112 475 Z');
+const bone=new Path2D('M0 410 Q22 404 44 398 Q65 399 77 416 Q110 441 145 421 Q180 399 215 421 Q250 441 283 416 Q300 399 316 398 Q339 404 360 410 V1215 H0Z');
+const gums=[new Path2D('M0 342 C18 340 31 326 40 311 Q49 295 55 311 L62 342 C65 373 74 389 74 420 Q48 413 26 422 L0 437Z'),new Path2D('M360 342 C342 340 329 326 320 311 Q311 295 305 311 L298 342 C295 373 286 389 286 420 Q312 413 334 422 L360 437Z')];
+const routes=[
+{p:[[0,1370],[85,1354],[158,1370],[238,1383],[360,1350]],w:34},
+{p:[[85,1354],[64,1270],[85,1190],[54,1080],[36,992],[64,906],[128,838]],w:13},
+{p:[[158,1370],[182,1290],[161,1202],[193,1112],[176,1015],[205,932],[232,838]],w:15},
+{p:[[238,1383],[280,1290],[265,1190],[300,1100],[286,1010],[326,930]],w:12},
+{p:[[85,1190],[124,1140],[161,1202]],w:5},{p:[[54,1080],[116,1040],[176,1015]],w:6},{p:[[193,1112],[245,1085],[300,1100]],w:6}];
+function pos(p,u){let d=[],n=0;for(let i=1;i<p.length;i++){let l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);d.push(l);n+=l}let r=clamp(u,0,1)*n;for(let i=0;i<d.length;i++){if(r<=d[i]||i===d.length-1){let a=p[i],b=p[i+1],k=clamp(r/(d[i]||1),0,1);return [mix(a[0],b[0],k),mix(a[1],b[1],k),Math.atan2(b[1]-a[1],b[0]-a[0])]}r-=d[i]}return [...p[0],0]}
+function trace(c,p){c.beginPath();c.moveTo(...p[0]);for(let i=1;i<p.length;i++)c.lineTo(...p[i])}
+const art={bg:layer(W,WH),tooth:layer(W,850),tex:layer(W,WH),pdl:layer(W,900),gum:layer(W,500),vessel:layer(W,WH),host:layer(W,H)};
+function build(){
+ let t=art.tex.getContext('2d');for(let i=0;i<27000;i++)rect(t,Math.floor(sr()*W),Math.floor(sr()*WH),1,1,i%2?'#ffffff12':'#0000000c');
+ let b=art.bg.getContext('2d'),z=b.createLinearGradient(0,0,0,650);z.addColorStop(0,'#211720');z.addColorStop(1,'#1b141e');rect(b,0,0,W,WH,z);
+ b.save();b.clip(bone);rect(b,0,390,W,825,'#9b7957');
+ let nodes=Array.from({length:32},(_,j)=>Array.from({length:12},(_,i)=>[i*33-9+(sr()-.5)*27,395+j*27+(sr()-.5)*25]));
+ for(let j=0;j<32;j++)for(let i=0;i<12;i++){let a=nodes[j][i],q=[];if(i<11&&sr()>.13)q.push(nodes[j][i+1]);if(j<31&&sr()>.08)q.push(nodes[j+1][clamp(i+(sr()>.6?1:0),0,11)]);if(j<31&&i>0&&sr()>.7)q.push(nodes[j+1][i-1]);for(let k of q){let w=4+sr()*8;line(b,...a,...k,'#a4825d',w+5);line(b,...a,...k,'#c7a77d',w);line(b,a[0]-1,a[1]-1,k[0]-1,k[1]-1,'#dfbf90',1.3)}}b.restore();b.strokeStyle='#c6aa80';b.lineWidth=2;b.stroke(bone);
+ path(b,'M0 1215 Q90 1178 180 1210 T360 1207 V1480 H0Z','#743e48','#ba7b7b');for(let y=1230;y<WH;y+=14)path(b,`M0 ${y} Q100 ${y-20} 180 ${y+7} T360 ${y}`,null,'#9c5b60',2);
+ let p=art.pdl.getContext('2d');p.save();p.beginPath();p.rect(0,398,W,490);p.clip();p.lineJoin='round';p.lineCap='round';p.strokeStyle='#c9ae86';p.lineWidth=25;p.stroke(edge);p.strokeStyle='#8d6f85';p.lineWidth=19;p.stroke(edge);p.strokeStyle='#b59aaf';p.lineWidth=15;p.stroke(edge);
+ const rp=[[62,342],[69,380],[80,430],[89,470],[94,560],[98,655],[102,755],[108,808],[117,831],[128,838],[139,832],[148,807],[157,728],[166,640],[180,620],[194,640],[202,728],[211,807],[220,832],[232,838],[243,831],[252,808],[258,755],[262,655],[266,560],[271,470],[280,430],[291,380],[298,342]];
+ for(let i=0;i<360;i++){let a=pos(rp,i/359),nx=-Math.sin(a[2]),ny=Math.cos(a[2]),dx=Math.cos(a[2]),dy=Math.sin(a[2]),tilt=a[1]<455?-3:a[1]>795?0:4;line(p,a[0]+nx*1.5,a[1]+ny*1.5,a[0]+nx*10+dx*tilt,a[1]+ny*10+dy*tilt,i%2?'#eee1c8':'#c5c7a0',.85)}p.restore();
+ let m=art.gum.getContext('2d');for(let q of gums){m.save();m.clip(q);z=m.createLinearGradient(0,300,0,445);z.addColorStop(0,'#e0acb1');z.addColorStop(.25,'#bd7c88');z.addColorStop(1,'#a26973');rect(m,0,295,W,165,z);for(let y=320;y<435;y+=8)path(m,`M0 ${y} Q35 ${y-8} 72 ${y+5} M288 ${y+5} Q325 ${y-8} 360 ${y}`,null,'#e0a2a142',1);m.restore();m.strokeStyle='#e2a7ae';m.lineWidth=1.2;m.stroke(q)}
+ t=art.tooth.getContext('2d');t.save();t.clip(outer);z=t.createLinearGradient(0,240,W,850);z.addColorStop(0,'#f0d9a9');z.addColorStop(.44,'#dfc08e');z.addColorStop(1,'#c29a6e');rect(t,0,0,W,850,z);
+ for(let x=35;x<=325;x+=6){let e=180+(x-180)*.48;path(t,`M${x} ${dej(x)} C${mix(x,e,.17)} 292 ${mix(x,e,.72)} 358 ${e} 425`,null,'#a482563c',1.3);path(t,`M${x+2} ${dej(x)} Q${mix(x,e,.36)+2} 335 ${e+2} 425`,null,'#fff0c17a',.8)}
+ for(let y=435;y<820;y+=7)for(let side of [-1,1]){let x=canal(y,side),w=18+13*(1-smooth((y-500)/340));path(t,`M${x-w} ${y+4} Q${x} ${y-5} ${x+w} ${y+3}`,null,'#99754d30',1)}
+ t.save();t.clip(enamel);z=t.createLinearGradient(0,115,0,342);['#fffef5','#f5eeeb','#e6d9dc','#f3ede5','#ccbfc6'].forEach((v,i)=>z.addColorStop(i/4,v));rect(t,0,110,W,235,z);
+ for(let x=L;x<=R;x+=7){let y=surface(x),e=dej(x),d=(180-x)*.055;path(t,`M${x} ${y} Q${x+d*.5+4} ${(y+e)/2} ${x+d} ${e}`,null,'#a38d9c54',1.6);path(t,`M${x+2} ${y+2} Q${x+d*.5+6} ${(y+e)/2} ${x+d+2} ${e-2}`,null,'#ffffffa8',1.4)}
+ for(let y=180;y<344;y+=5){let k=smooth((y-180)/164),x=15+47*k;path(t,`M${x} ${y} Q${x+22} ${y+6} 65 ${y+11} M${360-x} ${y} Q${338-x} ${y+6} 295 ${y+11}`,null,'#a38d9c40',1.2)}
+ for(let i=0;i<4;i++){t.beginPath();for(let x=L;x<=R;x++){let y=surface(x)+2+i*2.1;if(x===L)t.moveTo(x,y);else t.lineTo(x,y)}t.strokeStyle=['#ffffff','#fffffff0','#fffff181','#f6fff14b'][i];t.lineWidth=2;t.stroke()}
+ t.restore();t.beginPath();t.moveTo(62,342);t.bezierCurveTo(52,311,35,dej(66)+9,66,dej(66));for(let x=67;x<=294;x++)t.lineTo(x,dej(x));t.bezierCurveTo(325,dej(294)+9,308,311,298,342);t.strokeStyle='#c0ad8c';t.lineWidth=1.6;t.stroke();t.fillStyle='#bf596b';t.fill(pulp);t.drawImage(art.tex,0,0);t.restore();t.strokeStyle='#a6a58a';t.lineWidth=4.2;t.lineJoin='round';t.stroke(edge);t.strokeStyle='#d4c7a2';t.lineWidth=1.7;t.stroke(edge);t.strokeStyle='#dce5d9';t.lineWidth=1;t.stroke(outer);
+ path(m,'M53 310 Q55 325 62 342 M307 310 Q305 325 298 342',null,'#5c3541',1.7);
+ let v=art.vessel.getContext('2d');for(let r of routes)for(let [f,w] of [['#4b2934',r.w+6],['#b9757c',r.w+2],['#542a35',r.w],['#783b46',r.w*.66]]){trace(v,r.p);v.strokeStyle=f;v.lineWidth=w;v.lineCap='round';v.lineJoin='round';v.stroke()}
+}
+build();
+const atlas=[
+['Streptococcus sanguinis','chain','#efb895','Gram dương','Định cư sớm trên bề mặt răng.',.28,0],
+['Streptococcus gordonii','chain','#9dbfe1','Gram dương','Bám dính pellicle và tương tác với các loài khác.',.28,0],
+['Actinomyces oris','branch','#d0a6da','Gram dương','Dạng sợi hoặc que phân nhánh, tham gia định cư.',.3,0],
+['Streptococcus oralis','chain','#ddc0a0','Gram dương','Thành viên thường gặp của hệ vi sinh miệng.',.3,0],
+['Veillonella parvula','pair','#e6bb78','Gram âm','Sử dụng lactate do vi khuẩn khác tạo ra.',.04,0],
+['Streptococcus mutans','chain','#d990a8','Gram dương','Sinh acid, chịu acid và liên quan đến sâu răng.',1,0],
+['Streptococcus sobrinus','chain','#dba7be','Gram dương','Vi khuẩn sinh acid liên quan đến sâu răng.',.95,0],
+['Limosilactobacillus fermentum','rod','#e2a47f','Gram dương','Lên men carbohydrate, có thể tồn tại trong môi trường acid.',.85,1],
+['Scardovia wiggsiae','rod','#d6b2c6','Gram dương','Vi khuẩn sinh acid trong tổn thương sâu răng.',.85,1],
+['Bifidobacterium dentium','branch','#ba9ed7','Gram dương','Hình thái đa dạng, đôi khi phân nhánh.',.8,1],
+['Olsenella uli','rod','#d6bc98','Gram dương','Vi khuẩn kỵ khí ghi nhận trong nhiễm khuẩn nội nha.',.5,1],
+['Porphyromonas endodontalis','shortrod','#bb829b','Gram âm','Liên quan đến nhiễm khuẩn nội nha.',.05,2],
+['Prevotella intermedia','shortrod','#a1a8d1','Gram âm','Có thể hiện diện trong nhiễm khuẩn nội nha và nha chu.',.05,2],
+['Parvimonas micra','single','#d3bd91','Gram dương','Cầu khuẩn kỵ khí trong nhiễm khuẩn miệng đa loài.',.05,2],
+['Treponema denticola','spiral','#e3b7bf','Gram âm','Xoắn khuẩn di động liên quan một số bệnh lý miệng.',.02,2],
+['Fusobacterium nucleatum','spindle','#dc9bd6','Gram âm','Kết nối nhiều loài trong biofilm.',.05,3],
+['Actinomyces israelii','branch','#97b8d7','Gram dương','Dạng sợi phân nhánh, liên quan một số nhiễm khuẩn quanh chóp.',.1,3],
+['Streptococcus anginosus','chain','#d7c18b','Gram dương','Có thể liên quan đến nhiễm khuẩn sinh mủ.',.25,4],
+['Streptococcus intermedius','chain','#e7bd91','Gram dương','Có thể tham gia nhiễm khuẩn áp xe.',.25,4],
+['Prevotella nigrescens','shortrod','#b794cf','Gram âm','Có thể hiện diện trong nhiễm khuẩn quanh chóp.',.05,4]
+].map((a,id)=>({id,name:a[0],form:a[1],color:a[2],gram:a[3],role:a[4],acid:a[5],zone:a[6]}));
+const short=a=>a.name[0]+'. '+a.name.split(' ').slice(1).join(' ');
+function bead(c,x,y,r,col){oval(c,x,y,r+.4,r+.4,'#45313f');let z=c.createRadialGradient(x-r*.38,y-r*.42,.1,x,y,r);z.addColorStop(0,'#f4f8df');z.addColorStop(.3,col);z.addColorStop(.74,col);z.addColorStop(1,'#704856');oval(c,x,y,r,r,z);oval(c,x-r*.28,y-r*.33,r*.24,r*.19,'#eff7dfb0')}
+function capsule(c,l,r,col){let p=new Path2D();p.moveTo(-l/2+r,-r);p.lineTo(l/2-r,-r);p.arc(l/2-r,0,r,-Math.PI/2,Math.PI/2);p.lineTo(-l/2+r,r);p.arc(-l/2+r,0,r,Math.PI/2,Math.PI*1.5);p.closePath();let z=c.createLinearGradient(0,-r,0,r);z.addColorStop(0,'#eff4d9');z.addColorStop(.3,col);z.addColorStop(.7,col);z.addColorStop(1,'#674451');c.fillStyle=z;c.fill(p);c.strokeStyle='#49303e';c.lineWidth=.65;c.stroke(p)}
+function sprite(c,id,v=0){
+ let a=atlas[id],f=a.color;
+ if(a.form==='chain'){let n=3+v%3;for(let i=0;i<n;i++)bead(c,(i-(n-1)/2)*4.7,Math.sin(i*.8+v)*1.4,2.65,f)}
+ else if(a.form==='pair'){bead(c,-2.4,0,2.8,f);bead(c,2.4,.6,2.8,f)}
+ else if(a.form==='single')bead(c,0,0,3.2,f);
+ else if(a.form==='rod'||a.form==='shortrod')capsule(c,a.form==='rod'?15:10,2.7,f);
+ else if(a.form==='branch'){c.lineCap='round';path(c,'M-8 3 Q-2 0 6 -4 M-1 0 Q0 -5 1 -7 M3 -2 L7 2',null,'#49303e',4.5);path(c,'M-8 3 Q-2 0 6 -4 M-1 0 Q0 -5 1 -7 M3 -2 L7 2',null,f,2.9);path(c,'M-7 2 Q-2 -1 4 -4',null,'#e9dced',.8)}
+ else if(a.form==='spindle'){path(c,'M-10 0 Q-3 -4 3 -2.7 Q7 -1.8 10 0 Q3 4 -3 2.7 Q-7 1.8 -10 0Z',f,'#644252',.8);path(c,'M-6 -.5 Q0 -2 6 -.5',null,'#f6e1ed',.8)}
+ else{path(c,'M-11 0 Q-9 -5 -6 0 T0 0 T6 0 T12 0',null,'#704758',3.5);path(c,'M-11 0 Q-9 -5 -6 0 T0 0 T6 0 T12 0',null,f,1.9)}
+}
+const sprites=atlas.map(a=>Array.from({length:6},(_,i)=>{let c=layer(72,48),x=c.getContext('2d');x.translate(36,24);x.scale(2,2);sprite(x,a.id,i);return c}));
+/* Procedural audio uses a separate clock and never consumes model randomness. */
+const Audio={
+ on:false,c:null,master:null,music:null,effects:null,next:0,index:0,voices:0,volume:.55,musicLevel:.65,effectsLevel:.7,preferred:true,lastBrushSound:0,
+ read(){try{const p=JSON.parse(localStorage.getItem('oral-audio-v1')||'null');if(p){for(const k of ['volume','musicLevel','effectsLevel'])if(Number.isFinite(p[k]))this[k]=clamp(p[k],0,1);this.preferred=p.preferred!==false}}catch(_){}},
+ save(){try{localStorage.setItem('oral-audio-v1',JSON.stringify({volume:this.volume,musicLevel:this.musicLevel,effectsLevel:this.effectsLevel,preferred:this.preferred}))}catch(_){}},
+ async resume(){
+  if(!this.preferred)return false;
+  try{
+   if(!this.c){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;this.c=new AC();this.master=this.c.createGain();this.music=this.c.createGain();this.effects=this.c.createGain();const limit=this.c.createDynamicsCompressor();limit.threshold.value=-16;limit.knee.value=20;limit.ratio.value=4;this.music.connect(this.master);this.effects.connect(this.master);this.master.connect(limit);limit.connect(this.c.destination);this.levels()}
+   await this.c.resume();this.on=this.preferred&&this.c.state==='running';if(!this.preferred)await this.c.suspend().catch(()=>{});this.next=this.c.currentTime+.08;return this.on;
+  }catch(_){this.on=false;return false}
+ },
+ levels(){if(!this.c)return;const t=this.c.currentTime;this.master.gain.setTargetAtTime(this.volume*.32,t,.06);this.music.gain.setTargetAtTime(this.lastActive===false?.0001:this.musicLevel,t,.06);this.effects.gain.setTargetAtTime(this.effectsLevel,t,.06)},
+ setLevel(key,value){if(!['volume','musicLevel','effectsLevel'].includes(key))return;this[key]=clamp(value,0,1);this.levels();this.save()},
+ async toggle(){this.preferred=!this.preferred;this.save();if(this.preferred)await this.resume();else{this.on=false;if(this.c)await this.c.suspend().catch(()=>{})}},
+ note(f,d=.5,v=.06,type='sine',delay=0,bus='effects'){
+  if(!this.on||!this.c||this.voices>=24||this.c.state!=='running')return;
+  const t=this.c.currentTime+delay,o=this.c.createOscillator(),a=this.c.createGain();this.voices++;o.type=type;o.frequency.value=f;a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+.025);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(this[bus]);o.onended=()=>{o.disconnect();a.disconnect();this.voices=Math.max(0,this.voices-1)};o.start(t);o.stop(t+d+.03);
+ },
+ tone(f,d=.2,v=.05,type='sine',delay=0){this.note(f,d,v,type,delay)},
+ noise(duration=.22,volume=.03,frequency=1500){
+  if(!this.on||!this.c||this.voices>=24||this.c.state!=='running')return;
+  const c=this.c,n=Math.floor(c.sampleRate*duration),b=c.createBuffer(1,n,c.sampleRate),data=b.getChannelData(0);let z=0;
+  for(let i=0;i<n;i++){z=(z+.18*(Math.sin(i*12.9898+this.index)*43758.5453%1))/1.12;data[i]=z}
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),a=c.createGain(),t=c.currentTime;this.voices++;s.buffer=b;f.type='bandpass';f.frequency.value=frequency;f.Q.value=.7;a.gain.setValueAtTime(volume,t);a.gain.exponentialRampToValueAtTime(.0001,t+duration);s.connect(f);f.connect(a);a.connect(this.effects);s.onended=()=>{s.disconnect();f.disconnect();a.disconnect();this.voices=Math.max(0,this.voices-1)};s.start();
+ },
+ effect(kind){
+  if(kind==='water'){this.note(784,.3,.045);this.note(1046,.4,.03,'sine',.09);this.noise(.22,.015,800)}
+  else if(kind==='brush')this.noise(.27,.04,1900);
+  else if(kind==='fill'||kind==='sealant'){this.note(440,.55,.04);this.note(659,.7,.025,'sine',.12)}
+  else if(kind==='root'||kind==='drain'){this.note(294,.7,.035,'triangle');this.note(440,.8,.025,'sine',.12)}
+  else if(kind==='eat'){this.note(587,.14,.035);this.note(880,.2,.018,'sine',.06)}
+  else if(kind==='discover'){this.note(659,.5,.035);this.note(988,.65,.02,'sine',.12)}
+  else{this.note(392,.45,.03);this.note(523,.6,.018,'sine',.1)}
+ },
+ tick(active,stage){
+  if(!this.on||!this.c||this.c.state!=='running')return;const t=this.c.currentTime;
+  if(this.lastActive!==active){this.music.gain.setTargetAtTime(active?this.musicLevel:.0001,t,.25);this.lastActive=active}
+  if(!active){this.next=t+.15;return}
+  if(t>=this.next){
+   const early=[0,7,12,14,10,7,3,14,12,7,10,3,0,7,14,12],late=[0,7,10,14,12,7,3,10,0,10,14,7,5,12,10,7],sequence=stage<4?early:late;
+   const i=this.index++,base=146.83,trans=[0,5,3,7][Math.floor(i/16)%4];
+   if(i%8!==5)this.note(base*2**((sequence[i%16]+trans)/12),1.8,.045,'sine',0,'music');
+   if(i%8===0){this.note(base*2**(trans/12)/2,3.8,.055,'sine',0,'music');this.note(base*2**((trans+7)/12),3.2,.018,'triangle',.13,'music')}
+   this.next=t+(stage<4?.69:.76);
+  }
+  if(typeof S!=='undefined'&&S.brush&&t-this.lastBrushSound>.34){this.lastBrushSound=t;this.effect('brush')}
+ },
+ dispose(){this.on=false;if(this.c)this.c.close().catch(()=>{})}
+};Audio.read();
+
+/* Qualitative educational model. Relative indices are not clinical measurements. */
+const FIXED_STEP=1/60;
+let runSeed=3436,randomState=runSeed,simulationAccumulator=0;
+function random(){randomState=(randomState+0x6D2B79F5)>>>0;let t=randomState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
+function initializeEnvironment(){
+ Object.assign(S,{seed:runSeed,saliva:1,buffer:1,lactate:0,otherAcid:0,peroxide:0,oxygen:1,sealant:null,localPH:new Float32Array(27).fill(7),history:[],events:[],historyClock:0,brushX:-70,brushManual:false,brushPointer:false,brushVisited:new Float32Array(27),inspectionBin:13});
+}
+function logAction(kind){S.events.push({time:S.time,kind});if(S.events.length>40)S.events.shift()}
+function sealantAt(x){return S.sealant?Math.exp(-(((x-S.sealant.x)/S.sealant.width)**2))*.88:0}
+function relativeOxygen(x){return Math.exp(-height(x)/28)}
+function growthFitness(c){
+ let acidTolerant=[5,6,7,8,9,10].includes(c.id),fit=S.ph<5.5?(acidTolerant?1:.28):1;
+ if(c.id===4)fit*=clamp(.25+S.lactate*.7,.25,1.4);
+ if(c.id===5||c.id===6)fit*=1-S.peroxide*.5;
+ return fit*(c.sealed?.05:1);
+}
+function chooseGrowthParent(cells,counts){
+ let parent=cells[Math.floor(rand(0,cells.length))],score=growthFitness(parent)/(1+counts[bin(parent.x)]);
+ for(let i=0;i<6;i++){let q=cells[Math.floor(rand(0,cells.length))],s=growthFitness(q)/(1+counts[bin(q.x)]);if(random()<s/(s+score+.001)){parent=q;score=s}}
+ return parent;
+}
+function biofilm(dt){
+ const counts=new Float32Array(27),activeCounts=new Float32Array(27);let weighted=0,producers=0,consumers=0,surfaceCells=0,ox=0;
+ for(const c of S.cells){
+  c.age+=dt;c.division=Math.max(0,c.division-dt);if(c.bonus)c.life-=dt;if(c.sealed)c.life=Number.isFinite(c.life)?c.life-dt:45;if(c.zone!==0)continue;
+  counts[bin(c.x)]++;surfaceCells++;const o=relativeOxygen(c.x);ox+=o;
+  const available=c.sealed?.06:1;activeCounts[bin(c.x)]+=available;weighted+=atlas[c.id].acid*Math.min(1,c.age/.7)*available;
+  if(!c.sealed&&(c.id===0||c.id===1))producers+=o*(S.ph>5.5?1:.2);
+  if(!c.sealed&&c.id===4)consumers++;
+ }
+ S.cells=S.cells.filter(c=>(!c.bonus&&!c.sealed)||c.life>0);S.coverage=Array.from(counts).filter(v=>v>0).length/27;S.oxygen=surfaceCells?ox/surfaceCells:1;
+ const flowTarget=S.sleep>0?.25:1+Math.min(.35,S.substrate*.3);
+ S.saliva=mix(S.saliva,flowTarget,1-Math.exp(-dt*.35));S.buffer=mix(S.buffer,S.saliva,1-Math.exp(-dt*.14));
+ S.peroxide=mix(S.peroxide,clamp(producers/65,0,1),1-Math.exp(-dt*.25));
+ const sat=S.substrate/(S.substrate+.24),production=clamp(weighted/43,0,1.05)*sat;
+ const used=Math.min(S.lactate,dt*.075*(consumers/12)*S.lactate);
+ S.lactate=clamp(S.lactate+dt*production*.38-used-dt*S.lactate*(.1*S.saliva+(S.water>0?.32:0)),0,3);
+ S.otherAcid=clamp(S.otherAcid+used*.65-dt*S.otherAcid*(.1*S.saliva+(S.water>0?.22:0)),0,2);
+ for(let i=0;i<27;i++){
+  const n=(counts[Math.max(0,i-1)]+2*counts[i]+counts[Math.min(26,i+1)])/4,active=activeCounts[i];
+  if(!S.brush&&active>1){S.eps[i]=clamp(S.eps[i]+dt*.015*active*S.substrate,0,1);if(S.eps[i]>.56)S.mature[i]=Math.max(S.mature[i],(S.eps[i]-.4)/.6)}
+  const target=Math.min(23,n*3.1);S.loose[i]=mix(S.loose[i],target,1-Math.exp(-dt*1.8));
+ }
+ const m=S.mature.reduce((a,v)=>a+v,0)/27;
+ let drop=2.65*production*(.8+.2*m)+.29*S.lactate+.24*S.otherAcid;
+ drop/=Math.max(.52,.75+.25*S.buffer);if(S.water>0)drop*=.52;
+ const goal=clamp(7-drop,3.8,7),recovery=(.19+.18*S.saliva)/(1+.5*m),speed=goal<S.ph?.55:S.water>0?.85:recovery;
+ S.ph=mix(S.ph,goal,1-Math.exp(-dt*speed));S.gaugePh=mix(S.gaugePh,S.ph,1-Math.exp(-dt*3.4));
+ for(let i=0;i<27;i++){
+  const density=clamp(counts[i]/8,0,1),localDrop=(S.eps[i]+S.mature[i])*.22*density*sat;
+  S.localPH[i]=clamp(S.ph-localDrop,3.8,7);
+  S.acid[i]=mix(S.acid[i],clamp((7-S.localPH[i])*.4+counts[i]*S.substrate*.045,0,2.5),1-Math.exp(-dt*.4));
+ }
+ const local=interpolate(S.localPH,S.lesionX);if(local<5.5)S.acidTime+=dt;else S.acidTime=Math.max(0,S.acidTime-dt*2);
+}
+function mineralDrive(){
+ const ph=interpolate(S.localPH,S.lesionX),loss=Math.max(0,5.5-ph)/1.1,gain=Math.max(0,ph-5.5)/1.5,f=protection(),barrier=sealantAt(S.lesionX);
+ return loss*(1-f)*(1-barrier)-gain*(.22+.5*f)*clamp(S.saliva,.2,1.35);
+}
+function startBrush(){
+ if(S.brush)return;S.lastBrush=S.time;S.fluoride=Math.max(S.fluoride,.55);S.fluorideGlow=2;S.brush=.001;S.brushX=-70;S.brushManual=false;S.brushPointer=false;S.brushVisited.fill(0);logAction('brush');
+}
+function updateBrush(dt){
+ if(!S.brush)return;const realDt=dt/S.speed;S.brush+=realDt;
+ if(!S.brushManual)S.brushX=mix(-70,430,clamp(S.brush/4.2,0,1));const x=S.brushX;
+ S.cells=S.cells.filter(c=>{
+  if(c.zone||c.sealed||Math.abs(c.x-x)>45)return true;const exposed=clamp((1-S.mature[bin(c.x)]*.5)*realDt*9,0,1);if(random()>exposed)return true;
+  particle(c.x,c.y,atlas[c.id].color,rand(-28,28),-22);return false;
+ });
+ S.food=S.food.filter(f=>Math.abs(f.x-x)>45);
+ for(let i=0;i<27;i++)if(Math.abs(bx(i)-x)<45){S.brushVisited[i]=clamp(S.brushVisited[i]+realDt*2.8,0,1);S.loose[i]*=Math.exp(-realDt*9);S.eps[i]*=Math.exp(-realDt*2.5);S.mature[i]*=Math.exp(-realDt*.34)}
+ if(S.brush>=(S.brushManual?6:4.2))finishBrush();
+}
+function finishBrush(){
+ const cleaned=S.brushVisited.reduce((a,v)=>a+v,0)/27;S.substrate*=1-.7*cleaned;S.lactate*=1-.5*cleaned;S.bloom=0;S.bloomDelay=0;S.regrow=3;S.growthClock=0;S.brush=0;S.brushPointer=false;S.brushManual=false;S.brushQueue=false;S.water=Math.max(S.water,.6);notice('ĐÃ CHẢI VÙNG TIẾP CẬN','',2.6);
+}
+function recordHistory(force=false){
+ if(!force&&S.time-S.historyClock<1)return;S.historyClock=S.time;
+ const counts=new Array(20).fill(0);for(const c of S.cells)counts[c.id]++;
+ S.history.push({t:S.time,ph:S.ph,local:interpolate(S.localPH,S.lesionX),phs:Array.from(S.localPH),flow:S.saliva,lactate:S.lactate,level:S.level,counts});if(S.history.length>180)S.history.shift();
+}
+function drawSealant(){
+ if(!S.sealant)return;const {x,width:w}=S.sealant;g.beginPath();g.moveTo(x-w,surface(x-w)-2);
+ for(let u=x-w;u<=x+w;u+=2)g.lineTo(u,surface(u)-2);
+ for(let u=x+w;u>=x-w;u-=2)g.lineTo(u,surface(u)-8+4*Math.cos((u-x)/w*Math.PI/2));g.closePath();g.fillStyle='#f8dcb8';g.fill();g.strokeStyle='#edaa85';g.lineWidth=1;g.stroke();
+}
+function brushFromPointer(e){const r=cv.getBoundingClientRect(),screenX=(e.clientX-r.left)*W/r.width;S.brushX=clamp((screenX-W/2)/S.scale+S.cx,L-20,R+20);S.brushManual=true;S.brushPointer=true;drag=null}
+
+/* Local biofilm dynamics */
+let S,panel='',collected=new Set(),hits=[],anchors=new Map(),drag=null,trayKey='',percentKey='',acidStyle=0,acidKey='';
+const bin=x=>clamp(Math.floor((x-L)/(R-L)*27),0,26),bx=i=>L+(i+.5)*(R-L)/27;
+function world(){return {
+time:0,level:0,p:0,hold:0,lesionX:180,front:ENTRY,necrosis:0,abscess:0,systemic:0,cells:[],food:[],particles:[],white:[],proteins:[],fills:[],
+loose:new Float32Array(27),eps:new Float32Array(27),mature:new Float32Array(27),acid:new Float32Array(27),
+ph:7,gaugePh:7,substrate:.65,acidTime:0,regrow:0,lastBrush:0,growthClock:0,meal:0,mealPulse:0,wave:0,coverage:0,
+water:0,sleep:0,brush:0,brushQueue:false,fluoride:0,fluorideGlow:0,community:false,rinse:false,varnish:false,control:0,bloom:0,bloomDelay:0,bloomClock:0,
+toast:null,speed:1,paused:false,ended:false,view:0,scale:1.7,cx:180,cy:188,pin:null,treatment:null,rootTreated:false,drained:false,sourceControlled:false,painRelief:0,medicalCare:false,
+blood:routes.flatMap((r,j)=>Array.from({length:j===0?26:j<4?13:5},()=>({j,u:rand(0,1),v:rand(.04,.085),off:rand(-.4,.4)})))
+}}
+function interpolate(a,x){let p=clamp((x-L)/(R-L)*27-.5,0,26),i=Math.floor(p);return mix(a[i],a[Math.min(26,i+1)],smooth(p-i))}
+const epsHeight=x=>interpolate(S.eps,x)*17+interpolate(S.mature,x)*16;
+const height=x=>epsHeight(x)+interpolate(S.loose,x);
+function notice(a,b='',d=3){S.toast={a,b,end:S.time+d}}
+function particle(x,y,f,vx=rand(-8,8),vy=-5,life=1.4){if(S.particles.length<160)S.particles.push({x,y,f,vx,vy,life,max:life})}
+function cell(id,x,y,zone=0,age=0){return{id,x,y,zone,age,a:rand(-1.5,1.5),variant:Math.floor(rand(0,6)),phase:rand(0,T),division:0,birth:null,bonus:false,life:Infinity,route:null}}
+function attach(id,x,age=0){let c=cell(id,x,surface(x)-3.5,0,age);S.cells.push(c);return c}
+function addFood(n){for(let i=0;i<n&&S.food.length<70;i++)S.food.push({x:rand(L+3,R-3),y:rand(48,82),v:rand(25,42),size:rand(2.8,5),life:7,landed:false})}
+function divide(parent,bonus=false){
+ let x=clamp(parent.x+rand(-12,12),L+3,R-3),depth=surface(parent.x)-parent.y;
+ let y=surface(x)-clamp(depth+rand(-3,12),3.5,Math.max(7,height(x)*.9));
+ let c=cell(parent.id,x,y);c.birth={x:parent.x,y:parent.y};c.bonus=bonus;c.life=bonus?rand(13,23):Infinity;parent.division=.7;S.cells.push(c)
+}
+function grow(n=2,bonus=false){
+ if(S.brush||S.regrow>0)return;
+ let cells=S.cells.filter(c=>c.zone===0&&c.age>.65&&!c.sealed);
+ if(!cells.length){
+ if(S.cells.some(c=>c.zone===0))return;
+ let sites=Array.from(S.mature).map((v,j)=>({v,j})).filter(v=>v.v>.12);
+ for(let i=0;i<5;i++){let x=sites.length?bx(sites[Math.floor(rand(0,sites.length))].j)+rand(-4,4):L+20+i*(R-L-40)/4;attach(i%4,x)}return
+ }
+ let counts=new Uint16Array(27);for(let c of cells)counts[bin(c.x)]++;
+ for(let i=0;i<n;i++){
+ if(S.cells.filter(c=>c.zone===0).length>=(bonus?245:175))break;
+ let parent=chooseGrowthParent(cells,counts);
+ if(!bonus&&random()<.17){
+ let pool=Math.min(7,Math.max(3,Math.floor(S.time/4)+1)),id=Math.floor(rand(0,pool));if(pool===7&&S.ph<5.8&&random()<.42)id=5+Math.floor(rand(0,2));
+ let x=clamp(parent.x+rand(-10,10),L+3,R-3),c=attach(id,x);c.y=Math.min(c.y,parent.y+2)
+ }else divide(parent,bonus)
+ }}
+
+function protection(){return clamp(S.fluoride*.53+(S.community?.16:0)+(S.rinse?.1:0),0,.78)}
+
+function syncDepth(){let e=surface(S.lesionX),d=dej(S.lesionX);S.front=S.level<2?e:S.level===2?mix(e+2,d,S.p):S.level===3?mix(d,410,S.p):S.level===4?mix(410,825,S.p):825}
+function width(y,x,level,p){let e=surface(x),d=dej(x);if(y<d){let u=clamp((y-e)/(d-e),0,1),m=level>2?1:smooth(p);return Math.max(1,(3.1+6.2*m)*(1-.48*u)+Math.sin(y*.24)*.65)}let u=clamp((y-d)/(410-d),0,1);return 5+(35+65*(level>3?1:p))*smooth((y-d)/28)*Math.pow(Math.max(0,Math.sin(Math.PI*u)),.75)}
+function opening(y){return Math.min(width(y,S.lesionX,S.level,S.p),Math.max(0,(S.front-y)*1.3))}
+function zone(){return S.level<3?0:S.level===3?1:S.level===4?2:S.level===5?3:4}
+function waveLegacy(z){
+ if(S.sourceControlled||!z)return;let pool=atlas.filter(a=>a.zone===z),existing=S.cells.filter(c=>c.zone===z);if(!pool.length||existing.length>=90)return;
+ for(let i=0;i<Math.min(9,90-existing.length);i++){let p,x,y,X=S.lesionX;
+ if(z===1){if(S.front<dej(X)+9)continue;y=rand(dej(X)+4,Math.max(dej(X)+5,Math.min(402,S.front-5)));x=X+rand(-.8,.8)*opening(y);p=[[X,dej(X)],[x,y]]}
+ if(z===2){let side=i%2?1:-1;y=rand(414,Math.max(415,Math.min(814,S.front-5)));x=canal(y,side)+rand(-3,3);p=[[180,413]];if(y>490)p.push([180,490]);if(y>590)p.push([180+side*52,590]);p.push([x,y])}
+ if(z===3)p=[[128,824],[128+rand(-7,7),rand(836,854)]];
+ if(z===4){let a=rand(0,T),r=rand(1,Math.max(2,S.abscess*.65));p=[[128,840],[128+Math.cos(a)*r,840+S.abscess*.35+Math.sin(a)*r*.65]]}
+ if(p){let c=cell(pool[i%pool.length].id,p[0][0],p[0][1],z,1);c.route={p,u:0,d:rand(2.1,3.8)};S.cells.push(c)}
+ }}
+/* Continuous mineral loss and reversal across early stage boundaries */
+/* Restoration logic retained */
+function persistFill(){S.fills.push({x:S.lesionX,level:S.level,p:S.p,depth:Math.max(surface(S.lesionX)+3,Math.min(410,S.front))})}
+function finishTreatment(t){
+ if(t.kind==='sealant'){S.sealant={x:S.lesionX,width:42};for(const c of S.cells)if(c.zone===0&&Math.abs(c.x-S.lesionX)<42){c.sealed=true;c.y=surface(c.x)-1}notice('ĐÃ TRÁM BÍT HỐ RÃNH','',3);Audio.effect('sealant')}
+ if(t.kind==='fill'){
+ persistFill();S.level=0;S.p=0;S.hold=0;S.cells=S.cells.filter(c=>c.zone===0&&!c.bonus&&random()<.08);
+ S.food=[];S.loose.fill(0);S.eps.fill(0);S.mature.fill(0);S.acid.fill(0);S.ph=7;S.gaugePh=7;S.substrate=.2;S.acidTime=0;S.regrow=5;S.necrosis=0;
+ S.lesionX=clamp(S.fills[S.fills.length-1].x+(S.fills.length%2?23:-39),110,250);
+ S.view=0;S.pin=null;S.ended=false;syncDepth();notice('ĐÃ PHỤC HỒI','',3);Audio.tone(660,.3,.06)
+ }
+ if(t.kind==='root'){persistFill();S.rootTreated=true;S.sourceControlled=true;S.cells=S.cells.filter(c=>c.zone===0);notice('KIỂM SOÁT NGUỒN','',4)}
+ if(t.kind==='drain'){S.drained=true;S.abscess*=.32;S.cells=S.cells.filter(c=>c.zone!==4||random()<.35);notice('ĐÃ DẪN LƯU','Vẫn cần xử lý nguồn nhiễm',5)}
+ if(t.kind==='hospital'){persistFill();S.medicalCare=true;S.sourceControlled=true;S.rootTreated=true;S.drained=true;S.cells=S.cells.filter(c=>c.zone===0);S.ended=false;notice('CHĂM SÓC KHẨN CẤP','',4)}
+ endingTreatment(t);syncTray(true);sync()
+}
+function treatment(kind,duration=4){if(S.treatment||S.brush)return;logAction(kind);Audio.effect(kind);S.treatment={kind,time:0,duration};S.ended=false;S.view=0;S.pin=null;if(kind==='drain')S.pin={x:180,y:880,s:1};syncTray(true);sync()}
+function immunity(dt){
+ if(S.level<4)return;
+ if(endingSourcesActive()&&random()<dt*2.8&&S.white.length<65){let bone=S.level>=5,y=bone?rand(870,1050):clamp(S.front+rand(10,75),440,815),x=bone?rand(30,320):canal(y);S.white.push({x,y,X:bone?128:canal(S.front),Y:bone?840+S.abscess*.35:S.front,v:rand(13,27),kind:random()<.25?1:0,life:rand(9,20),cool:0,a:rand(0,T)})}
+ let dead=new Set();for(let q of S.white){q.cool=Math.max(0,q.cool-dt);let best=null,near=50;for(let c of S.cells){if(c.zone<2||dead.has(c))continue;let d=Math.hypot(c.x-q.x,c.y-q.y);if(d<near){near=d;best=c}}let dx=(best?best.x:q.X)-q.x,dy=(best?best.y:q.Y)-q.y,d=Math.hypot(dx,dy)||1;if(d>4){q.x+=dx/d*Math.min(d,q.v*dt);q.y+=dy/d*Math.min(d,q.v*dt)}if(best&&near<8&&!q.cool){dead.add(best);q.cool=2;particle(q.x,q.y,'#dce7ce')}q.life-=dt}S.cells=S.cells.filter(c=>!dead.has(c));S.white=S.white.filter(q=>q.life>0);
+ if(endingSourcesActive()&&random()<dt*2&&S.proteins.length<50){let y=S.level>=5?840+S.abscess*.35+rand(-65,65):clamp(S.front+rand(-25,40),425,810);S.proteins.push({x:S.level>=5?128+rand(-65,65):canal(y),y,a:rand(0,T),kind:random()<.5,life:rand(4,8)})}
+ for(let q of S.proteins){q.life-=dt;q.a+=dt*.25}S.proteins=S.proteins.filter(q=>q.life>0)
+}
+function update(dt){
+ if(introActive||S.paused||panel||S.ended&&!S.treatment)return;
+ S.time+=dt;S.meal+=dt;S.mealPulse+=dt;S.wave+=dt;S.regrow=Math.max(0,S.regrow-dt);S.fluoride=Math.max(0,S.fluoride-dt*(S.varnish?.0025:.012));S.fluorideGlow=Math.max(0,S.fluorideGlow-dt);
+ for(let n of ['control','painRelief','water','sleep'])S[n]=Math.max(0,S[n]-dt);
+ S.substrate*=Math.exp(-dt*(S.water>0?.6:.065));
+ if(S.mealPulse>(S.control>0?25:7)&&!S.sleep&&!S.brush&&S.regrow===0){S.mealPulse=0;S.substrate=Math.min(1,S.substrate+.65)}
+ if(S.meal>(S.control>0?7:1.5)&&!S.sleep&&!S.brush&&S.regrow===0){S.meal=0;if(S.food.length<24)addFood(1)}
+ if(!S.brush&&S.regrow===0){S.growthClock+=dt*(.4+S.substrate);if(S.growthClock>.31){S.growthClock=0;grow(2)}}
+ if(S.bloomDelay>0){S.bloomDelay-=dt;if(S.bloomDelay<=0){S.bloom=2.4;S.bloomClock=0;S.bloomDelay=0}}
+ if(S.bloom>0){S.bloom-=dt;S.bloomClock+=dt;if(S.bloomClock>.19){S.bloomClock=0;grow(9,true)}}
+ if(S.wave>3.2){S.wave=0;if(S.level>=3)wave(zone());if(S.level>3)wave(1);if(S.level>4&&random()<.6)wave(2)}
+ for(let f of S.food){if(!f.landed){f.y+=f.v*dt;let y=surface(f.x)-Math.max(3,height(f.x)*.6);if(f.y>=y){f.y=y;f.landed=true}}else{f.life-=dt*(.4+height(f.x)*.06);f.size-=dt*.25}if(S.water)f.life-=dt*4}S.food=S.food.filter(f=>f.life>0&&f.size>.4);
+ updateBrush(dt);
+ for(let c of S.cells){if(!c.route)continue;c.route.u+=dt/c.route.d;[c.x,c.y,c.a]=pos(c.route.p,smooth(c.route.u));if(c.zone===1){c.y=Math.min(c.y,S.front);c.x=S.lesionX+clamp(c.x-S.lesionX,-opening(c.y)*.9,opening(c.y)*.9)}if(c.route.u>=1)c.route=null}
+ biofilm(dt);progress(dt);immunity(dt);
+ if(S.treatment){let t=S.treatment;t.time+=dt;if(t.time>=t.duration){S.treatment=null;finishTreatment(t)}}
+ if(S.ph<5.5&&random()<dt*2){let x=S.lesionX+rand(-25,25);particle(x,surface(x)-rand(1,5),'#e2b77b',rand(-3,3),-2)}
+ for(let p of S.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}S.particles=S.particles.filter(p=>p.life>0);
+ for(let b of S.blood)b.u=(b.u+b.v*dt)%1;recordHistory();syncTray()
+}
+/* Improved matrix: irregular boundaries, channels and different layers */
+const undulation=x=>1+.10*Math.sin(x*.23)+.065*Math.cos(x*.51)+.04*Math.sin(x*.95);
+function drawBand(fn,col1,col2,base=()=>0){
+ let original=fn;fn=x=>original(x)*undulation(x);
+ let q=new Path2D();q.moveTo(L,surface(L)-base(L));for(let x=L;x<=R;x+=2)q.lineTo(x,surface(x)-base(x)-fn(x));for(let x=R;x>=L;x-=2)q.lineTo(x,surface(x)-base(x));q.closePath();
+ g.save();g.clip(q);let z=g.createLinearGradient(0,85,0,185);z.addColorStop(0,col1);z.addColorStop(1,col2);rect(g,0,65,W,130,z);
+ for(let i=0;i<68;i++){let x=L+(i*37)%(R-L),h=fn(x);if(h<1.5)continue;let y=surface(x)-base(x)-h*((i*19%100)/100);oval(g,x,y,1.5+(i%3),.8+(i%2),'#e3ecc42e','#dbe7b722')}
+ for(let i=0;i<59;i++){let x=L+i*5.6,h=fn(x);if(h<2)continue;let y=surface(x)-base(x)-h*.5;path(g,`M${x-7} ${y-3} Q${x} ${y+4} ${x+8} ${y-2}`,null,'#e7edc843',.6)}
+ g.restore();g.strokeStyle='#e6c49b65';g.lineWidth=.5;g.stroke(q)
+}
+function drawBiofilm(){
+ drawBand(epsHeight,'#d3ad7cb5','#ad805bdc');drawBand(x=>interpolate(S.loose,x),'#dfbe8d8a','#bf946ea5',x=>epsHeight(x)*undulation(x));
+ if(S.fluorideGlow>0){g.globalAlpha=Math.min(.75,S.fluorideGlow*.35);for(let i=0;i<35;i++){let x=L+(i*17)%(R-L);oval(g,x,surface(x)+1,2,1,'#f3d7a4')}g.globalAlpha=1}
+}
+const spots=Array.from({length:190},()=>[sr()*2-1,sr(),sr(),1+sr()*1.5]);
+function cavityPath(x,level,p,depth){let e=surface(x),end=Math.max(e+2,Math.min(depth,410)),w=y=>Math.min(width(y,x,level,p),Math.max(.6,(end-y)*1.3)),q=new Path2D(),n=Math.max(2,w(e));q.moveTo(x-n,e-3);for(let y=e;y<=end;y+=2)q.lineTo(x-w(y)+Math.sin(y*.49)*Math.min(1.4,w(y)*.35),y);q.lineTo(x,end);for(let y=end;y>=e;y-=2)q.lineTo(x+w(y)+Math.cos(y*.43)*Math.min(1.3,w(y)*.35),y);q.lineTo(x+n,e-3);q.closePath();return q}
+function drawFills(){for(let f of S.fills){let q=cavityPath(f.x,Math.max(2,f.level),f.p,f.depth),e=surface(f.x),z=g.createLinearGradient(f.x-25,e,f.x+23,f.depth);z.addColorStop(0,'#e5e7d9');z.addColorStop(.45,'#c1cec8');z.addColorStop(1,'#8faea5');g.save();g.clip(outer);g.strokeStyle='#a7b8b0';g.lineWidth=3;g.stroke(q);g.fillStyle=z;g.fill(q);g.restore();line(g,f.x-3,e+1,f.x+4,e+1,'#f6f5e9',1.5)}}
+function drawLesion(){
+ if(S.sourceControlled||S.level===0&&S.p===0)return;
+ let x=S.lesionX,e=surface(x),k=S.level===0?S.p*.35:S.level===1?mix(.35,1,smooth(S.p)):1;
+ if(k>0){
+ let d=10+43*k,r=9+17*k,y=e+7,p=new Path2D();p.moveTo(x-r,y+4);p.quadraticCurveTo(x-r,y+d*.4,x,y+d);p.quadraticCurveTo(x+r,y+d*.4,x+r,y+4);p.quadraticCurveTo(x,y-3,x-r,y+4);p.closePath();
+ g.save();g.clip(enamel);g.clip(p);let z=g.createLinearGradient(0,y,0,y+d);z.addColorStop(0,'#fffef2');z.addColorStop(.3,'#fffdeb');z.addColorStop(1,'#c9d8ce');g.globalAlpha=.3+.65*k;rect(g,x-r,y,r*2,d+2,z);g.globalAlpha=1;for(let a of spots)if(a[2]<=k)rect(g,x+a[0]*r,y+a[1]*d,a[3],a[3],a[2]>.3?'#fffef5aa':'#9eb1a445');g.restore()
+ }
+ if(S.level<2)return;
+ let q=cavityPath(x,S.level,S.p,S.front);g.save();g.clip(outer);g.strokeStyle=S.level===2?'#bcbca8':'#ac864f';g.lineWidth=S.level===2?3:9;g.stroke(q);g.fillStyle='#41362c';g.fill(q);g.clip(q);for(let y=e;y<Math.min(S.front,410);y+=5)for(let X=x-100;X<x+100;X+=6)if(Math.sin(X*7+y*13)>.6)rect(g,X,y,2,2,'#c29c5e55');g.restore()
+}
+function drawPulp(){g.save();g.clip(pulp);let k=S.necrosis,z=g.createLinearGradient(0,350,0,830);z.addColorStop(0,k>.35?'#49343f':'#ce6975');z.addColorStop(clamp(k,.02,.98),'#77404e');z.addColorStop(1,'#c45664');rect(g,88,345,185,495,S.rootTreated?'#5b625e':k>0?z:'#c65b6a');for(let side of [-1,1]){let x=180+side*52,tracks=S.rootTreated?[[0,'#dbaf80',9],[0,'#f5d0a5',3]]:[[0,'#733943',8],[-3,'#f08b81',3],[3,'#799dc4',3],[0,'#f1cc80',1.5]];for(let [off,f,w] of tracks)path(g,`M${x+off} 830 Q${x+off} 605 ${180+off+side*20} 520 Q${180+off} 470 ${180+off+side*64} 372`,null,f,w)}if(k&&!S.rootTreated){g.globalAlpha=.68*k;rect(g,90,345,180,495,'#24232c');g.globalAlpha=1}g.restore()}
+function blood(){g.drawImage(art.vessel,0,0);for(let b of S.blood){let r=routes[b.j],p=pos(r.p,b.u),off=b.off*r.w*.55,s=b.j===0?1:r.w>10?.65:.35;g.save();g.translate(p[0]+Math.sin(p[2])*off,p[1]-Math.cos(p[2])*off);g.rotate(p[2]);oval(g,0,0,8*s,4.5*s,'#d97876','#ef9a89');oval(g,0,0,3.8*s,1.7*s,'#98434c');g.restore()}}
+function cellPos(c){let u=c.birth?smooth(c.age/.72):1;return c.birth?[mix(c.birth.x,c.x,u),mix(c.birth.y,c.y,u)]:[c.x,c.y]}
+function entities(){
+ for(let f of S.food){oval(g,f.x,f.y,f.size*.6,f.size*.5,'#d3b479');oval(g,f.x-1,f.y-1,1.3,1,'#fae4b0')}
+ for(let c of S.cells){if(Math.abs(c.y-S.cy)>H/(2*S.scale)+40)continue;let [x,y]=cellPos(c),j=Math.sin(S.time*1.5+c.phase),s=mix(.25,1,smooth(c.age/.72)),div=c.division>0?.18*Math.sin(c.division/.7*Math.PI):0;g.save();g.translate(x+j*.5,y+j*.3);g.rotate(c.a+j*.05);g.scale(s*(1+div)*.8,s*.8);if(c.bonus)g.globalAlpha=Math.min(1,c.life/1.5);g.drawImage(sprites[c.id][c.variant],-18,-12,36,24);g.restore()}
+ for(let q of S.white){let r=q.kind?10:7;oval(g,q.x,q.y,r,r*.94,'#dce5dc','#f0f3e6');if(q.kind)oval(g,q.x+1,q.y,5,6,'#6d788e');else for(let i=0;i<3;i++){let a=q.a+i*T/3;oval(g,q.x+Math.cos(a)*2.8,q.y+Math.sin(a)*2.8,2.8,2.8,'#77648c')}if(q.cool>1.3)oval(g,q.x,q.y,r+3,r+3,null,'#d9eac5')}
+ for(let q of S.proteins){g.save();g.translate(q.x,q.y);g.rotate(q.a);if(q.kind)path(g,'M0 4V-1L-4 -5M0 -1L4 -5',null,'#9ed6e1',1.4);else for(let i=0;i<6;i++)line(g,0,0,Math.cos(i*T/6)*4,Math.sin(i*T/6)*4,'#bfd492',1.2);g.restore()}
+ for(let p of S.particles){g.globalAlpha=clamp(p.life/p.max,0,1);oval(g,p.x,p.y,1.2,1.2,p.f);g.globalAlpha=1}
+ if(S.water){g.globalAlpha=Math.min(.5,S.water*.15);for(let i=0;i<24;i++){let x=L+(i*43+S.time*62)%(R-L),y=surface(x)-9+Math.sin(i+S.time*4)*7;line(g,x-15,y-2,x,y+1,'#d1b8e3',1.6)}g.globalAlpha=1}
+ if(S.brush){let x=S.brushX;rect(g,x-43,92,87,16,'#be9ab6');rect(g,x+42,97,155,9,'#805d81');for(let i=0;i<12;i++){let X=x-41+i*7,Y=surface(clamp(X,L,R))-Math.min(8,height(clamp(X,L,R))*.2);path(g,`M${X} 108 Q${X-2} ${Y-14} ${X-7} ${Y}`,null,'#e1eae0',3.5)}}
+}
+function drawTreatment(){if(!S.treatment)return;let t=S.treatment,k=clamp(t.time/t.duration,0,1),x=S.lesionX,e=surface(x);
+ 
+ if(t.kind==='sealant'){const y=surface(x)-12;line(g,x+70,70,x+8,y-8,'#d9c3c8',5);oval(g,x,y,8,3,'#efc7a3')}
+ else if(t.kind==='fill'){let y=e-25+Math.sin(k*Math.PI)*35;path(g,`M${x+40} 40 L${x+14} ${y-18} L${x} ${y}`,null,'#b3bdb7',8);line(g,x+40,40,x+14,y-18,'#e5e7d6',3);oval(g,x,y,5,3,'#a4aead');if(k>.55){g.globalAlpha=(k-.55)/.45;g.fillStyle='#cfddd4';g.fill(cavityPath(x,S.level,S.p,S.front));g.globalAlpha=1}}
+ else if(t.kind==='root'){let y=mix(410,825,k);for(let side of [-1,1])path(g,`M${x} ${e} L180 450 Q${180+side*50} 520 ${canal(y,side)} ${y}`,null,'#dce9d6',1.8)}
+ else if(t.kind==='drain'){let r=Math.max(12,S.abscess),y=840+r*.35;path(g,`M15 ${y+70} L${128-r*.4} ${y+15} L128 ${y}`,null,'#cbd8ce',5);for(let i=0;i<20;i++)oval(g,128-k*i*3,y+k*i*2,1.8,1.8,'#d6c087')}
+}
+/* Systemic anatomical overview */
+const body='M180 46 C164 46 155 58 155 75 L157 92 Q159 104 169 109 L169 120 Q157 126 140 132 C128 138 122 151 120 170 L110 222 L95 269 Q90 280 95 290 L101 295 L107 291 L111 278 L124 239 L139 195 L145 179 L144 225 Q142 247 147 267 L150 301 L151 348 L145 396 L140 444 L133 457 Q132 464 146 464 L163 464 Q170 463 170 452 L171 405 L177 360 L180 310 L183 360 L189 405 L190 452 Q190 463 197 464 L214 464 Q228 464 227 457 L220 444 L215 396 L209 348 L210 301 L213 267 Q218 247 216 225 L215 179 L221 195 L236 239 L249 278 L253 291 L259 295 L265 290 Q270 280 265 269 L250 222 L240 170 C238 151 232 138 220 132 Q203 126 191 120 L191 109 Q201 104 203 92 L205 75 C205 58 196 46 180 46 Z';
+const sys=[[[180,196],[180,151],[180,119],[180,86],[168,68]],[[180,196],[184,151],[189,126],[197,92]],[[180,196],[180,235],[180,278],[167,321],[164,370],[158,447]],[[180,278],[193,321],[196,370],[202,447]],[[180,154],[144,151],[128,190],[116,239],[101,280]],[[180,154],[216,151],[232,190],[244,239],[259,280]],[[180,247],[158,251],[151,267]],[[180,247],[202,251],[209,267]]];
+function hostArt(){
+ let c=art.host.getContext('2d'),p=new Path2D(body),z=c.createLinearGradient(130,0,230,450);z.addColorStop(0,'#ceb4b1');z.addColorStop(.35,'#aa8797');z.addColorStop(.7,'#806376');z.addColorStop(1,'#51344d');c.fillStyle=z;c.fill(p);c.strokeStyle='#ddc0c8';c.lineWidth=1.4;c.stroke(p);c.save();c.clip(p);
+ path(c,'M178 124 Q151 129 143 160 L148 222 Q144 252 154 280 Q165 295 180 300 Q195 295 206 280 Q216 252 212 222 L217 160 Q209 129 182 124Z','#493444','#c9a7bb');oval(c,180,72,20,24,'#bba99a','#e1c7ae');path(c,'M162 72 Q158 59 171 54 Q182 48 191 56 Q202 61 198 76 Q189 85 170 81 Z','#c0b2a1','#e4ccb6');for(let i=0;i<6;i++)path(c,`M${165+i*5} ${59+Math.sin(i)*2} q-4 5 2 8 q4 4 -1 9`,null,'#8c7e7a',1.3);path(c,'M164 88 Q180 84 196 88 L190 99 Q180 108 170 99Z','#a99a88','#cfc4aa');line(c,173,91,187,91,'#ead9bc',2);
+ for(let p of sys){trace(c,p);c.strokeStyle='#603c42';c.lineWidth=6;c.stroke();trace(c,p);c.strokeStyle='#ce7478';c.lineWidth=2.6;c.stroke();trace(c,p.map(a=>[a[0]+3,a[1]]));c.strokeStyle='#739daf';c.lineWidth=1.5;c.stroke()}
+ let lg=c.createLinearGradient(145,147,210,212);lg.addColorStop(0,'#bd9c95');lg.addColorStop(.5,'#907e83');lg.addColorStop(1,'#bb9690');path(c,'M173 147 Q159 145 150 160 Q142 177 146 202 Q150 216 169 212 L175 196 L176 157Z',lg,'#d6b4a8');path(c,'M187 147 Q201 145 210 160 Q218 177 214 202 Q210 216 191 212 L185 196 L184 157Z',lg,'#d6b4a8');path(c,'M180 125 L180 164 M180 164 L162 178 L154 191 M162 178 L163 199 M180 164 L198 178 L206 191 M198 178 L197 199',null,'#c9b9a8',2.3);
+ let hg=c.createLinearGradient(165,179,198,226);hg.addColorStop(0,'#d59083');hg.addColorStop(.4,'#a9515b');hg.addColorStop(1,'#693941');path(c,'M179 186 Q171 173 164 183 Q155 196 168 210 Q177 220 185 228 Q199 213 201 200 Q205 185 193 181 Q184 178 179 186Z',hg,'#d1978b');path(c,'M147 224 Q168 217 183 224 Q198 226 200 239 Q184 249 155 247 Q148 243 147 224Z','#a58b66','#d0b18a');path(c,'M191 236 Q208 231 211 247 Q213 261 199 266 Q188 268 181 256Z','#bc9790','#e0b4a3');for(let y=265;y<294;y+=7)path(c,`M164 ${y} Q180 ${y-8} 197 ${y} Q207 ${y+5} 194 ${y+7}`,null,'#b6a68c',3.2);for(let side of [-1,1]){let x=180+side*24;oval(c,x,263,7.5,12,'#a16d78','#d3a09d');oval(c,x-side*3,262,3,4,'#543e47');path(c,`M${x} 269 Q${x-side*6} 284 180 295`,null,'#b5a386')}c.restore()
+}hostArt();
+function host(){let z=g.createRadialGradient(180,220,15,180,220,260);z.addColorStop(0,'#42283c');z.addColorStop(1,'#160f1b');rect(g,0,0,W,H,z);g.drawImage(art.host,0,0);for(let i=0;i<72;i++){let p=pos(sys[i%sys.length],(i*.137+S.time*.065)%1);g.globalAlpha=.16+.7*S.systemic;oval(g,p[0],p[1],1.2+S.systemic*.7,1.2+S.systemic*.7,'#f2bc88')}g.globalAlpha=1}
+/* Camera refinement */
+const project=(x,y)=>[(x-S.cx)*S.scale+W/2,(y-S.cy)*S.scale+H/2];
+const isHost=()=>S.ending.active&&S.ending.showHost&&S.view===0&&!S.pin;
+function labels(){
+ hits=[];if(S.view===2)return;let groups=new Map();
+ for(let c of S.cells){if(c.age<.65)continue;let [x,y]=project(c.x,c.y);if(x<8||x>352||y<65||y>465)continue;if(!groups.has(c.id))groups.set(c.id,[]);groups.get(c.id).push({c,x,y})}
+ let placed=[];
+ for(let [id,group] of [...groups].sort((a,b)=>a[0]-b[0])){
+ let a=group.find(v=>v.c===anchors.get(id));if(!a){a=group[Math.floor(group.length/2)];anchors.set(id,a.c)}
+ let sp=atlas[id],name=short(sp);g.font='9px monospace';let w=g.measureText(name).width+8,box=null;
+ for(let dy of [-22,-40,-58,-76,19,37,55,-94]){for(let dx of [0,-32,32,-65,65]){let r={x:clamp(a.x-w/2+dx,4,W-w-4),y:clamp(a.y+dy,66,445),w,h:13,id};if(!placed.some(b=>r.x<b.x+b.w+5&&r.x+r.w+5>b.x&&r.y<b.y+b.h+5&&r.y+r.h+5>b.y)){box=r;break}}if(box)break}
+ if(!box)continue;placed.push(box);hits.push(box);line(g,a.x,a.y,clamp(a.x,box.x+3,box.x+box.w-3),box.y<a.y?box.y+box.h:box.y,sp.color+'70',.6);rect(g,box.x,box.y,box.w,box.h,'#30202cdc');rect(g,box.x,box.y,1.5,box.h,sp.color);txt(g,name,box.x+4,box.y+9.5,sp.color,9)
+ }}
+
+/* Minimal, selectable acid indicator */
+function acidSVG(style,u){
+ u=clamp(u,0,1);let color=u<.53?'#d88077':u<.7?'#dec082':'#e3bb94';
+ if(style===0){let a=Math.PI+u*Math.PI,x=20+14*Math.cos(a),y=21+14*Math.sin(a);return `<svg viewBox="0 0 40 30"><path d="M6 21A14 14 0 0 1 20 7" stroke="#d88077" stroke-width="2.2"/><path d="M22 7A14 14 0 0 1 29 10" stroke="#dec082" stroke-width="2.2"/><path d="M30 11A14 14 0 0 1 34 21" stroke="#e3bb94" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="2.7" fill="#f4f3db" stroke="#d8e9cf" stroke-width=".8"/></svg>`}
+ if(style===1){let bars=Array.from({length:9},(_,i)=>`<rect x="${4+i*3.7}" y="13" width="2.6" height="5" rx=".7" fill="${i<5?'#d88077':i<6?'#dec082':'#e3bb94'}" stroke="none"/>`).join(''),x=5+29.6*u;return `<svg viewBox="0 0 40 30">${bars}<path d="M${x-2.4} 8h4.8L${x} 11Z" fill="#f4f3db" stroke="none"/></svg>`}
+ return `<svg viewBox="0 0 40 30"><path d="M20 3C15 10 11 14 11 20a9 9 0 0 0 18 0c0-6-4-10-9-17Z" fill="${color}" stroke="${color}" fill-opacity=".8" stroke-width=".8"/><path d="M15 18q-1 5 3 7" stroke="#eff4dc" opacity=".65" stroke-width="1.8"/></svg>`
+}
+function acidDisplay(){let show=true;$('acid').hidden=!show;if(!show)return;let u=clamp((S.gaugePh-3.8)/3.2,0,1),key=acidStyle+'-'+Math.round(u*80);if(key!==acidKey){acidKey=key;$('acid').innerHTML=acidSVG(acidStyle,u)}}
+function render(){
+ rect(g,0,0,W,H,'#211720');hits=[];
+ if(isHost())host();else{g.save();g.translate(W/2,H/2);g.scale(S.scale,S.scale);g.translate(-S.cx,-S.cy);drawRegionBackdrop();g.drawImage(art.bg,0,0);g.drawImage(art.pdl,0,0);drawAbscess();blood();drawRegionalTeeth();g.drawImage(art.tooth,0,0);drawPeriodontalDetail();g.drawImage(art.gum,0,0);drawPulp();drawFills();drawLesion();drawBiofilm();drawSurfaceMotion();entities();drawSealant();drawTreatment();g.restore();labels();anatomyLabels();regionLabels()}
+ acidDisplay();
+ if(S.sleep&&S.level<3){rect(g,0,0,W,H,'#14274328');txt(g,'Z z z',W-56,97,'#9ab4c5',12)}
+ if(S.toast&&S.toast.end>S.time&&!panel){let {a,b}=S.toast,y=$('tray').hidden?H-90:H-150;g.font='10px monospace';let w=Math.min(344,Math.max(g.measureText(a).width,g.measureText(b).width)+20);rect(g,(W-w)/2,y,w,b?39:25,'#211521e8');txt(g,a,(W-w)/2+9,y+15);if(b)txt(g,b,(W-w)/2+9,y+29,'#b1c9b9',9)}
+ let z=g.createLinearGradient(0,H-58,0,H);z.addColorStop(0,'#21141f00');z.addColorStop(1,'#21141fbf');rect(g,0,H-58,W,58,z);
+ if(S.paused&&!panel&&!introActive){rect(g,0,H/2-16,W,32,'#241624b9');g.textAlign='center';txt(g,'Ⅱ',180,H/2+6,'#f6dfc7',20);g.textAlign='start'}
+ let p=Math.floor(S.p*100),key=S.level+'-'+p;if(key!==percentKey){percentKey=key;$('percent').textContent=p+'%';$('percent').style.color=colors[S.level]}
+ renderHud()
+}
+/* Existing actions, Atlas and special events */
+const actionInfo={eat:'Thả thức ăn',water:'Uống nước',brush:'Chải răng với kem fluoride',sleep:'Ngủ',fluoride:'Dùng fluoride',control:'Giảm tần suất ăn đường',special:'Sự kiện',exam:'Thăm khám',fill:'Trám răng',drill:'Điều trị mô sâu',root:'Điều trị nội nha',medicine:'Giảm đau',drain:'Dẫn lưu ổ mủ',hospital:'Điều trị khẩn cấp'};
+function actionsEarly(){if(S.sourceControlled)return ['water','brush','exam'];if(S.level===0)return ['eat','water','brush','sleep',...(!S.sealant?['sealant']:[]),'special'];if(S.level===1)return ['eat','water','brush','fluoride','control',...(!S.sealant?['sealant']:[]),'special'];if(S.level===2)return ['water','brush','fluoride','exam','fill'];if(S.level===3)return ['brush','control','exam','drill','fill'];if(S.level===4||S.level===5)return ['exam','medicine','root'];if(S.level===6)return ['exam','medicine','drain','root'];return ['exam','hospital']}
+function syncTray(force=false){if($('tray').hidden)return;let list=actions(),key=list.join(',')+'|'+(S.treatment?'1':'0');if(!force&&key===trayKey)return;trayKey=key;$('tray').innerHTML=list.map(n=>`<button class="ib ${n==='special'?'special':''}" data-act="${n}" title="${actionInfo[n]}" aria-label="${actionInfo[n]}" ${S.treatment&&['fill','drill','root','drain','hospital','sealant','perio'].includes(n)?'disabled':''}>${svg(n)}</button>`).join('');$('tray').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act))}
+const events=[{id:'community',icon:'water',name:'Fluor hóa nước máy',desc:'Dự phòng cộng đồng, tăng bảo vệ men lâu dài.'},{id:'rinse',icon:'gift',name:'Nước súc miệng fluoride theo chỉ định',desc:'Được lựa chọn theo tuổi, nguy cơ và khả năng nhổ bỏ dung dịch.'},{id:'varnish',icon:'fluoride',name:'Bác sĩ thoa varnish fluoride',desc:'Hỗ trợ tái khoáng và giảm mất khoáng.'}];
+function special(){open('special','SỰ KIỆN',`<div class="sub">Chọn một sự kiện ảnh hưởng đến vật chủ.</div>${events.map(e=>`<button class="event" data-event="${e.id}" ${S[e.id]?'disabled':''}>${svg(e.icon)}<span><strong>${e.name}${S[e.id]?' · ✓':''}</strong><small>${e.desc}</small></span></button>`).join('')}`);$('panel').querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{let e=b.dataset.event;if(S[e])return;S[e]=true;S.fluorideGlow=5;if(e==='rinse')S.fluoride=Math.max(S.fluoride,.65);if(e==='varnish')S.fluoride=1;close();Audio.tone(523,.3,.06)})}
+function reset(){randomState=runSeed;simulationAccumulator=0;drag=null;tissueHits=[];S=world();initializeEnvironment();initializeEnding();hudKey='';pingKey='';currentHint=null;anchors.clear();trayKey='';percentKey='';acidKey='';for(let i=0;i<12;i++)attach(i%3,L+16+i*(R-L-32)/11,1);$('tray').hidden=true;recordHistory(true);sync()}
+function act(n){
+ if(introActive||panel==='special'||S.treatment)return;if(!actions().includes(n))return;if(n==='special'){special();return}if(n==='exam'){exam();return}
+ if(S.ended&&!['hospital','root','drain','medicine'].includes(n))return;if(S.brush&&n!=='brush')return;if(panel)close();if(n!=='brush'&&!['fill','drill','root','drain','hospital','sealant','perio'].includes(n))logAction(n);lastActionPulse=S.time;
+ if(['eat','water','brush','fluoride','control','sleep'].includes(n)){S.pin=null;if(S.view===2)S.view=0}
+ if(n==='sealant'&&S.level<=1&&!S.sealant)treatment('sealant',3.2);
+ if(n==='eat'){S.substrate=Math.min(1,S.substrate+.65);addFood(40);S.bloomDelay=1.25;Audio.effect('eat')}
+ if(n==='water'){S.water=7;Audio.effect('water')}
+ if(n==='brush'){startBrush();$('tray').hidden=true;Audio.effect('brush')}
+ if(n==='sleep'){S.sleep=18;notice('NGỦ','',2)}
+ if(n==='fluoride'){S.fluoride=Math.max(S.fluoride,.75);S.fluorideGlow=4}
+ if(n==='control')S.control=70;
+ if((n==='fill'||n==='drill')&&(S.level===2||S.level===3))treatment('fill',4);
+ if(n==='root'&&S.level>=4)treatment('root',6);
+ if(n==='medicine'){S.painRelief=20;notice('GIẢM TRIỆU CHỨNG','Không thay thế xử lý nguồn nhiễm',4)}
+ if(n==='drain')treatment('drain',4);if(n==='hospital')treatment('hospital',6);if(n==='perio')treatment('perio',5);sync();syncTray()
+}
+/* Curated species profiles. Gameplay coefficients remain in the original atlas. */
+const literature={
+ caries:['NIDCR · Diễn tiến sâu răng','https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process'],
+ fluoride:['NIDCR · Fluoride','https://www.nidcr.nih.gov/health-info/fluoride'],
+ abscess:['AAE · Áp xe răng','https://www.aae.org/patients/dental-symptoms/abscessed-teeth/'],
+ root:['AAE · Điều trị nội nha','https://www.aae.org/patients/root-canal-treatment/what-is-a-root-canal/root-canal-explained/'],
+ spread:['SDCEP · Áp xe quanh chóp cấp','https://www.acutedentalproblems.sdcep.org.uk/guidance/management-of-oral-conditions/common-oral-conditions/acute-apical-abscess/'],
+ systemic:['MedlinePlus · Áp xe răng và biến chứng','https://medlineplus.gov/ency/article/001060.htm'],
+ early:['Kreth và cs., 2008 · Cạnh tranh giữa các liên cầu','https://journals.asm.org/doi/10.1128/jb.00276-08'],
+ sanguinis:['Xu và cs., 2007 · Bộ gene và tính cơ hội của S. sanguinis','https://journals.asm.org/doi/10.1128/jb.01808-06'],
+ gordonii:['Protein bề mặt S. gordonii và tương tác tiểu cầu','https://pmc.ncbi.nlm.nih.gov/articles/PMC2168320/'],
+ attach:['Wu và cs., 2012 · Fimbriae và đồng kết tụ','https://pmc.ncbi.nlm.nih.gov/articles/PMC3347213/'],
+ oralis:['Pilus hijacking · Tương tác Actinomyces–Streptococcus','https://pubmed.ncbi.nlm.nih.gov/24567409/'],
+ veillonella:['Tương tác bám dính V. parvula–S. gordonii','https://pmc.ncbi.nlm.nih.gov/articles/PMC11796380/'],
+ eps:['Koo và cs., 2010 · EPS trong biofilm đa loài','https://journals.asm.org/doi/10.1128/jb.01649-09'],
+ sobrinus:['Glucosyltransferase của Streptococcus sobrinus','https://pubmed.ncbi.nlm.nih.gov/1832662/'],
+ fermentum:['Park và cs., 2023 · Khác biệt giữa các chủng L. fermentum','https://pmc.ncbi.nlm.nih.gov/articles/PMC10192434/'],
+ scardovia:['Downes và cs., 2011 · Mô tả loài Scardovia wiggsiae','https://www.microbiologyresearch.org/content/journal/ijsem/10.1099/ijs.0.019752-0'],
+ ecc:['Tanner và cs., 2011 · Vi sinh ở sâu răng sớm nặng','https://journals.asm.org/doi/full/10.1128/jcm.02427-10'],
+ dentium:['Ventura và cs., 2009 · B. dentium thích nghi với miệng','https://pmc.ncbi.nlm.nih.gov/articles/PMC2788695/'],
+ olsenella:['Mô tả bộ gene và đặc điểm Olsenella uli','https://pmc.ncbi.nlm.nih.gov/articles/PMC3035265/'],
+ endo:['Rôças & Siqueira, 2018 · Cộng đồng trong áp xe quanh chóp','https://pmc.ncbi.nlm.nih.gov/articles/PMC5749828/'],
+ prevotella:['Biến thiên bộ gene P. intermedia và P. nigrescens','https://pmc.ncbi.nlm.nih.gov/articles/PMC5613308/'],
+ micra:['Higashi và cs., 2024 · Chủng P. micra từ áp xe răng','https://journals.asm.org/doi/10.1128/mra.00315-24'],
+ treponema:['Seshadri và cs., 2004 · Bộ gene Treponema denticola','https://pmc.ncbi.nlm.nih.gov/articles/PMC397461/'],
+ fusobacterium:['Phân tích so sánh bộ gene Fusobacterium nucleatum','https://pmc.ncbi.nlm.nih.gov/articles/PMC5630926/'],
+ actino:['Actinomyces israelii · Danh pháp và tài liệu gốc','https://lpsn.dsmz.de/species/actinomyces-israelii'],
+ actinomorph:['Nghiên cứu hình thái và sinh hóa ở 64 chủng A. israelii','https://pubmed.ncbi.nlm.nih.gov/4975155/'],
+ mineral:['pH và thành phần khoáng của dịch mảng bám','https://pubmed.ncbi.nlm.nih.gov/1775480/'],
+ anginosus:['Nghiên cứu đoàn hệ · Khả năng sinh mủ của nhóm anginosus','https://pmc.ncbi.nlm.nih.gov/articles/PMC9152745/'],
+ intermedius:['Nagamune và cs., 2000 · Intermedilysin','https://pmc.ncbi.nlm.nih.gov/articles/PMC88699/'],
+ homd:['eHOMD · Cơ sở dữ liệu hệ vi sinh miệng người','https://www.homd.org/taxa/taxon_table']
+};
+const profiles=[
+ {tag:'Người đến sớm',group:'Liên cầu miệng · nhóm viridans',shape:'Cầu khuẩn, thường xếp chuỗi',oxygen:'Kỵ khí tùy nghi',home:'Mảng bám trên răng',alias:'Tên cũ: Streptococcus sanguis',
+ story:'Trên bề mặt răng vừa được làm sạch, S. sanguinis là một trong những loài có thể định cư sớm. Nó tham gia cộng đồng mảng bám thay vì sống như một tế bào tách biệt.',
+ network:'Khi có oxy, một số chủng tạo hydrogen peroxide (H₂O₂), cạnh tranh với S. mutans. Kết quả phụ thuộc môi trường và thứ tự định cư.',
+ clinical:'S. sanguinis còn là vi khuẩn cơ hội: khi vào máu và có điều kiện phù hợp, nó có thể tham gia viêm nội tâm mạc nhiễm khuẩn. Vai trò tại răng và tại mô khác cần được hiểu theo vị trí.',
+ observe:'Nhìn các chuỗi cầu khuẩn bám trên men và mở tên loài để so sánh với S. mutans.',refs:['early','sanguinis','homd']},
+ {tag:'Bám dính và kết nối',group:'Liên cầu miệng · nhóm viridans',shape:'Cầu khuẩn xếp đôi hoặc chuỗi',oxygen:'Kỵ khí tùy nghi',home:'Mảng bám và bề mặt trong miệng',
+ story:'S. gordonii có khả năng bám vào lớp màng có nguồn gốc nước bọt trên răng. Quá trình này góp phần tạo nền cho cộng đồng biofilm phát triển.',
+ network:'Nó có thể cạnh tranh với S. mutans thông qua H₂O₂ khi điều kiện phù hợp; đồng thời liên kết với V. parvula trong biofilm hỗn hợp.',
+ clinical:'Ngoài miệng, các protein bề mặt của S. gordonii được nghiên cứu về khả năng bám và hoạt hóa tiểu cầu trong cơ chế viêm nội tâm mạc nhiễm khuẩn.',
+ observe:'So sánh chuỗi cầu khuẩn của loài này với cặp cầu khuẩn Veillonella.',refs:['early','veillonella','gordonii']},
+ {tag:'Những sợi bám nhỏ',group:'Actinomyces · vi khuẩn dạng que',shape:'Que hoặc sợi, có thể phân nhánh',oxygen:'Kỵ khí tùy nghi',home:'Mảng bám trên bề mặt răng',
+ story:'A. oris tham gia định cư sớm. Các cấu trúc bề mặt gọi là fimbriae giúp nó bám vào màng nước bọt và tiếp xúc với những vi khuẩn khác.',
+ network:'Fimbriae loại 2 và các adhesin tham gia đồng kết tụ với liên cầu miệng. Thí nghiệm làm thay đổi hệ thống lắp ráp fimbriae cho thấy cấu trúc bám dính ảnh hưởng đến biofilm.',
+ clinical:'Tên chi Actinomyces dễ gợi liên tưởng đến nấm, nhưng đây là vi khuẩn. Hình dạng phân nhánh không đồng nghĩa mọi loài trong chi đều có cùng vai trò gây bệnh.',
+ observe:'Tìm hình dạng que phân nhánh cạnh các chuỗi liên cầu trên men.',refs:['attach','homd']},
+ {tag:'Hàng xóm trong mảng bám',group:'Liên cầu miệng · nhóm mitis',shape:'Cầu khuẩn xếp chuỗi',oxygen:'Kỵ khí tùy nghi',home:'Mảng bám và niêm mạc miệng',
+ story:'S. oralis thường hiện diện trong hệ vi sinh miệng. Nó góp phần vào cộng đồng định cư ban đầu trên răng, nơi tế bào liên kết với cả bề mặt và các loài bên cạnh.',
+ network:'Tương tác giữa S. oralis và A. oris là một mô hình nghiên cứu đồng kết tụ: các phân tử bề mặt phù hợp giúp hai loài nhận biết và bám nhau.',
+ clinical:'Hiện diện trong mảng bám là thông tin sinh thái. Chẩn đoán bệnh cần xem vị trí tổn thương, hoạt động của cộng đồng và tình trạng vật chủ.',
+ observe:'Nhìn vị trí của S. oralis trong lớp bám thay vì chỉ đếm từng tế bào.',refs:['oralis','homd']},
+ {tag:'Sống nhờ sản phẩm của loài khác',group:'Veillonella · cầu khuẩn kỵ khí',shape:'Cầu khuẩn nhỏ, thường thành đôi',oxygen:'Kỵ khí',home:'Mảng bám và nhiều vị trí trong miệng',
+ story:'V. parvula sử dụng lactate do các vi khuẩn khác tạo ra. Vì thế, một sản phẩm chuyển hóa của loài này trở thành nguồn dinh dưỡng của loài khác.',
+ network:'Nó có thể đồng kết tụ với liên cầu. Sự trao đổi chất và bám dính làm thay đổi kiến trúc của biofilm hỗn hợp.',
+ clinical:'Tiêu thụ lactate không tự đồng nghĩa ngăn sâu răng. Cần đánh giá tác động của cả mạng lưới và điều kiện sinh thái.',
+ observe:'Dạng đôi nhỏ giúp phân biệt với các chuỗi Streptococcus. Đây là ví dụ về nuôi dưỡng chéo.',refs:['veillonella','ecc']},
+ {tag:'Acid và bộ khung bám dính',group:'Liên cầu · nhóm mutans',shape:'Cầu khuẩn xếp chuỗi',oxygen:'Kỵ khí tùy nghi',home:'Biofilm trên răng',
+ story:'S. mutans có khả năng tạo acid từ carbohydrate lên men và chịu môi trường acid. Một đặc điểm quan trọng khác là các enzyme tạo glucan từ sucrose.',
+ network:'Glucan góp vào ma trận polysaccharide ngoại bào, tạo điểm bám và các cụm tế bào trong biofilm. Cấu trúc này ảnh hưởng vi môi trường quanh răng.',
+ clinical:'Đây là một loài liên quan quan trọng đến sâu răng trong một cộng đồng đa loài. Tổn thương còn phụ thuộc dinh dưỡng, nước bọt, fluoride và vệ sinh.',
+ observe:'Quan sát lớp nền bám dày dần cùng các chuỗi cầu khuẩn, rồi so sánh trước và sau chải răng.',refs:['eps','caries']},
+ {tag:'Một thành viên khác của nhóm mutans',group:'Liên cầu · nhóm mutans',shape:'Cầu khuẩn, thường thành chuỗi',oxygen:'Kỵ khí tùy nghi',home:'Mảng bám trên răng',
+ story:'S. sobrinus là một loài riêng biệt với S. mutans. Nó cũng có khả năng tạo acid và có các glucosyltransferase tham gia tổng hợp glucan.',
+ network:'Những polymer được tạo ra giúp giải thích vì sao hoạt động của vi khuẩn ảnh hưởng cả tế bào lẫn phần nền bao quanh chúng.',
+ clinical:'Nó được nghiên cứu trong sâu răng, nhưng sự hiện diện đơn lẻ không mô tả đầy đủ nguy cơ hay mức độ tổn thương.',
+ observe:'Đối chiếu tên đầy đủ khi hai loài cùng xuất hiện: chữ viết tắt giống nhau không biến chúng thành một loài.',refs:['sobrinus','homd']},
+ {tag:'Cùng loài, khác chủng',group:'Vi khuẩn lactic · Lactobacillaceae',shape:'Trực khuẩn, có thể thành chuỗi',oxygen:'Kỵ khí chịu khí',home:'Miệng và các môi trường khác',alias:'Tên cũ: Lactobacillus fermentum',
+ story:'L. fermentum là vi khuẩn lactic có chuyển hóa lên men. Tên chi hiện dùng là Limosilactobacillus, nên tài liệu cũ có thể ghi Lactobacillus fermentum.',
+ network:'Một nghiên cứu trên các chủng lấy từ miệng tìm thấy khác biệt về khả năng tạo H₂O₂ và ức chế S. mutans trong phòng thí nghiệm.',
+ clinical:'Hoạt tính phụ thuộc chủng và môi trường. Kết quả ở một chủng được nghiên cứu không thể gán cho toàn bộ loài, cũng không trực tiếp chứng minh hiệu quả điều trị ở người.',
+ observe:'Mô phỏng dùng hình que để phân biệt nhóm hình thái; vai trò hiển thị là cách chọn đại diện cho lát cắt đang quan sát.',refs:['fermentum','homd']},
+ {tag:'Sâu răng không chỉ có S. mutans',group:'Bifidobacteriaceae',shape:'Que đa hình, đôi khi không đều',oxygen:'Kỵ khí',home:'Mảng bám và tổn thương sâu răng',
+ story:'S. wiggsiae được mô tả như một loài riêng năm 2011. Các chủng trong mô tả gốc lên men đường và tạo acid acetic cùng acid lactic.',
+ network:'Nghiên cứu nuôi cấy ở trẻ sâu răng sớm nặng phát hiện mối liên quan với bệnh kể cả trong nhóm không phát hiện S. mutans.',
+ clinical:'Đây là ví dụ cho tính đa loài của sâu răng. Mối liên quan trong nghiên cứu không có nghĩa một loài duy nhất quyết định bệnh ở mọi người.',
+ observe:'Nhận ra dạng que của Scardovia trong vùng tổn thương và đối chiếu với các cầu khuẩn.',refs:['scardovia','ecc']},
+ {tag:'Thích nghi với môi trường acid',group:'Bifidobacteriaceae',shape:'Que đa hình, có thể phân nhánh',oxygen:'Kỵ khí',home:'Miệng, gồm một số tổn thương sâu răng',
+ story:'B. dentium có những đặc điểm thích nghi với môi trường miệng. Nghiên cứu bộ gene và sinh lý của chủng Bd1 cho thấy khả năng sử dụng nhiều carbohydrate và đáp ứng với stress acid.',
+ network:'Một số hệ thống vận chuyển và điều hòa pH nội bào giúp tế bào duy trì hoạt động trong môi trường có tính acid.',
+ clinical:'Không thể suy ra mọi Bifidobacterium đều có cùng vai trò từ tên chi. B. dentium đã được nghiên cứu trong các tổn thương sâu răng.',
+ observe:'Dạng phân nhánh là cách biểu diễn hình thái đa dạng; tế bào thật không luôn có hình chữ Y.',refs:['dentium','homd']},
+ {tag:'Tên loài gắn với nướu',group:'Olsenella · vi khuẩn dạng que',shape:'Que ngắn, có thể xếp chuỗi',oxygen:'Kỵ khí chịu được ít oxy',home:'Rãnh nướu, mảng bám; gặp trong nội nha',alias:'Tên cũ: Lactobacillus uli',
+ story:'O. uli từng mang tên Lactobacillus uli trước khi được chuyển chi dựa trên dữ liệu phân loại. Tên loài uli mang nghĩa liên quan đến nướu.',
+ network:'Loài này tạo acid lactic từ chuyển hóa carbohydrate và đã được phát hiện trong cộng đồng nhiễm khuẩn ống tủy.',
+ clinical:'Mô tả bộ gene của chủng chuẩn ghi nhận tính không di động và không sinh bào tử. Vị trí phát hiện giúp diễn giải vai trò của nó trong từng cộng đồng.',
+ observe:'Hình que trong mô phỏng đại diện một loài có thể xuất hiện ở nhiều vị trí ngoài đời; giai đoạn xuất hiện không phải ranh giới sinh học tuyệt đối.',refs:['olsenella','endo']},
+ {tag:'Một thành viên trong ống tủy nhiễm khuẩn',group:'Porphyromonas · kỵ khí sinh sắc tố',shape:'Que ngắn',oxygen:'Kỵ khí bắt buộc',home:'Các cộng đồng nhiễm khuẩn nội nha',alias:'Tên cũ: Bacteroides endodontalis',
+ story:'P. endodontalis là vi khuẩn kỵ khí, gắn với môi trường ít oxy của nhiễm khuẩn nội nha. Nó thường được khảo sát trong cộng đồng đa loài của ống tủy và áp xe.',
+ network:'Nhóm Porphyromonas chủ yếu sử dụng cơ chất có nguồn gốc protein thay vì có cùng kiểu chuyển hóa đường như các liên cầu tạo acid.',
+ clinical:'Nghiên cứu so sánh áp xe và viêm quanh chóp không triệu chứng cho thấy số lượng và bối cảnh cộng đồng có ý nghĩa, bên cạnh việc có hay không có loài này.',
+ observe:'Khi quan sát vùng tủy, hãy đọc cả vị trí lẫn tên loài; nhiễm khuẩn nội nha là một cộng đồng.',refs:['endo','homd']},
+ {tag:'Giống hình dạng, khác loài',group:'Prevotella · kỵ khí sinh sắc tố',shape:'Que ngắn, có thể đa hình',oxygen:'Kỵ khí bắt buộc',home:'Mảng bám dưới nướu; gặp trong nội nha',alias:'Tên cũ: Bacteroides intermedius',
+ story:'P. intermedia thuộc nhóm vi khuẩn kỵ khí có thể tạo sắc tố sẫm trong nuôi cấy. Hình dạng và sắc tố riêng lẻ không đủ để nhận diện mọi loài gần nhau.',
+ network:'Nó cùng P. nigrescens được nghiên cứu bằng dữ liệu bộ gene để làm rõ sự đa dạng giữa loài và giữa các chủng.',
+ clinical:'Đã được phát hiện trong bệnh nha chu và nhiễm khuẩn nội nha. Ý nghĩa lâm sàng phụ thuộc cộng đồng và vị trí lấy mẫu.',
+ observe:'So sánh P. intermedia với P. nigrescens: màu trong mô phỏng giúp nhận biết, không phải màu tế bào thật.',refs:['prevotella','homd']},
+ {tag:'Cầu khuẩn nhỏ trong cộng đồng kỵ khí',group:'Parvimonas · cầu khuẩn kỵ khí',shape:'Cầu khuẩn nhỏ',oxygen:'Kỵ khí bắt buộc',home:'Miệng và đường tiêu hóa',alias:'Tên cũ: Peptostreptococcus micros; Micromonas micros',
+ story:'P. micra là cầu khuẩn Gram dương kỵ khí. Nó có thể là thành viên của hệ vi sinh người và được tìm thấy ở các vị trí viêm hoặc nhiễm khuẩn.',
+ network:'Một chủng từ áp xe có nguồn gốc răng đã được giải trình tự bộ gene, giúp nghiên cứu loài này trong cộng đồng đa vi khuẩn.',
+ clinical:'Nó thường được khảo sát trong nha chu và nhiễm khuẩn nội nha. Không có một hình dạng hay một kết quả phát hiện đơn lẻ nào mô tả đầy đủ mức độ bệnh.',
+ observe:'Cầu khuẩn nhỏ đơn lẻ khác với chuỗi Streptococcus, dù cả hai đều có thể là Gram dương.',refs:['micra','endo']},
+ {tag:'Di chuyển bằng cấu trúc bên trong',group:'Treponema · xoắn khuẩn',shape:'Dạng xoắn, mảnh và linh hoạt',oxygen:'Kỵ khí',home:'Mảng bám dưới nướu; gặp trong nội nha',
+ story:'T. denticola là xoắn khuẩn có khả năng di động nhờ các cấu trúc roi nằm trong khoang quanh tế bào. Nó được nghiên cứu nhiều trong bệnh nha chu.',
+ network:'Phân tích bộ gene cho thấy các chức năng liên quan tương tác, kết tụ và thích nghi trong mảng bám đa loài.',
+ clinical:'Loài này cũng đã được khảo sát trong nhiễm khuẩn nội nha. Cùng một chi có nhiều loài; đọc đến tên loài giúp tránh đánh đồng.',
+ observe:'Hình xoắn và chuyển động giúp nhận ra nhóm hình thái; màu và mức phóng đại là quy ước của mô phỏng.',refs:['treponema','endo']},
+ {tag:'Cầu nối trong biofilm',group:'Fusobacterium',shape:'Trực khuẩn hình thoi, đầu thuôn',oxygen:'Kỵ khí bắt buộc',home:'Mảng bám, nhất là cộng đồng dưới nướu',
+ story:'F. nucleatum nổi bật ở hình dạng thoi và khả năng tham gia các tương tác giữa nhiều thành viên mảng bám.',
+ network:'Khả năng bám với các loài khác giúp nó đóng vai trò kết nối trong quá trình cộng đồng biofilm tổ chức và trưởng thành.',
+ clinical:'Được phát hiện trong các nhiễm khuẩn miệng đa loài, gồm nhiễm khuẩn nội nha và áp xe. Mối liên hệ với bệnh cần được đặt trong bối cảnh toàn bộ cộng đồng.',
+ observe:'Tìm hai đầu thuôn của hình thoi và so sánh với trực khuẩn có đầu tròn.',refs:['fusobacterium','endo']},
+ {tag:'Phân nhánh nhưng vẫn là vi khuẩn',group:'Actinomyces',shape:'Que hoặc sợi phân nhánh',oxygen:'Kỵ khí, có mức chịu oxy thay đổi',home:'Hệ vi sinh miệng',
+ story:'A. israelii là một Actinomyces có thể sống trong miệng. Những sợi phân nhánh khiến hình dạng của nó khác hẳn cầu khuẩn.',
+ network:'Trong điều kiện thuận lợi cho nhiễm khuẩn, các Actinomyces có thể tham gia cộng đồng cùng nhiều loài khác.',
+ clinical:'A. israelii là một loài kinh điển liên quan bệnh actinomycosis. Chỉ nhìn thấy tên loài trong hệ vi sinh không đủ để gọi một tổn thương là actinomycosis.',
+ observe:'Mô phỏng biểu diễn một thành viên dạng sợi ở vùng quanh chóp; điều này không có nghĩa mọi tổn thương quanh chóp đều do A. israelii.',refs:['actino','actinomorph','homd']},
+ {tag:'Từ cư trú đến nhiễm khuẩn cơ hội',group:'Liên cầu · nhóm anginosus',shape:'Cầu khuẩn xếp chuỗi',oxygen:'Kỵ khí tùy nghi',home:'Miệng và một số niêm mạc khác',
+ story:'S. anginosus thuộc nhóm anginosus cùng S. intermedius và S. constellatus. Các thành viên có thể cư trú trong hệ vi sinh người và tham gia nhiễm khuẩn cơ hội.',
+ network:'Nhiễm khuẩn do nhóm này có thể hiện diện cùng các loài khác; cộng đồng và điều kiện vật chủ ảnh hưởng biểu hiện bệnh.',
+ clinical:'Nghiên cứu lâm sàng cho thấy ba loài trong nhóm khác nhau về liên hệ với nhiễm khuẩn sinh mủ. Đọc tên đến cấp loài có giá trị.',
+ observe:'Các chuỗi cầu khuẩn ở vùng áp xe là đại diện trong mô phỏng, không phải phép xác định căn nguyên từ hình ảnh.',refs:['anginosus','homd']},
+ {tag:'Một loài có đặc điểm độc lực riêng',group:'Liên cầu · nhóm anginosus',shape:'Cầu khuẩn xếp chuỗi',oxygen:'Kỵ khí tùy nghi',home:'Miệng; có thể tham gia nhiễm khuẩn sâu',
+ story:'S. intermedius có quan hệ với các nhiễm khuẩn tạo áp xe trong nghiên cứu lâm sàng. Một đặc điểm được nghiên cứu là intermedilysin, protein có tác động lên tế bào người.',
+ network:'Nghiên cứu các chủng phân lập từ nhiều vị trí cho thấy mức tạo intermedilysin khác nhau, minh họa sự khác biệt ngay trong cùng loài.',
+ clinical:'Một đặc tính độc lực giúp hiểu cơ chế nhưng không cho phép dự đoán chắc chắn diễn tiến từ một lần phát hiện vi khuẩn.',
+ observe:'Đối chiếu hồ sơ S. anginosus để thấy cùng nhóm phân loại vẫn có những câu chuyện khác nhau.',refs:['intermedius','anginosus']},
+ {tag:'Người họ hàng của P. intermedia',group:'Prevotella · kỵ khí sinh sắc tố',shape:'Que ngắn, có thể đa hình',oxygen:'Kỵ khí bắt buộc',home:'Mảng bám dưới nướu; gặp trong nội nha',
+ story:'P. nigrescens là loài riêng với P. intermedia dù có nhiều đặc điểm gần nhau. Các phương pháp phân loại phân tử giúp phân biệt chúng.',
+ network:'Nghiên cứu bộ gene ở nhiều chủng cho thấy sự đa dạng bên trong và giữa hai loài. Tên loài chứa thông tin mà một hình que trên màn hình không thể thể hiện hết.',
+ clinical:'Đã được ghi nhận trong hệ vi sinh miệng và các cộng đồng liên quan bệnh. Phát hiện loài cần được giải thích cùng tình trạng mô và những vi khuẩn đi kèm.',
+ observe:'Dùng tên đầy đủ và bảng đặc điểm để so sánh hai Prevotella thay vì dựa vào màu.',refs:['prevotella','homd']}
+];
+profiles.forEach((p,i)=>{const key='tax'+i;literature[key]=['LPSN · Danh pháp '+atlas[i].name,'https://lpsn.dsmz.de/species/'+atlas[i].name.toLowerCase().replaceAll(' ','-')];p.refs.push(key)});
+const glossary=[
+ ['Biofilm','Cộng đồng vi sinh vật bám trên bề mặt và nằm trong một ma trận ngoại bào. Mảng bám răng là một biofilm.','eps'],
+ ['Ma trận ngoại bào (EPS)','Phần nền bao quanh tế bào, gồm polysaccharide và các thành phần khác; tạo cấu trúc và điểm bám trong biofilm.','eps'],
+ ['Đồng kết tụ','Các vi khuẩn khác nhau bám vào nhau nhờ tương tác bề mặt, góp phần tổ chức cộng đồng.','attach'],
+ ['Nuôi dưỡng chéo','Sản phẩm chuyển hóa của một loài được loài khác sử dụng, ví dụ lactate và Veillonella.','veillonella'],
+ ['Sinh acid / chịu acid','Sinh acid là khả năng tạo acid; chịu acid là khả năng duy trì hoạt động khi môi trường có tính acid. Hai đặc điểm có liên quan nhưng khác nhau.','dentium'],
+ ['Mất khoáng / tái khoáng','Khoáng của mô răng bị mất hoặc được bổ sung trở lại. Tổn thương sớm chưa tạo hốc có thể được kiểm soát trong điều kiện phù hợp.','caries'],
+ ['pH và cân bằng khoáng','Khả năng mất khoáng phụ thuộc cả pH lẫn thành phần khoáng của dịch quanh răng. Ngưỡng 5,5 trong cơ chế game là một giá trị quy ước, không phải hằng số cho mọi răng.','mineral'],
+ ['Gram dương / Gram âm','Hai kiểu đáp ứng với nhuộm Gram, liên quan cấu trúc vỏ tế bào. Đây không phải thang đo mức nguy hiểm.','homd'],
+ ['Kỵ khí','Vi khuẩn kỵ khí phát triển trong môi trường không có oxy; mức chịu oxy khác nhau giữa các nhóm và loài.','olsenella'],
+ ['Chủng và loài','Một loài gồm nhiều chủng có thể khác nhau về gene, chuyển hóa và hoạt tính. Dữ liệu của một chủng không đại diện cho tất cả.','fermentum'],
+ ['Tủy và mô quanh chóp','Tủy là mô mềm bên trong răng. Mô quanh chóp nằm quanh đầu chân răng; nhiễm khuẩn ống tủy có thể ảnh hưởng vùng này.','abscess'],
+ ['Áp xe','Ổ mủ hình thành trong mô. Áp xe có nguồn gốc răng cần được xử lý theo vị trí, mức lan rộng và nguồn nhiễm.','spread'],
+ ['Kiểm soát nguồn nhiễm','Xử lý nơi duy trì nhiễm khuẩn. Dẫn lưu, điều trị ống tủy hay lựa chọn khác được quyết định theo đánh giá lâm sàng.','root'],
+ ['Vãng khuẩn huyết','Có vi khuẩn trong máu. Khái niệm này khác với nhiễm trùng huyết; biểu hiện toàn thân cần được đánh giá trong bối cảnh lâm sàng.','systemic']
+];
+const chapterNames=['Bề mặt men','Mất khoáng sớm','Men đã tạo hốc','Tổn thương ngà','Vùng tủy','Mô quanh chóp','Ổ áp xe','Đáp ứng toàn thân'];
+const hintsByLevel=[
+ [
+ ['Một cộng đồng đang hình thành','Nhiều loài cùng bám trên răng. Chạm vào tên để tìm hiểu hình dạng, lối sống và các mối liên hệ của từng loài.','homd'],
+ ['Biến đổi ở quy mô rất nhỏ','Vi khuẩn trong mảng bám có thể lên men carbohydrate và tạo acid. Khi mất khoáng vượt tái khoáng, tổn thương có thể khởi phát.','caries'],
+ ['Chải răng làm xáo trộn lớp bám','Làm sạch cơ học kết hợp kem đánh răng có fluoride giúp kiểm soát mảng bám và phòng sâu răng.','fluoride']
+ ],
+ [
+ ['Thay đổi trước khi có hốc','Tổn thương men sớm có thể biểu hiện bằng vùng trắng đục. Kiểm soát nguy cơ và fluoride giúp hỗ trợ tái khoáng.','caries'],
+ ['Môi trường đang chọn lọc cộng đồng','Khi pH giảm lặp lại, các loài chịu acid có thể có lợi thế. Hiệu ứng phụ thuộc cả môi trường lẫn tương tác giữa các loài.','dentium'],
+ ['Một lớp nền giữ các tế bào lại','Ma trận ngoại bào giúp các cụm vi khuẩn bám trên răng và ảnh hưởng vi môi trường của biofilm.','eps']
+ ],
+ [
+ ['Bề mặt đã mất tính toàn vẹn','Khi tổn thương tạo hốc, cấu trúc men đã bị mất. Phục hồi được lựa chọn theo vị trí, hoạt động và mức độ tổn thương.','caries'],
+ ['Mảng bám vẫn cần được kiểm soát','Chải răng tiếp tục có vai trò dự phòng; xử lý phần mô đã mất cần được đánh giá riêng.','fluoride']
+ ],
+ [
+ ['Tổn thương đi vào ngà','Ngà nằm dưới men và có hệ thống ống ngà. Tổn thương sâu cần được đánh giá cùng tình trạng tủy và khả năng phục hồi răng.','root'],
+ ['Phục hồi và dự phòng cùng có vai trò','Phục hồi khôi phục phần mô mất; kiểm soát mảng bám và nguy cơ tiếp tục bảo vệ phần răng còn lại.','caries']
+ ],
+ [
+ ['Phía trong chiếc răng','Khi tổn thương ảnh hưởng tủy, lựa chọn điều trị dựa vào chẩn đoán tủy, loại răng và khả năng giữ răng.','root'],
+ ['Giảm triệu chứng và xử lý nguồn','Thuốc giảm đau giúp kiểm soát triệu chứng; điều trị nguồn bệnh cần quyết định nha khoa phù hợp.','spread']
+ ],
+ [
+ ['Qua vùng chóp chân răng','Nhiễm khuẩn trong ống tủy có thể tác động đến mô quanh chóp và tạo đáp ứng viêm tại đây.','abscess'],
+ ['Một hệ sinh thái khác','Ống tủy nhiễm khuẩn thường chứa cộng đồng đa loài; nhiều thành viên thích nghi với môi trường ít oxy.','endo']
+ ],
+ [
+ ['Ổ mủ và nguồn nhiễm','Áp xe có thể lan vào mô và các khoang lân cận. Mức lan rộng quyết định tính khẩn cấp của việc đánh giá.','spread'],
+ ['Sau dẫn lưu','Dẫn lưu giúp giải phóng mủ; xử lý nguồn nhiễm vẫn là phần cần thiết trong kế hoạch điều trị.','abscess']
+ ],
+ [
+ ['Biểu hiện đã vượt khỏi khu trú','Sốt, mệt nhiều hoặc sưng lan có thể đi cùng nhiễm trùng răng nặng và cần được đánh giá khẩn cấp.','spread'],
+ ['Khi nhiễm trùng lan rộng','Một số nhiễm trùng có thể đưa vi khuẩn vào máu và gây biến chứng toàn thân. Đây là khả năng biến chứng, không phải diễn tiến bắt buộc.','systemic']
+ ]
+];
+function sourceLinks(keys){return [...new Set(keys)].map(k=>{let r=literature[k];return r?`<a href="${r[1]}" target="_blank" rel="noopener noreferrer">${r[0]}</a>`:''}).join('')}
+
+/* Opening, knowledge library and contextual guidance. No progression coefficients are changed. */
+let introActive=true,introStep=0,introTimer=0,currentHint=null,hudKey='',pingKey='',libraryFilter='all',focusBeforePanel=null;
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+function profileArt(id,canvas){
+ const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);
+ for(let i=0;i<5;i++){let x=w*(.15+i*.175),y=h*(.48+Math.sin(i*1.9)*.17);c.save();c.translate(x,y);c.rotate((i-2)*.19);let scale=h/37;c.scale(scale,scale);sprite(c,id,i%3);c.restore()}
+}
+function inspect(id,back=false,discover=true){
+ const a=atlas[id],p=profiles[id];if(!a||!p)return;let fresh=discover&&!collected.has(id);
+ if(discover){collected.add(id);if(fresh){Audio.effect('discover')}}
+ const fact=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`;
+ open('species','HỒ SƠ VI KHUẨN',`<div class="profileHero"><canvas id="h343portrait" width="720" height="220" aria-label="Minh họa hình thái ${a.name}"></canvas><div class="tag">${p.tag}</div><h2 class="name">${a.name}</h2><div class="sub">${short(a)}</div>${p.alias?`<div class="sub" style="margin-top:9px">${p.alias}</div>`:''}</div>
+ <div class="readBadge">${collected.has(id)?(fresh?'Vừa quan sát trong lượt chơi':'Đã quan sát trong lượt chơi'):'Đang đọc thư viện'}</div>
+ <div class="facts">${fact('Tên chi',a.name.split(' ')[0])}${fact('Tên khoa học',a.name)}${fact('Nhóm',p.group)}${fact('Nhuộm Gram',id===14?'Cấu trúc kiểu Gram âm':a.gram)}${fact('Hình dạng',p.shape)}${fact('Nhu cầu oxy',p.oxygen)}${fact('Nơi sống / ghi nhận',p.home)}${fact('Di động',id===14?'Có, nhờ roi quanh tế bào':'Không di động')}</div>
+ <section class="articleSection"><h3>Câu chuyện trong hệ vi sinh</h3><p>${p.story}</p></section><section class="articleSection"><h3>Quan hệ với cộng đồng</h3><p>${p.network}</p></section><section class="articleSection"><h3>Liên quan lâm sàng</h3><p>${p.clinical}</p></section><section class="articleSection"><h3>Điều có thể quan sát</h3><p>${p.observe}</p></section>
+ <div class="note">Hình minh họa: màu, tỉ lệ và giai đoạn xuất hiện là quy ước; loài thật có thể hiện diện ở nhiều vị trí.</div><details class="sourceList"><summary>Y văn và nguồn tra cứu</summary>${sourceLinks(p.refs)}</details>${back?'<button id="h343back" class="backButton" type="button">Trở lại kho tri thức</button>':''}`);
+ const related=id===4?'crossfeeding':id===0||id===1?'competition':id===2||id===3||id===5?'matrix':id<=10?'acid':id<=16?'pulp':'source';const section=document.createElement('button');section.className='backButton';section.textContent='Khám phá cơ chế liên quan';section.onclick=()=>discoveryPanel(related,id);$('panel').appendChild(section);profileArt(id,$('portrait'));if(back)$('back').onclick=()=>book(libraryFilter);
+}
+
+function close(){panel='';$('panel').hidden=true;$('panel').classList.remove('top');if(focusBeforePanel?.isConnected)focusBeforePanel.focus({preventScroll:true});sync()}
+function open(type,title,html){
+ if(!panel)focusBeforePanel=document.activeElement;panel=type;
+ $('panel').innerHTML=`<div class="head"><strong>${title}</strong><button id="h343close" class="ib close" type="button" aria-label="Đóng">${svg('close')}</button></div>${html}`;
+ $('panel').setAttribute('role','dialog');$('panel').setAttribute('aria-label',title);$('panel').setAttribute('aria-modal','true');$('panel').classList.toggle('top',type==='settings');$('panel').hidden=false;$('panel').scrollTop=0;$('close').onclick=close;sync();$('close').focus({preventScroll:true});
+}
+function sync(){
+ icon('play',S.paused?'play':'pause');$('play').setAttribute('aria-label',S.paused?'Tiếp tục':'Tạm dừng');icon('camera',['zoom','wide','normal'][S.view]);$('camera').setAttribute('aria-label',['Phóng gần','Toàn cảnh răng','Góc nhìn tự động'][S.view]);icon('action',$('tray').hidden?'up':'down');$('action').setAttribute('aria-expanded',String(!$('tray').hidden));icon('audio',Audio.on?'sound':'mute');$('audio').setAttribute('aria-label',Audio.on?'Tắt âm thanh':'Bật âm thanh');$('book').innerHTML=svg('book')+(collected.size?`<span class="count">${collected.size}</span>`:'');
+}
+function suggestedAction(){
+ if(introActive||panel||S.paused||S.treatment||S.brush)return '';
+ if(S.ending.active&&S.systemic>.18)return 'hospital';
+ if(S.ending.active&&S.sourceControlled&&periodontalSourceActive())return 'perio';
+ if(S.sourceControlled)return S.time-S.lastBrush>25&&S.coverage>.25?'brush':'';
+ if(S.level<=1)return S.acidTime>3&&S.time-S.lastBrush>13?'brush':'';
+ if(S.level===2)return 'fill';if(S.level===3)return 'drill';if(S.level===4||S.level===5)return 'root';if(S.level===6)return S.drained?'root':'drain';return 'hospital';
+}
+function chooseHint(){
+ if(S.ending.active&&!S.treatment&&!S.brush)return endingHint();
+ if(S.treatment?.kind==='sealant')return ['Hàng rào tại hố rãnh','Vật liệu trám bít che phủ hố rãnh; bề mặt xung quanh vẫn cần được chăm sóc.','sealants'];
+ if(S.treatment){const h={fill:['Khôi phục phần mô đã mất','Phục hồi bảo vệ và khôi phục cấu trúc răng. Kiểm soát mảng bám tiếp tục có vai trò sau điều trị.','caries'],root:['Xử lý phía trong răng','Điều trị ống tủy gồm làm sạch, khử khuẩn và trám bít; phục hồi thân răng là phần tiếp theo của kế hoạch giữ răng.','root'],drain:['Giải phóng ổ mủ','Dẫn lưu tác động vào ổ mủ; cần xử lý nguyên nhân duy trì nhiễm khuẩn.','abscess'],hospital:['Đánh giá và xử lý khẩn cấp','Nhiễm trùng lan rộng cần được đánh giá mức độ nặng và xử lý nguồn nhiễm phù hợp.','spread']};return h[S.treatment.kind]}
+ if(S.brush)return ['Làm sạch theo vùng','Kéo trên hình để điều khiển bàn chải; vùng chưa tiếp cận tiếp tục giữ lớp bám.','brushEvidence'];
+ if(S.sourceControlled)return ['Theo dõi sau can thiệp','Kiểm soát nguồn nhiễm và hồi phục mô là những bước có liên quan. Tiếp tục theo dõi và chăm sóc răng.','root'];
+ if(S.drained&&S.level>=6)return ['Ổ mủ nhỏ lại, vẫn còn nguồn nhiễm','Dẫn lưu giúp giảm ổ mủ; điều trị nguồn nhiễm cần được tiếp tục đánh giá.','abscess'];
+ const list=hintsByLevel[S.level];return list[Math.floor(S.time/12)%list.length];
+}
+function renderHud(){
+ $('level').textContent=endingTitle();$('percent').hidden=S.ending.active;$('percent').title='Tiến triển trong giai đoạn hiện tại';
+ let n=suggestedAction();if(!actions().includes(n))n='';$('hint').hidden=!n;
+ if(n!==pingKey){pingKey=n;$('hint').innerHTML=n?svg(n)+`<small>${{brush:'Chải răng',fill:'Trám răng',drill:'Phục hồi',root:'Chữa tủy',drain:'Dẫn lưu',hospital:'Cấp cứu',perio:'Nha chu'}[n]}</small>`:'';$('hint').setAttribute('aria-label',n?actionInfo[n]:'Gợi ý thao tác');$('hint').dataset.act=n}
+ if(introActive){$('learn').disabled=true;$('learnTitle').textContent='Từ nụ cười đến thế giới vi sinh';$('learnText').textContent='Bấm CHƠI để bắt đầu quan sát.';return}
+ $('learn').disabled=false;const h=chooseHint(),key=h[0]+h[1];currentHint=h;if(key!==hudKey){hudKey=key;$('learnTitle').textContent=h[0];$('learnText').textContent=h[1]}
+}
+function showHintDetail(){if(!currentHint||introActive)return;const h=currentHint;open('hint','ĐANG DIỄN RA',`<section class="articleSection"><h3>${h[0]}</h3><p>${h[1]}</p></section><div class="sub">Chạm tên vi khuẩn để mở hồ sơ; dùng biểu tượng sách để tra cứu cả 20 loài và các khái niệm.</div><details class="sourceList" open><summary>Nguồn</summary>${sourceLinks([h[2]])}</details>`)}
+
+function examEarly(){
+ const detail=S.sourceControlled?'Nguồn nhiễm đã được kiểm soát trong lượt chơi; tiếp tục quan sát hồi phục.':S.level<=1?'Giai đoạn chưa tạo hốc: kiểm soát nguy cơ và hỗ trợ tái khoáng.':S.level<4?'Cần đánh giá tổn thương, tình trạng tủy và khả năng phục hồi phần mô mất.':S.level<7?'Điều trị được lựa chọn theo chẩn đoán tủy, mô quanh chóp, loại răng và mức độ lan rộng.':'Đang ở nhánh biểu hiện toàn thân: cần đánh giá và xử lý khẩn cấp.';
+ open('exam','THĂM KHÁM',`<div class="name" style="font-style:normal">${chapterNames[S.level]}</div><p class="description">${detail}</p><div class="sub">Phục hồi đã thực hiện: ${S.fills.length}</div><div class="progressLine"><span style="width:${Math.round(S.p*100)}%"></span></div><div class="note">Thanh tiến triển biểu thị giai đoạn trong mô phỏng, không phải xác suất hay thời gian bệnh ở người.</div><details class="sourceList"><summary>Đọc thêm</summary>${sourceLinks(S.level<4?['caries','fluoride']:['root','spread'])}</details>`);
+}
+function beginOpening(){
+ void Audio.resume().then(()=>{Audio.effect('start');sync()});
+ if(!introActive||$('intro').dataset.phase!=='welcome')return;$('intro').dataset.phase='mouth';$('begin').disabled=true;$('openingText').textContent='Một chiếc răng hàm. Hãy nhìn vào thế giới bên trong.';
+ introTimer=setTimeout(()=>showTeaching(0),2400);
+}
+function showTeaching(step){
+ if(!introActive)return;introStep=step;$('intro').dataset.phase='teach';
+ const cards=[['Quan sát một chiếc răng hàm','Góc nhìn từ bên ngoài giúp theo dõi các lớp của răng. Dùng nút camera trong mô phỏng để đổi giữa góc nhìn gần và toàn cảnh.'],['Mỗi loài có một câu chuyện','Chạm vào tên vi khuẩn để đọc hồ sơ. Kho tri thức ghi rõ tên đầy đủ, hình dạng, lối sống, tương tác và nguồn y văn.'],['Can thiệp và theo dõi thay đổi','Mở khay thao tác ở góc dưới bên trái. Chải răng, trám bít và các can thiệp làm thay đổi diễn tiến. Chạm chỉ báo acid để xem lịch sử mô hình.']];
+ $('teachTitle').textContent=cards[step][0];$('teachText').textContent=cards[step][1];$('next').textContent=step===2?'Khám phá':'Tiếp tục';$('previous').hidden=step===0;$('steps').innerHTML=cards.map((_,i)=>`<span class="${i===step?'on':''}"></span>`).join('');
+ if(step===0){$('teachArt').innerHTML='<canvas id="h343introTooth" width="360" height="850" aria-label="Lát cắt răng hàm của mô phỏng"></canvas>';const c=$('introTooth').getContext('2d');c.drawImage(art.tooth,0,0);c.save();c.clip(pulp);c.fillStyle='#c65b6a';c.fillRect(85,340,190,500);c.restore()}
+ if(step===1){$('teachArt').innerHTML='<canvas id="h343introCells" width="720" height="240" aria-label="Các chuỗi cầu khuẩn"></canvas>';profileArt(0,$('introCells'))}
+ if(step===2)$('teachArt').innerHTML=`<div class="teachIcon">${svg('brush')}${svg('fill')}${svg('root')}</div>`;
+ $('next').focus({preventScroll:true});
+}
+function finishOpening(){clearTimeout(introTimer);introActive=false;$('intro').hidden=true;root.classList.remove('booting');hudKey='';$('action').focus({preventScroll:true});sync()}
+$('begin').onclick=beginOpening;$('next').onclick=()=>introStep<2?showTeaching(introStep+1):finishOpening();$('previous').onclick=()=>showTeaching(Math.max(0,introStep-1));$('skip').onclick=finishOpening;$('learn').onclick=showHintDetail;
+root.addEventListener('keydown',e=>{
+ const active=introActive?$('intro'):panel?$('panel'):null;
+ if(e.key==='Escape'&&panel){e.preventDefault();close();return}
+ if(e.key==='Tab'&&active){let items=[...active.querySelectorAll('button:not(:disabled),input,a[href],summary')].filter(n=>n.getClientRects().length&&!n.closest('[hidden]'));if(!items.length)return;let first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&typeof S!=='undefined'){S.paused=true;sync()}});
+
+Object.assign(literature,{
+ saliva:['Lenander-Lumikari & Loimaranta · Saliva and dental caries','https://pubmed.ncbi.nlm.nih.gov/10553245/'],
+ sealants:['ADA/AAPD · Hướng dẫn trám bít hố rãnh','https://www.aapd.org/globalassets/assets/piis0002817716304731-sealants-cpg.pdf'],
+ crossfeed:['Abram và cs., 2022 · S. mutans–Veillonella trong sâu chân răng và biofilm','https://pmc.ncbi.nlm.nih.gov/articles/PMC9584289/'],
+ brushEvidence:['Tổng quan hệ thống · Loại bỏ mảng bám khi chải răng','https://pubmed.ncbi.nlm.nih.gov/40200678/'],
+ pulpDefense:['Phòng vệ và sửa chữa của tủy trước tổn thương sâu răng','https://pmc.ncbi.nlm.nih.gov/articles/PMC4619960/'],
+ consensus:['ORCA/IADR · Đồng thuận thuật ngữ bệnh sâu răng','https://pubmed.ncbi.nlm.nih.gov/31590168/'],
+ education:['Tổng quan các thử nghiệm giáo dục sức khỏe răng miệng tương tác','https://pubmed.ncbi.nlm.nih.gov/39087211/']
+});
+const discoveries=[
+ {id:'saliva',icon:'water',title:'Nước bọt và sức đệm',lead:'Một dòng chảy có nhiều vai trò.',text:'Nước bọt hỗ trợ làm sạch, đệm acid và duy trì môi trường khoáng quanh răng. Lưu lượng thay đổi cùng hoạt động ăn uống và giấc ngủ; khả năng đệm và thành phần dịch cũng có vai trò riêng.',try:'Quan sát pH trước và sau khi dùng nước, rồi đối chiếu lúc ngủ. Nước trong thao tác rửa trôi không được coi là làm tăng vĩnh viễn chức năng tuyến nước bọt.',refs:['saliva','caries']},
+ {id:'acid',icon:'water',title:'Những đợt hạ pH',lead:'Một bề mặt, nhiều vi môi trường.',text:'Sau khi nhận cơ chất lên men, hoạt động chuyển hóa của biofilm có thể làm pH giảm. Khả năng phục hồi pH liên quan làm sạch cơ chất, sức đệm và cấu trúc mảng bám.',try:'Chạm chỉ báo acid để xem lịch sử. So sánh đường pH trung bình với đường tại vùng tổn thương và vị trí bạn chọn.',refs:['saliva','mineral','eps']},
+ {id:'matrix',icon:'normal',title:'Kiến trúc của lớp bám',lead:'Phần nền cũng có một câu chuyện.',text:'Ma trận ngoại bào tạo điểm bám và tổ chức các cụm tế bào. Cấu trúc biofilm ảnh hưởng trao đổi chất, khuếch tán và khả năng tiếp cận khi làm sạch.',try:'Để lớp bám phát triển, rồi kéo bàn chải qua một phần bề mặt. Quan sát phần nền và các tế bào còn lại ở vùng chưa tiếp cận.',refs:['eps','brushEvidence']},
+ {id:'crossfeeding',icon:'normal',title:'Nuôi dưỡng chéo',lead:'Sản phẩm của loài này nuôi loài khác.',text:'Veillonella có thể dùng lactate do liên cầu tạo ra. Sản phẩm sau chuyển hóa vẫn gồm các acid hữu cơ; mạng lưới này có thể làm thay đổi cả lượng biofilm và môi trường acid.',try:'Đối chiếu hồ sơ V. parvula và S. mutans. Trong biểu đồ cộng đồng, theo dõi sự thay đổi của cả nhóm thay vì xem một loài là tốt hoặc xấu cố định.',refs:['crossfeed','veillonella']},
+ {id:'competition',icon:'zoom',title:'Cạnh tranh trong cộng đồng',lead:'Điều kiện sống làm thay đổi tương tác.',text:'S. sanguinis và S. gordonii có thể tạo H₂O₂ để cạnh tranh với S. mutans trong các điều kiện thí nghiệm thích hợp. Oxy và nguồn dinh dưỡng ảnh hưởng kết quả tương tác.',try:'So sánh lớp bám còn thoáng với lớp bám dày. Chỉ số oxy và H₂O₂ trong mô hình là chỉ số tương đối để minh họa xu hướng.',refs:['early']},
+ {id:'minerals',icon:'fluoride',title:'Cân bằng khoáng',lead:'Mất khoáng và bổ sung khoáng cùng diễn ra.',text:'Sự phát triển tổn thương phản ánh cân bằng khoáng theo thời gian. Fluoride, thành phần dịch và điều kiện biofilm ảnh hưởng quá trình này; khi đã mất mô tạo hốc, tái khoáng không khôi phục nguyên dạng phần mô bị mất.',try:'Ở giai đoạn sớm, đối chiếu chăm sóc bề mặt và dùng fluoride với việc tiếp tục để cơ chất tích lũy.',refs:['fluoride','mineral','consensus']},
+ {id:'sealant',icon:'sealant',title:'Hàng rào tại hố rãnh',lead:'Bảo vệ vị trí khó tiếp cận.',text:'Trám bít có thể bảo vệ hố rãnh trên răng hàm và kiểm soát tổn thương mặt nhai chưa tạo hốc trong những chỉ định phù hợp. Khả năng lưu giữ và theo dõi vật liệu có ý nghĩa ngoài thực tế.',try:'Ở giai đoạn chưa tạo hốc, chọn trám bít rồi quan sát vùng rãnh ở giữa. Bề mặt lân cận vẫn cần chăm sóc.',refs:['sealants']},
+ {id:'brushing',icon:'brush',title:'Làm sạch theo vùng',lead:'Đường đi của bàn chải tạo ra khác biệt.',text:'Tác động cơ học làm xáo trộn và loại bỏ một phần mảng bám tại vùng tiếp cận. Hiệu quả phụ thuộc kỹ thuật, thời gian và đặc điểm bề mặt; fluoride của kem đánh răng có thêm vai trò dự phòng.',try:'Bấm chải răng để chạy lượt quét; kéo trên hình để điều khiển trực tiếp. Vùng chưa được chải và vi khuẩn nằm sâu tiếp tục được giữ trong mô phỏng.',refs:['brushEvidence','fluoride']},
+ {id:'pulp',icon:'root',title:'Phòng vệ bên trong răng',lead:'Tủy là mô sống có đáp ứng bảo vệ.',text:'Các thành phần vi khuẩn và tín hiệu từ ngà có thể kích hoạt tế bào ở ranh giới ngà–tủy cùng đáp ứng miễn dịch. Tùy tình trạng tổn thương, phòng vệ, viêm, sửa chữa và nhiễm khuẩn có những vai trò khác nhau.',try:'Dùng toàn cảnh để xem tủy, rồi chạm nhãn giải phẫu. Lát cắt mô phỏng là một cách giản lược để theo dõi đường diễn tiến đang có.',refs:['pulpDefense']},
+ {id:'source',icon:'drain',title:'Ổ mủ và nguồn nhiễm',lead:'Hai vị trí cần được hiểu cùng nhau.',text:'Dẫn lưu giải phóng mủ tại ổ áp xe. Xử lý nơi duy trì nhiễm khuẩn và đánh giá mức lan rộng là những phần liên quan trong kế hoạch chăm sóc.',try:'So sánh hình ổ mủ sau dẫn lưu với trạng thái trong ống tủy. Theo dõi diễn biến tiếp theo thay vì chỉ dựa vào kích thước ổ mủ.',refs:['abscess','spread']}
+];
+const tissues={
+ enamel:{title:'Men răng',text:'Lớp mô khoáng hóa bao phủ thân răng. Các chu kỳ mất khoáng và tái khoáng ảnh hưởng bề mặt này; hố rãnh mặt nhai tạo hình học riêng cho vị trí bám.',refs:['caries','mineral']},
+ dentin:{title:'Ngà răng',text:'Mô nằm dưới men, có hệ thống ống ngà và liên hệ chức năng với tủy. Các sản phẩm từ vùng tổn thương có thể tác động đến đáp ứng của phức hợp ngà–tủy.',refs:['pulpDefense']},
+ pulp:{title:'Tủy răng',text:'Mô mềm có mạch máu, thần kinh và các thành phần tế bào trong răng. Đáp ứng viêm, phòng vệ và sửa chữa phụ thuộc tình trạng mô và tác động từ tổn thương.',refs:['pulpDefense','root']},
+ gingiva:{title:'Nướu',text:'Mô mềm bao quanh vùng cổ răng. Hệ vi sinh tại viền nướu và dưới nướu tạo môi trường khác với biofilm trên mặt nhai.',refs:['homd']},
+ cementum:{title:'Xê măng chân răng',text:'Mô khoáng hóa phủ mặt ngoài chân răng và có liên hệ với hệ thống bám quanh răng. Đây là lớp khác với men phủ thân răng.',refs:['root']},
+ pdl:{title:'Dây chằng nha chu',text:'Mô liên kết giữa chân răng và xương ổ răng, tham gia nâng đỡ răng. Vùng quanh chóp có thể đáp ứng viêm khi nguồn nhiễm ở ống tủy tác động ra ngoài.',refs:['abscess']},
+ bone:{title:'Xương ổ răng',text:'Phần xương nâng đỡ răng. Biến đổi ở vùng quanh chóp cần được đánh giá cùng tình trạng ống tủy và mô lân cận.',refs:['abscess']},
+ periapical:{title:'Mô quanh chóp',text:'Vùng mô quanh đầu chân răng. Nhiễm khuẩn ống tủy có thể gây phản ứng viêm tại đây và trong một số diễn biến hình thành áp xe.',refs:['endo','abscess']}
+};
+glossary.push(
+ ['Sức đệm','Khả năng chống lại thay đổi pH khi có thêm acid hoặc base; trong miệng, các thành phần của nước bọt tham gia chức năng này.','saliva'],
+ ['Cơ chất','Chất mà vi sinh vật sử dụng trong chuyển hóa. Thức ăn hiển thị tượng trưng cho nguồn cơ chất sẵn có trong mô hình.','caries'],
+ ['Oxy tương đối','Chỉ số mô hình giảm khi lớp bám dày hơn. Nó minh họa vi môi trường và không phải kết quả đo nồng độ oxy thật.','early'],
+ ['Trám bít hố rãnh','Tạo hàng rào bảo vệ hố rãnh trong các chỉ định dự phòng và kiểm soát tổn thương chưa tạo hốc phù hợp.','sealants']
+);
+hintsByLevel[0].push(['Vai trò của nước bọt','Nước bọt hỗ trợ rửa trôi, đệm acid và duy trì điều kiện khoáng quanh răng. Chạm chỉ báo acid để xem lịch sử mô phỏng.','saliva']);
+hintsByLevel[1].push(['Một hàng rào ở đúng vị trí','Trám bít hố rãnh có thể bảo vệ vùng mặt nhai chưa tạo hốc trong những chỉ định thích hợp.','sealants']);
+
+let tissueHits=[],lastActionPulse=-20;
+function discoveryPanel(id,fromSpecies=null){
+ const d=discoveries.find(d=>d.id===id);if(!d)return;
+ open('discovery',d.title,`<div class="discoveryArt">${svg(d.icon)}</div><h2 class="name" style="font-style:normal">${d.lead}</h2><section class="articleSection"><p>${d.text}</p></section><section class="articleSection"><h3>Thử quan sát</h3><p>${d.try}</p></section><details class="sourceList"><summary>Y văn</summary>${sourceLinks(d.refs)}</details><button id="h343back" class="backButton">${fromSpecies===null?'Trở lại kho tri thức':'Trở lại hồ sơ'}</button>`);
+ $('back').onclick=()=>fromSpecies===null?book('discoveries'):inspect(fromSpecies,true,false);
+}
+function inspectTissue(id){if(id.startsWith('tooth')){inspectRegionalTooth(Number(id.slice(5)));return}const t=tissues[id];if(!t)return;open('tissue',t.title,`<section class="articleSection"><p>${t.text}</p></section><details class="sourceList" open><summary>Đọc thêm</summary>${sourceLinks(t.refs)}</details>`)}
+function anatomyLabels(){
+ tissueHits=[];if(S.view!==2)return;
+ const entries=[['MEN','enamel',40,220,11,125],['NGÀ','dentin',130,300,12,181],['NƯỚU','gingiva',310,340,265,173],['XÊ MĂNG','cementum',263,535,232,276],['DÂY CHẰNG','pdl',275,605,228,310],['XƯƠNG Ổ','bone',315,690,232,369],['TỦY','pulp',180,420,12,227]];
+ for(const [name,id,x,y,X,Y] of entries){const p=project(x,y);if(p[1]<55||p[1]>470)continue;g.font='10px system-ui';let w=g.measureText(name).width+14;line(g,p[0],p[1],X<100?X+w:X,Y-4,'#d8b6b57a',.8);rect(g,X,Y-14,w,20,'#211521ec');txt(g,name,X+6,Y,'#f2d4c3',10);tissueHits.push({x:X-3,y:Y-18,w:w+6,h:28,tissue:id})}
+}
+function drawSurfaceMotion(){
+ if(S.view===2||S.level>3)return;
+ const opacity=S.water>0?.3:.09,speed=S.water>0?64:13;
+ g.save();g.globalAlpha=opacity;
+ for(let i=0;i<11;i++){const x=L+(i*38+S.time*speed)%(R-L),y=surface(x)-28-5*Math.sin(S.time*.7+i);path(g,`M${x-12} ${y} Q${x-4} ${y-3} ${x+5} ${y}`,null,'#e6c4d4',.7)}
+ g.restore();
+}
+function paintHistory(kind='ph'){
+ const canvas=$('history'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,data=S.history;
+ c.clearRect(0,0,w,h);rect(c,0,0,w,h,'#201621');const left=45,right=w-18,top=22,bottom=h-44;
+ const t0=data[0]?.t||0,t1=data.at(-1)?.t||t0,span=Math.max(1,t1-t0),X=t=>left+(right-left)*(t-t0)/span;
+ c.font='18px system-ui';c.textAlign='right';
+ if(kind==='ph'){
+  const Y=v=>bottom-(clamp(v,3.8,7.2)-3.8)/3.4*(bottom-top);
+  for(const v of [4,5.5,7]){line(c,left,Y(v),right,Y(v),'#b28b9c26');c.fillStyle='#bca3b4';c.fillText(String(v),left-9,Y(v)+6)}
+  c.setLineDash([6,7]);line(c,left,Y(5.5),right,Y(5.5),'#dfb79466');c.setLineDash([]);
+  const plot=(get,color)=>{c.beginPath();data.forEach((p,i)=>{const x=X(p.t),y=Y(get(p));i?c.lineTo(x,y):c.moveTo(x,y)});if(data.length===1)c.lineTo(X(data[0].t)+1,Y(get(data[0])));c.strokeStyle=color;c.lineWidth=3;c.stroke()};
+  plot(p=>p.ph,'#e7cb9c');plot(p=>p.local,'#eb8f8a');plot(p=>p.phs?.[S.inspectionBin]??p.ph,'#c1a8de');
+  for(const e of S.events.filter(e=>e.time>=t0&&e.time<=t1).slice(-8)){const x=X(e.time);line(c,x,top,x,bottom,'#eec4a72b',1);oval(c,x,bottom+5,3,3,'#eec4a7')}
+ }else{
+  const last=data.at(-1),ranked=(last?.counts||[]).map((n,id)=>({id,n})).sort((a,b)=>b.n-a.n).slice(0,4).filter(a=>a.n>0),max=Math.max(20,...data.map(p=>p.counts.reduce((a,b)=>a+b,0)));
+  for(const v of [0,Math.round(max/2),max]){const y=bottom-v/max*(bottom-top);line(c,left,y,right,y,'#b28b9c26');c.fillStyle='#bca3b4';c.fillText(String(v),left-9,y+6)}
+  const pts=data.filter((_,i)=>i%Math.max(1,Math.ceil(data.length/32))===0||i===data.length-1),barW=Math.min(18,(right-left)/Math.max(1,pts.length)*.8);
+  for(const p of pts){let y=bottom,sum=0;for(const a of ranked){const n=p.counts[a.id],dy=n/max*(bottom-top);rect(c,X(p.t)-barW/2,y-dy,barW,dy,atlas[a.id].color);y-=dy;sum+=n}const rest=p.counts.reduce((a,b)=>a+b,0)-sum,dy=rest/max*(bottom-top);rect(c,X(p.t)-barW/2,y-dy,barW,dy,'#7f6b83')}
+  $('chartLegend').innerHTML=ranked.map(a=>`<span><i style="background:${atlas[a.id].color}"></i>${short(atlas[a.id])}</span>`).join('')+'<span><i style="background:#7f6b83"></i>Khác</span>';
+ }
+ c.textAlign='left';c.fillStyle='#bca3b4';c.fillText(Math.round(t0)+' s',left,bottom+30);c.textAlign='right';c.fillText(Math.round(t1)+' s',right,bottom+30);c.textAlign='start';
+ if(kind==='ph')$('chartLegend').innerHTML='<span><i style="background:#e7cb9c"></i>Trung bình</span><span><i style="background:#eb8f8a"></i>Vùng tổn thương</span><span><i style="background:#c1a8de"></i>Vị trí chọn</span>';
+}
+function modelCSV(){
+ const rows=[['model_version','seed','time_model_s','pH_model_mean','pH_model_lesion','saliva_relative','lactate_relative','stage_index','displayed_cells']];
+ for(const p of S.history)rows.push(['0.3.4.8',S.seed,p.t.toFixed(3),p.ph.toFixed(4),p.local.toFixed(4),p.flow.toFixed(4),p.lactate.toFixed(4),p.level,p.counts.reduce((a,b)=>a+b,0)]);
+ return rows.map(r=>r.join(',')).join('\r\n');
+}
+function downloadModelData(){const url=URL.createObjectURL(new Blob(['\ufeff'+modelCSV()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`oral_microbiology_${S.seed}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function openEnvironment(kind='ph'){
+ const f=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`;
+ open('environment','MÔI TRƯỜNG BỀ MẶT',`<div class="sub">Lịch sử đang tạm dừng theo quan sát</div><div class="atlasNav"><button data-chart="ph" aria-pressed="${kind==='ph'}">pH</button><button data-chart="community" aria-pressed="${kind==='community'}">Cộng đồng</button></div><canvas id="h343history" width="720" height="280" aria-label="${kind==='ph'?'Lịch sử pH của mô hình':'Số tế bào đại diện hiển thị theo thời gian'}"></canvas><div id="h343chartLegend" class="chartLegend"></div>${kind==='ph'?`<label class="rangeLabel">Vị trí trên bề mặt<input id="h343sampleBin" type="range" min="0" max="26" step="1" value="${S.inspectionBin}" aria-label="Chọn vị trí trên bề mặt"></label>`:''}<div class="facts">${f('pH trung bình',S.ph.toFixed(2))}${f('pH vùng tổn thương',interpolate(S.localPH,S.lesionX).toFixed(2))}${f('Nước bọt tương đối',S.saliva.toFixed(2))}${f('Lactate tương đối',S.lactate.toFixed(2))}</div><div class="note">Thời gian và chỉ số thuộc mô hình minh họa, chưa hiệu chuẩn lâm sàng. Đường 5,5 là mốc quy ước.</div><details class="controlsDetails"><summary>Thao tác trong lịch sử</summary>${S.events.length?S.events.slice(-8).map(e=>`<p class="sub">${e.time.toFixed(1)} s · ${actionInfo[e.kind]||e.kind}</p>`).join(''):'<p class="sub">Chưa có thao tác.</p>'}</details><button id="h343export" class="backButton">Xuất dữ liệu CSV</button><details class="sourceList"><summary>Cơ sở khoa học</summary>${sourceLinks(['saliva','mineral','crossfeed','eps'])}</details>`);
+ $('panel').querySelectorAll('[data-chart]').forEach(b=>b.onclick=()=>openEnvironment(b.dataset.chart));if(kind==='ph')$('sampleBin').oninput=e=>{S.inspectionBin=Number(e.target.value);paintHistory('ph')};$('export').onclick=downloadModelData;paintHistory(kind);
+}
+function settings(){
+ open('settings','CÀI ĐẶT',`<div class="settings"><div><button class="ib" id="h343speed" aria-label="Đổi tốc độ">${svg('speed')}</button><small>×${S.speed}</small></div><div><button class="ib" id="h343sound" aria-label="Bật hoặc tắt âm thanh">${svg(Audio.on?'sound':'mute')}</button><small>${Audio.on?'Bật':'Tắt'}</small></div><div><button class="ib" id="h343reset" aria-label="Bắt đầu lại">${svg('reset')}</button><small>Bắt đầu lại</small></div></div><details class="controlsDetails"><summary>Âm thanh</summary><label class="rangeLabel">Nhạc nền<input id="h343musicVolume" type="range" min="0" max="100" value="${Math.round(Audio.musicLevel*100)}" aria-label="Âm lượng nhạc nền"></label><label class="rangeLabel">Hiệu ứng<input id="h343fxVolume" type="range" min="0" max="100" value="${Math.round(Audio.effectsLevel*100)}" aria-label="Âm lượng hiệu ứng"></label></details><details class="controlsDetails"><summary>Điều kiện đầu</summary><label class="rangeLabel">Mã khởi tạo<input id="h343seed" type="number" required min="0" max="4294967295" step="1" value="${runSeed}" aria-label="Mã khởi tạo mô hình"></label><button id="h343repeat" class="backButton">Lặp lại với mã này</button></details><details class="controlsDetails"><summary>Chỉ báo acid</summary><div class="choices">${['Vòng cung','Dải mỏng','Giọt acid'].map((n,i)=>`<button class="choice" data-style="${i}" aria-pressed="${acidStyle===i}">${acidSVG(i,.58)}${n}</button>`).join('')}</div></details><details class="sourceList"><summary>Về mô phỏng</summary><p class="sub">Mô phỏng khoa học tương tác kết hợp giáo dục sức khỏe răng miệng. Các hệ số và thời gian được rút gọn để khám phá xu hướng, không dùng như dữ liệu chẩn đoán.</p><p class="sub">Phiên bản 0.3.4.8 · 20 hồ sơ vi sinh · ${discoveries.length} cơ chế · ${glossary.length} khái niệm.</p>${sourceLinks(['consensus','sealants','education'])}</details>`);
+ $('panel').querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{acidStyle=Number(b.dataset.style);acidKey='';settings();acidDisplay()});$('speed').onclick=()=>{S.speed=S.speed===1?2:S.speed===2?4:1;settings()};$('sound').onclick=async()=>{await Audio.toggle();settings();sync()};$('reset').onclick=()=>{resetFreshRun();close();sync()};$('musicVolume').oninput=e=>Audio.setLevel('musicLevel',Number(e.target.value)/100);$('fxVolume').oninput=e=>Audio.setLevel('effectsLevel',Number(e.target.value)/100);$('repeat').onclick=()=>{const raw=$('seed').value.trim(),n=Number(raw);if(!raw||!Number.isInteger(n)||n<0||n>4294967295){$('seed').reportValidity();return}runSeed=n;reset();close()};
+}
+function book(filter=libraryFilter){
+ libraryFilter=filter;
+ open('atlas','KHO TRI THỨC',`<div class="atlasNav"><button data-filter="all" aria-pressed="${filter==='all'||filter==='seen'}">Vi sinh</button><button data-filter="discoveries" aria-pressed="${filter==='discoveries'}">Cơ chế</button><button data-filter="terms" aria-pressed="${filter==='terms'}">Khái niệm</button></div>${filter==='all'||filter==='seen'?`<button id="h343seenOnly" class="textButton">${filter==='seen'?'Xem tất cả 20 loài':'Đã quan sát '+collected.size+'/20'}</button>`:''}<input id="h343search" type="search" placeholder="Tìm trong kho tri thức…" aria-label="Tìm trong kho tri thức" autocomplete="off"><div id="h343results" style="margin-top:14px"></div>`);
+ $('panel').querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>book(b.dataset.filter));if(filter==='all'||filter==='seen')$('seenOnly').onclick=()=>book(filter==='seen'?'all':'seen');
+ const fill=()=>{
+  const q=normalize($('search').value),box=$('results');
+  if(filter==='terms'){const list=glossary.filter(a=>normalize(a[0]+' '+a[1]).includes(q));box.innerHTML=list.map(a=>`<article class="glossItem"><strong>${a[0]}</strong><p>${a[1]}</p></article>`).join('')||'<p class="empty">Chưa có mục phù hợp.</p>';return}
+  if(filter==='discoveries'){const list=discoveries.filter(a=>normalize(a.title+' '+a.text).includes(q));box.innerHTML=list.map(d=>`<button class="event" data-discovery="${d.id}">${svg(d.icon)}<span><strong>${d.title}</strong><small>${d.lead}</small></span></button>`).join('');box.querySelectorAll('[data-discovery]').forEach(b=>b.onclick=()=>discoveryPanel(b.dataset.discovery));return}
+  const list=atlas.filter(a=>(filter!=='seen'||collected.has(a.id))&&normalize([a.name,a.gram,profiles[a.id].shape,profiles[a.id].tag,profiles[a.id].alias||''].join(' ')).includes(q));
+  box.innerHTML=`<div class="atlas">${list.map(a=>`<button class="tile" data-id="${a.id}"><canvas width="144" height="88" aria-hidden="true"></canvas><strong>${a.name}</strong><small>${profiles[a.id].shape}</small><small class="${collected.has(a.id)?'seen':''}">${collected.has(a.id)?'Đã quan sát':'Đọc hồ sơ'}</small></button>`).join('')}</div>${list.length?'':'<p class="empty">Chưa có loài phù hợp.</p>'}`;
+  box.querySelectorAll('[data-id]').forEach(b=>{const id=Number(b.dataset.id);profileArt(id,b.querySelector('canvas'));b.onclick=()=>inspect(id,true,false)});
+ };$('search').oninput=fill;fill();
+}
+icons.sealant='<path d="M4 6q4-4 8 0 4-4 8 0v5l-3 10h-3l-2-6-2 6H7L4 11zM6 7q6 5 12 0"/>';
+actionInfo.sealant='Trám bít hố rãnh';
+$('acid').onclick=()=>{if(!introActive&&panel!=='special')openEnvironment()};
+$('audio').onclick=async()=>{await Audio.toggle();sync()};
+function releaseControls(){
+ cv.addEventListener('pointerdown',e=>{
+  if(introActive)return;if(panel){if(panel!=='special')close();return}
+  if(S.brush){brushFromPointer(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
+  const r=cv.getBoundingClientRect();drag={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,cx:S.cx,cy:S.cy,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ cv.addEventListener('pointermove',e=>{if(S.brushPointer){brushFromPointer(e);return}if(!drag||S.view===2)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(Math.hypot(x-drag.x,y-drag.y)>7||drag.moved){drag.moved=true;const v=H/(2*S.scale),u=Math.min(180,W/(2*S.scale));S.pin={x:clamp(drag.cx+(drag.x-x)/S.scale,-320+u,760-u),y:clamp(drag.cy+(drag.y-y)/S.scale,v-80,WH-v),s:S.scale};S.cx=S.pin.x;S.cy=S.pin.y}});
+ cv.addEventListener('pointerup',()=>{
+  if(S.brushPointer){finishBrush();drag=null;return}if(!drag)return;const d=drag;drag=null;if(d.moved||isHost())return;
+  const t=tissueHits.find(r=>d.x>=r.x&&d.x<=r.x+r.w&&d.y>=r.y&&d.y<=r.y+r.h);if(t){inspectTissue(t.tissue);return}
+  const h=hits.find(r=>d.x>=r.x&&d.x<=r.x+r.w&&d.y>=r.y&&d.y<=r.y+r.h);if(h){inspect(h.id);return}if(S.view===2)return;
+  let best=null,near=16;for(const c of S.cells){const p=project(...cellPos(c)),dist=Math.hypot(p[0]-d.x,p[1]-d.y);if(dist<near){near=dist;best=c}}if(best)inspect(best.id);
+ });
+ cv.addEventListener('pointercancel',()=>{drag=null;if(S.brushPointer)finishBrush()});
+}
+releaseControls();
+
+/* Qualitative branching model; coefficients are illustrative, not clinical risks. */
+const regionAnatomy=Object.freeze([
+ Object.freeze({id:5,x:-120,roots:Object.freeze([{x:-120,y:816}]),side:-1}),
+ Object.freeze({id:6,x:180,roots:Object.freeze([{x:128,y:838},{x:232,y:838}]),side:0}),
+ Object.freeze({id:7,x:495,roots:Object.freeze([{x:440,y:858},{x:543,y:850}]),side:1})
+]);
+function endingRandom(){const e=S.ending;e.rng=(e.rng+0x6D2B79F5)>>>0;let t=e.rng;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
+function initializeEnding(){
+ S.ending={rng:(runSeed^0xA341316C)>>>0,active:false,age:0,source:0,rootSource:0,periodontalSource:0,systemic:0,bacteremia:0,softTissue:0,healing:0,events:[],history:[],clock:0,selected:6,foci:[],neighbors:regionAnatomy.filter(t=>t.id!==6).map(t=>({id:t.id,exposure:0,inflammation:0,boneLoss:0,pulpVitality:1})),periodontal:{left:0,right:0,communication:false},host:0,aggression:0,epithelial:0,drainage:0,cortex:0,lateral:[0,0]};
+ const e=S.ending;e.host=.52+endingRandom()*.9;e.aggression=.65+endingRandom()*.85;e.epithelial=endingRandom();e.drainage=.15+endingRandom()*.85;e.cortex=.35+endingRandom()*.65;e.lateral=[.5+endingRandom()*.7,.5+endingRandom()*.7];e.hasPeriodontitis=endingRandom()<.28;e.pocketBaseline=e.hasPeriodontitis?.28+endingRandom()*.24:.03+endingRandom()*.06;e.periodontalTreated=false;
+ for(const [i,p] of regionAnatomy[1].roots.entries())e.foci.push({root:i,x:p.x,y:p.y,age:0,activity:0,inflammation:0,pus:0,epithelium:0,granulation:0,boneLoss:0,radius:4,spread:0,drainProgress:0,drainOpen:false,drainRoute:'',outcome:'localized',lastEvent:-100});
+}
+function endingLog(kind,focus=null){const e=S.ending;e.events.push({time:S.time,kind,root:focus?.root??null});if(e.events.length>32)e.events.shift()}
+function periodontalSourceActive(){const e=S.ending;return e.hasPeriodontitis&&e.periodontal.communication&&!e.periodontalTreated}
+function endingSourcesActive(){return !S.sourceControlled||periodontalSourceActive()}
+function endingInRecovery(){return S.sourceControlled&&!periodontalSourceActive()}
+function endingRates(f){
+ const e=S.ending,source=e.source*f.activity,pressure=f.pus/(.3+(f.drainOpen?e.drainage*2:0));
+ if(!endingSourcesActive()||source<.08)return {granulation:0,cyst:0,suppuration:0,drainage:0,spread:0};
+ return {
+  granulation:f.age>12&&f.granulation<.65&&f.pus<.25?.026*e.host*source:0,
+  cyst:f.age>45&&f.granulation>.35&&f.pus<.2&&f.epithelium<.15?.013*e.epithelial*source:0,
+  suppuration:f.pus<.4?.018*e.aggression*source/(e.host+.3)*(f.age>20?1:0.35):0,
+  drainage:f.pus>.22&&!f.drainRoute&&f.boneLoss>.12?.055*pressure*e.drainage*(1.25-e.cortex):0,
+  spread:f.pus>.32&&f.boneLoss>.2&&f.spread<.5?.035*pressure*e.aggression/(e.host+.3)*(1.25-e.cortex):0
+ };
+}
+function applyEndingEvent(f,kind){
+ if(kind==='granulation')f.granulation=Math.max(f.granulation,.45);
+ if(kind==='cyst')f.epithelium=Math.max(f.epithelium,.16);
+ if(kind==='suppuration')f.pus=Math.max(f.pus,.46);
+ if(kind==='drainage'){f.drainRoute=endingRandom()<S.ending.pocketBaseline+.18?'sulcus':'mucosa';f.drainProgress=.001;f.drainOpen=false}
+ if(kind==='spread')f.spread=Math.max(f.spread,.2);
+ f.lastEvent=S.time;endingLog(kind,f);
+}
+function chooseEndingEvent(f,dt){
+ const rates=endingRates(f),sum=Object.values(rates).reduce((a,b)=>a+b,0);if(!sum||endingRandom()>=1-Math.exp(-sum*dt))return;
+ let n=endingRandom()*sum;for(const [kind,rate] of Object.entries(rates)){n-=rate;if(n<0){applyEndingEvent(f,kind);return}}
+}
+function focusOutcome(f){if(endingInRecovery())return f.inflammation<.06&&f.pus<.025&&f.epithelium<.1&&f.boneLoss<.12?'repaired':'healing';if(f.spread>.25)return 'spreading';if(f.drainOpen&&f.pus>.06)return 'draining';if(f.pus>.22)return 'abscess';if(f.epithelium>.15)return 'cyst';if(f.granulation>.35)return 'granuloma';return 'localized'}
+function updatePeriapical(dt){
+ const e=S.ending;if(!e.active){e.active=true;if(S.abscess>.5){const f=e.foci[0];Object.assign(f,{pus:clamp(S.abscess/110,0,1),boneLoss:.35,inflammation:.65,activity:1});if(S.drained)Object.assign(f,{drainOpen:true,drainRoute:'mucosa',drainProgress:1})}S.hold=0;S.ended=false;endingLog('apical')}
+ e.age+=dt;
+ e.rootSource=mix(e.rootSource,S.sourceControlled?0:clamp(S.necrosis*e.aggression,0,1),1-Math.exp(-dt*(S.sourceControlled?.18:.045)));
+ const periodontalTarget=e.hasPeriodontitis&&!e.periodontalTreated?clamp((e.pocketBaseline-.18)*1.4,0,.7):0;
+ e.periodontalSource=mix(e.periodontalSource,periodontalTarget,1-Math.exp(-dt*(e.periodontalTreated?.09:.025)));
+ e.source=clamp(e.rootSource+(e.periodontal.communication?e.periodontalSource*.75:0),0,1);
+ const recovering=endingInRecovery();
+ let maxPus=0,maxSpread=0,maxInflammation=0;
+ for(const f of e.foci){
+  f.age+=dt;const targetActivity=f.root===0?1:clamp((S.necrosis-.25)*1.35,0,1);f.activity=mix(f.activity,targetActivity,1-Math.exp(-dt*.025));
+  const load=e.source*f.activity,inflTarget=clamp(load/(e.host+.25),0,1);f.inflammation=mix(f.inflammation,inflTarget,1-Math.exp(-dt*(recovering?.065:.035)));
+  chooseEndingEvent(f,dt);
+  const draining=f.drainOpen?(.035+.06*e.drainage):0;
+  f.pus=clamp(f.pus+dt*(f.pus>.02?load*.009*e.aggression-(e.host*.006+draining)*f.pus:0)-dt*(recovering?.025:0),0,1);
+  f.granulation=mix(f.granulation,recovering?0:f.granulation>.1?clamp(f.inflammation*e.host,0,1):0,1-Math.exp(-dt*.012));
+  f.epithelium=clamp(f.epithelium+dt*(f.epithelium>.1&&!recovering?load*.0018:0)-dt*(recovering?.0009:0),0,1);
+  const boneTarget=clamp(f.inflammation*.75+f.pus*.5+f.epithelium*.6,0,1);f.boneLoss=mix(f.boneLoss,recovering?f.epithelium*.25:boneTarget,1-Math.exp(-dt*(recovering?.0025:.012)));
+  f.radius=4+f.boneLoss*75+f.epithelium*25+f.spread*65;
+  if(f.drainRoute&&!f.drainOpen){f.drainProgress=Math.min(1,f.drainProgress+dt/(8+f.radius*.03));if(f.drainProgress>=1){f.drainOpen=true;endingLog('drain_open',f)}}
+  if(f.drainOpen&&f.pus<.045&&endingRandom()<1-Math.exp(-dt*.012)){f.drainOpen=false;f.drainRoute='';f.drainProgress=0;endingLog('drain_closed',f)}
+  f.spread=clamp(f.spread+dt*(f.spread>.05&&!recovering?load*f.pus*.008/(e.host+.2):0)-dt*(recovering?.012:f.drainOpen?.003:0),0,1);
+  f.outcome=focusOutcome(f);maxPus=Math.max(maxPus,f.pus);maxSpread=Math.max(maxSpread,f.spread);maxInflammation=Math.max(maxInflammation,f.inflammation);
+ }
+ const targetPocket=e.pocketBaseline+maxInflammation*.22;
+ for(const [key,i] of [['left',0],['right',1]]){const f=e.foci[i],reachesSulcus=f.drainRoute==='sulcus'&&f.drainOpen,untreatedPocket=e.hasPeriodontitis&&!e.periodontalTreated,target=untreatedPocket?clamp(targetPocket+(reachesSulcus?.12:0),0,.9):recovering?e.pocketBaseline*.55:clamp(targetPocket+(reachesSulcus?.12:0),0,.9);e.periodontal[key]=mix(e.periodontal[key],target,1-Math.exp(-dt*(recovering?.006:.009)))}
+ const loss=Math.max(e.periodontal.left,e.periodontal.right),canConnect=e.hasPeriodontitis&&loss>.48&&e.foci.some(f=>(f.drainRoute==='sulcus'&&f.drainOpen)||f.boneLoss>.6),canClose=e.periodontalTreated&&loss<.35&&e.foci.every(f=>f.inflammation<.15);
+ e.periodontal.communication=e.periodontal.communication?!canClose:canConnect;
+ for(const n of e.neighbors){
+  const anatomy=regionAnatomy.find(t=>t.id===n.id),sideIndex=anatomy.side<0?0:1;
+  let reached=0;for(const f of e.foci){const distance=Math.min(...anatomy.roots.map(p=>Math.hypot(f.x-p.x,f.y-p.y))),extent=f.radius+f.spread*230/e.lateral[sideIndex];reached=Math.max(reached,clamp((extent-distance+22)/65,0,1)*f.inflammation)}
+  n.exposure=mix(n.exposure,recovering?0:reached,1-Math.exp(-dt*.015));n.inflammation=mix(n.inflammation,n.exposure,1-Math.exp(-dt*.025));n.boneLoss=mix(n.boneLoss,recovering?0:n.exposure*.75,1-Math.exp(-dt*(recovering?.0018:.007)));
+  // Extension of the periapical field alone does not establish pulpal necrosis.
+  n.pulpVitality=1;
+ }
+ e.softTissue=mix(e.softTissue,maxSpread,1-Math.exp(-dt*.05));e.bacteremia=clamp(e.bacteremia+dt*(maxSpread>.45?maxSpread*e.source*.007:0)-dt*e.bacteremia*(.012*e.host+(recovering?.06:0)),0,1);
+ const systemicTarget=maxSpread>.6?clamp((maxSpread-.5)*e.source/(e.host+.2),0,1):0;e.systemic=mix(e.systemic,recovering?0:systemicTarget,1-Math.exp(-dt*(recovering?.04:.012)));
+ e.healing=recovering?clamp(1-maxInflammation,0,1):0;S.abscess=maxPus*110;S.systemic=e.systemic;S.p=0;S.hold=0;S.front=825;S.ended=false;
+ const next=e.systemic>.18?7:maxPus>.22||maxSpread>.2?6:5;if(S.level!==next){S.level=next;S.pin=null;syncTray(true)}
+ e.clock+=dt;if(e.clock>=2){e.clock=0;e.history.push({t:S.time,source:e.source,rootSource:e.rootSource,periodontalSource:e.periodontalSource,pus:maxPus,spread:e.softTissue,systemic:e.systemic,left:e.neighbors[0].inflammation,right:e.neighbors[1].inflammation});if(e.history.length>180)e.history.shift()}
+}
+function progress(dt){
+ if(S.treatment)return;
+ if(S.level>=5||S.ending.active){updatePeriapical(dt);return}
+ if(S.sourceControlled){S.abscess=Math.max(0,S.abscess-dt*1.1);S.systemic=Math.max(0,S.systemic-dt*.04);return}
+ const d=mineralDrive();if(S.hold>0){if(S.level<2&&d<=0){S.hold=0;S.p=.99;return}S.hold-=dt;if(S.hold<=0){S.level++;S.p=0;S.hold=0;S.pin=null;syncDepth();if(S.level>=3)wave(zone());Audio.effect('stage');syncTray(true)}return}
+ if(S.level<=1){const drive=d>0&&S.acidTime<2.5?0:d;S.p=clamp(S.p+dt*drive/durations[S.level],0,1);if(S.level===1&&S.p===0&&d<0){S.level=0;S.p=1;S.hold=0;syncTray(true)}}else if(S.level<=3)S.p=clamp(S.p+dt*Math.max(0,d)/durations[S.level],0,1);else S.p=clamp(S.p+dt/durations[S.level],0,1);
+ syncDepth();if(S.level>=4)S.necrosis=clamp(S.necrosis+dt/40,0,1);if(S.p>=1&&!(S.level===0&&d<=0))S.hold=.45;
+}
+const outcomeNames={localized:'VIÊM QUANH CHÓP',granuloma:'VIÊM KHU TRÚ KÉO DÀI',cyst:'NANG VIÊM QUANH CHÓP',abscess:'ÁP XE QUANH CHÓP',draining:'ÁP XE CÓ ĐƯỜNG DÒ',spreading:'NHIỄM KHUẨN LAN RỘNG',healing:'ĐANG HỒI PHỤC',repaired:'THEO DÕI SAU ĐIỀU TRỊ'};
+function endingTitle(){const e=S.ending;if(!e.active)return chapterNames[S.level];if(e.systemic>.18)return 'BIỂU HIỆN TOÀN THÂN';if(endingInRecovery())return e.foci.every(f=>f.outcome==='repaired')?outcomeNames.repaired:outcomeNames.healing;if(e.foci.some(f=>f.spread>.25))return outcomeNames.spreading;if(S.sourceControlled&&periodontalSourceActive())return 'TỔN THƯƠNG NỘI NHA–NHA CHU';const rank={localized:0,granuloma:1,cyst:2,abscess:3,draining:4,spreading:5,healing:6,repaired:7};return outcomeNames[e.foci.reduce((a,b)=>rank[a.outcome]>=rank[b.outcome]?a:b).outcome]}
+function endingTreatment(t){
+ const e=S.ending;if(!e.active)return;
+ if(t.kind==='drain'){for(const f of e.foci){if(f.pus<.05)continue;f.pus*=.32;f.drainRoute='mucosa';f.drainProgress=1;f.drainOpen=true}endingLog('clinical_drainage')}
+ if(t.kind==='root'||t.kind==='hospital'){endingLog('endodontic_control');if(periodontalSourceActive())notice('ĐÃ XỬ LÝ NỘI NHA','Tiếp tục đánh giá nguồn nha chu',4)}
+ if(t.kind==='perio'){e.periodontalTreated=true;e.pocketBaseline*=.45;endingLog('periodontal_care')}
+}
+let runSerial=0;
+function freshSeed(){const a=new Uint32Array(1);if(window.crypto?.getRandomValues){window.crypto.getRandomValues(a);return a[0]}return (Date.now()^Math.imul(++runSerial,0x9E3779B1))>>>0}
+function resetFreshRun(){runSeed=freshSeed();reset()}
+function wave(z){
+ if(z<=2){waveLegacy(z);return}if(!endingSourcesActive()||!S.ending.active)return;
+ const foci=S.ending.foci.filter(f=>f.pus>.22||f.spread>.1),pool=atlas.filter(a=>a.zone===z);if(!foci.length||!pool.length||S.cells.filter(c=>c.zone>=3).length>=90)return;
+ for(let i=0;i<5;i++){const f=foci[i%foci.length],a=rand(0,T),r=rand(2,Math.max(3,f.radius*.7)),x=f.x+Math.cos(a)*r,y=f.y+Math.sin(a)*r*.75;const c=cell(pool[i%pool.length].id,f.x,f.y,z,1);c.route={p:[[f.x,f.y],[x,y]],u:0,d:rand(2,4)};S.cells.push(c)}
+}
+
+const regionShapes={
+ 5:{outer:new Path2D('M-100 178 Q-82 126-52 158 Q-27 183 0 165 Q32 128 58 151 Q95 146 102 186 Q111 267 55 346 Q42 419 31 546 L15 772 Q10 818 0 816 Q-16 809-21 772 L-38 542 Q-47 410-58 346 Q-111 269-100 178Z'),root:new Path2D('M-58 346 Q-47 410-38 542 L-21 772 Q-16 809 0 816 Q10 818 15 772 L31 546 Q42 419 55 346'),pulp:new Path2D('M-44 355 Q-15 389 9 354 Q38 342 35 395 L15 524 L4 806 L-4 806 L-14 527 L-37 409Z')},
+ 7:{outer:new Path2D('M-139 177 Q-128 130-100 149 Q-70 180-35 158 Q-6 135 22 158 Q63 177 90 146 Q125 136 140 180 Q154 264 108 348 Q86 410 85 482 L76 774 Q72 853 48 850 Q30 847 30 802 L17 647 Q0 605-18 647 L-31 805 Q-33 855-55 858 Q-77 854-82 775 L-92 481 Q-92 416-111 348 Q-153 263-139 177Z'),root:new Path2D('M-111 348 Q-92 416-92 481 L-82 775 Q-77 854-55 858 Q-33 855-31 805 L-18 647 Q0 605 17 647 L30 802 Q30 847 48 850 Q72 853 76 774 L85 482 Q86 410 108 348'),pulp:new Path2D('M-82 362 Q-61 340-44 373 Q0 418 48 372 Q68 341 78 364 L68 476 L52 594 L51 840 L44 840 L33 595 Q0 546-32 595 L-51 848 L-57 848 L-57 591 L-76 471Z')}
+};
+let regionBackdropCache=null;
+function drawRegionBackdrop(){
+ if(!regionBackdropCache){regionBackdropCache=layer(1020,1100);const c=regionBackdropCache.getContext('2d');c.translate(280,0);rect(c,-280,0,1020,1100,'#211720');rect(c,-280,407,1020,700,'#997455');for(let j=0;j<19;j++)for(let i=0;i<29;i++){const x=-285+i*36+Math.sin(i*4+j)*8,y=420+j*34+Math.cos(i+j*3)*7;line(c,x,y,x+31,y+Math.sin(i*2+j)*16,'#c4a179',4);line(c,x,y,x+Math.sin(i+j)*15,y+32,'#b8946a',3)}}
+ g.drawImage(regionBackdropCache,-280,0);
+}
+function drawRegionalTeeth(){
+ for(const t of regionAnatomy){if(t.id===6)continue;const q=regionShapes[t.id],n=S.ending.neighbors.find(n=>n.id===t.id);g.save();g.translate(t.x,0);
+  g.lineJoin='round';g.strokeStyle='#77566e';g.lineWidth=21;g.stroke(q.root);g.strokeStyle='#c0a2b5';g.lineWidth=13;g.stroke(q.root);
+  for(const p of t.roots){const x=p.x-t.x;for(let i=0;i<9;i++){const y=470+i*33,dx=t.id===5?31-i*1.7:20;line(g,x-dx,y,x-dx-10,y-9,'#dfc8b3',.8);line(g,x+dx,y,x+dx+10,y-9,'#dfc8b3',.8)}}
+  const z=g.createLinearGradient(0,170,0,840);z.addColorStop(0,'#f3e4cb');z.addColorStop(.2,'#e6c899');z.addColorStop(1,'#c49b73');g.fillStyle=z;g.fill(q.outer);g.strokeStyle='#e3ceab';g.lineWidth=3;g.stroke(q.root);g.strokeStyle='#e9ded1';g.lineWidth=1.8;g.stroke(q.outer);
+  g.save();g.clip(q.outer);path(g,t.id===5?'M-100 178 Q-80 140-52 162 Q-20 185 0 170 Q32 140 58 157 Q90 153 102 186 L75 260 Q0 248-73 265Z':'M-139 177 Q-128 140-100 157 Q-70 184-35 167 Q-6 145 22 167 Q63 184 90 155 Q125 145 140 180 L119 264 Q0 248-118 266Z','#f3ebe3','#d4bcc1',1.4);g.restore();g.fillStyle='#bf6576';g.fill(q.pulp);g.strokeStyle='#d18b83';g.lineWidth=1;g.stroke(q.pulp);
+  if(n.inflammation>.015){for(const p of t.roots)oval(g,p.x-t.x,p.y,12+n.inflammation*26,10+n.inflammation*20,null,'#d68477')}
+  g.restore();
+ }
+}
+function rebuildPeriodontalFibers(){
+ const c=art.pdl.getContext('2d');c.clearRect(0,0,W,900);c.save();c.beginPath();c.rect(0,398,W,490);c.clip();c.lineJoin='round';c.strokeStyle='#c4a785';c.lineWidth=25;c.stroke(edge);c.strokeStyle='#8b6e83';c.lineWidth=17;c.stroke(edge);
+ for(const side of [-1,1]){
+  const X=x=>side<0?x:360-x;
+  for(let i=0;i<4;i++)line(c,X(77+i*1.3),419+i*4,X(62+i*1.3),408+i*4,'#e9d5b5',.85);
+  for(let i=0;i<4;i++)line(c,X(84+i),448+i*4,X(71+i),448+i*4,'#e9d5b5',.85);
+  for(let i=0;i<25;i++){const y=482+i*12,x=90+(y-480)*.045;line(c,X(x),y,X(x-11),y-9,'#e9d5b5',.8)}
+  for(let i=0;i<6;i++)line(c,X(162-i*1.3),646+i*8,X(174-i*1.3),650+i*8,'#dfc9b2',.8);
+ }
+ for(const p of regionAnatomy[1].roots)for(let i=0;i<13;i++){const a=Math.PI*.08+i*Math.PI*.84/12;line(c,p.x+Math.cos(a)*12,p.y+Math.sin(a)*2,p.x+Math.cos(a)*20,p.y+Math.sin(a)*14,'#ead6bb',.8)}c.restore();
+}
+function drawPeriodontalDetail(){
+ const e=S.ending;if(!e.active)return;
+ for(const side of [-1,1]){const loss=side<0?e.periodontal.left:e.periodontal.right,x=side<0?76:284;path(g,`M${x} 414 Q${x-side*14} 450 ${x-side*20} ${460+loss*130}`,null,`rgba(72,40,54,${loss*.75})`,9)}
+}
+function drainPath(f){const side=f.root===0?-1:1,X=x=>side<0?x:360-x;return f.drainRoute==='sulcus'?[[f.x,f.y],[X(91),820],[X(87),650],[X(79),450],[X(62),343],[X(55),315]]:[[f.x,f.y],[X(66),866],[X(40),708],[X(25),475],[X(17),357]]}
+function drawAbscess(){
+ const e=S.ending;if(!e.active)return;
+ for(const f of e.foci){
+  if(f.inflammation<.012&&f.boneLoss<.02)continue;const r=Math.max(5,f.radius),y=f.y+8;
+  const z=g.createRadialGradient(f.x,y,1,f.x,y,r*1.4);z.addColorStop(0,'#703a4399');z.addColorStop(.7,'#a8625960');z.addColorStop(1,'#a8625900');rect(g,f.x-r*1.4,y-r*1.4,r*2.8,r*2.8,z);
+  if(f.spread>.1){for(const side of [-1,1]){const ext=f.spread*230/e.lateral[side<0?0:1];g.save();g.globalAlpha=f.spread*.24;oval(g,f.x+side*ext*.48,y+12,ext*.6+r,r*.8+ext*.16,'#a66a5d');g.restore()}}
+  if(f.epithelium>.1){oval(g,f.x,y,r*.83,r*.72,'#b8a078','#e4b39c');oval(g,f.x,y,r*.74,r*.64,'#998566','#d28d8c');for(let i=0;i<32;i++){const a=i*T/32;oval(g,f.x+Math.cos(a)*r*.79,y+Math.sin(a)*r*.68,1.5,1.8,'#dfaf9c')}}
+  else if(f.granulation>.1){g.save();g.globalAlpha=f.granulation*.65;for(let i=0;i<29;i++){const a=i*2.4,d=r*Math.sqrt((i+.5)/29)*.8;oval(g,f.x+Math.cos(a)*d,y+Math.sin(a)*d*.8,2,2,'#d28f85')}g.restore()}
+  if(f.pus>.02){const p=5+f.pus*38;oval(g,f.x,y,p,p*.78,'#ceb176','#d79077');for(let i=0;i<15;i++){const a=i*2.4,d=p*Math.sqrt(i/15)*.7;oval(g,f.x+Math.cos(a)*d,y+Math.sin(a)*d*.7,1.5,1.5,'#e4d19d')}}
+  if(f.drainRoute){const pts=drainPath(f),count=Math.max(2,Math.ceil(f.drainProgress*25)),visible=Array.from({length:count},(_,i)=>pos(pts,f.drainProgress*i/(count-1)).slice(0,2));trace(g,visible);g.strokeStyle='#8e5556';g.lineWidth=6;g.stroke();trace(g,visible);g.strokeStyle='#d2b17d';g.lineWidth=2;g.stroke();if(f.drainOpen){const p=pts.at(-1);oval(g,p[0],p[1],5,3,'#9e4b5c','#e2a793');if(f.pus>.06){const u=(S.time*.16)%1,q=pos(pts,u);oval(g,q[0],q[1],2,2,'#e6cf95')}}}
+ }
+}
+function camera(dt){
+ let x=180,y=188,s=1.7,focus=S.rootTreated?600:S.level<5?S.front:850;
+ if(S.level===3){s=mix(1.7,1.2,smooth(S.p));y=mix(188,335,smooth(S.p))}if(S.level===4){s=1;y=clamp(focus-10,270,WH-270)}if(S.ending.active){s=.38;x=180;y=535}
+ if(S.view===1){s=S.ending.active?1.2:2.75;x=S.level<4?S.lesionX:180;y=S.level<=1?surface(S.lesionX)-4:focus}
+ if(S.view===2){s=.36;x=180;y=490}
+ if(S.brush){x=180;y=188;s=1.7}else if(S.pin&&S.view!==2){x=S.pin.x;y=S.pin.y;if(S.pin.s)s=S.pin.s}
+ const f=1-Math.exp(-dt*5);S.scale=mix(S.scale,s,f);S.cx=mix(S.cx,x,f);S.cy=mix(S.cy,y,f);
+}
+function regionLabels(){
+ if(S.scale>.65)return;
+ for(const t of regionAnatomy){const p=project(t.x,124);g.textAlign='center';txt(g,String(t.id),p[0],p[1],'#ead0ba',12);g.textAlign='start';const a=project(t.x-70,300),b=project(t.x+70,860);tissueHits.push({x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1],tissue:'tooth'+t.id})}
+}
+
+Object.assign(literature,{
+ apicalPathology:['AAE · Bệnh học các tổn thương quanh chóp','https://www.aae.org/specialty/a-concise-guide-to-pathology-within-endodontics/'],
+ endoperio:['EFP · Hướng dẫn tổn thương nha chu cấp và nội nha–nha chu','https://onlinelibrary.wiley.com/doi/10.1111/jcpe.70166'],
+ attachment:['Giải phẫu hệ sợi và mô nha chu · El Chaar & Abitbol','https://catalogimages.wiley.com/images/db/pdf/9781119793557.excerpt.pdf'],
+ sinus:['Artaza và cs., 2021 · Theo dõi răng có đường dò sau nội nha','https://pubmed.ncbi.nlm.nih.gov/33991021/'],
+ apicalDiagnosis:['University of Toronto · Chẩn đoán nội nha và đường dò','https://dpes.dentistry.utoronto.ca/dpes-old/node/1156.html'],
+ sepsisDefinition:['Singer và cs. · Định nghĩa Sepsis-3','https://jamanetwork.com/journals/jama/fullarticle/2492881'],
+ adjacent:['AAE · Tổn thương quanh chóp và chẩn đoán phân biệt','https://www.aae.org/specialty/a-concise-guide-to-pathology-within-endodontics/']
+});
+discoveries.push(
+ {id:'apicalBranches',icon:'root',title:'Nhiều diễn tiến quanh chóp',lead:'Nguồn nhiễm, vật chủ và dẫn lưu tương tác.',text:'Viêm quanh chóp có thể kéo dài khu trú, hình thành mô hạt, nang viêm hoặc có đợt cấp tạo mủ. Các đặc điểm có thể cùng tồn tại. Trong mô phỏng, điều kiện đầu thay đổi và bộ chọn chỉ xét những chuyển diễn tiến có điều kiện phù hợp. Các trọng số là tham số minh họa, không phải xác suất lâm sàng.',try:'Theo dõi hai chóp của răng 6. Mở thăm khám để đọc từng ổ và các điều kiện đang chi phối, rồi dùng mã khởi tạo để lặp lại cùng lượt.',refs:['apicalPathology','endoperio']},
+ {id:'periodontalAttachment',icon:'wide',title:'Bám dính và nâng đỡ răng',lead:'Biểu mô nối và collagen có cấu trúc khác nhau.',text:'Biểu mô nối tạo bám dính biểu mô; hệ sợi nướu và dây chằng nha chu tổ chức phần nâng đỡ. Các bó dây chằng gồm nhóm mào xương ổ, ngang, chéo, chóp và liên chân. Đầu sợi vùi trong xê măng và xương là sợi Sharpey. Hướng sợi thay đổi theo vùng.',try:'Dùng toàn cảnh để xem chân răng và dây chằng. Phần giải phẫu được phóng đại để dễ quan sát; kích thước trên màn hình không dùng đo đạc.',refs:['attachment']},
+ {id:'neighboringTeeth',icon:'wide',title:'Vùng tổn thương và răng kế cận',lead:'Mô quanh chân răng và tủy được theo dõi riêng.',text:'Một tổn thương rộng có thể liên quan vùng xương và nha chu quanh răng kế cận. Vị trí thấu quang chồng lên chóp răng không tự xác lập nguồn nội nha của răng đó; cần đối chiếu thăm khám, thử tủy và hình ảnh. Bản này thể hiện ảnh hưởng mô quanh răng kế cận, giữ tủy còn sống.',try:'Răng 5 một chân ở bên trái; răng 7 hai chân ở bên phải. Chạm răng trong toàn cảnh để xem riêng trạng thái mô quanh chân và tủy.',refs:['adjacent','apicalDiagnosis']}
+);
+glossary.push(['Nang viêm quanh chóp','Khoang bệnh lý có biểu mô lót liên quan viêm quanh chóp. Hình ảnh thấu quang đơn thuần không xác định chắc chắn cấu trúc mô học.'],['Đường dò nguồn răng','Đường dẫn lưu từ ổ nhiễm tới bề mặt; vị trí lỗ mở có thể cách xa răng nguyên nhân.'],['Sợi Sharpey','Phần các bó sợi collagen vùi trong xê măng chân răng và xương ổ.'],['Tổn thương nội nha–nha chu','Tổn thương có thông thương bệnh lý giữa hệ thống nội nha và mô nha chu; cần đánh giá tình trạng tủy, mất bám dính và tổn thương chân răng.'],['Khu trú và lan rộng','Hai đặc điểm diễn tiến chịu ảnh hưởng nguồn nhiễm, mô, đáp ứng vật chủ và dẫn lưu; không phải hai mốc thời gian cố định.']);
+tissues.pdl.text='Dây chằng nha chu nằm giữa xê măng và xương ổ, có tế bào, mạch máu, thần kinh và các bó sợi collagen. Năm nhóm bó chính là mào xương ổ, ngang, chéo, chóp và liên chân. Đầu sợi Sharpey vùi trong xê măng và xương. Mất bám dính được theo dõi theo vùng; chiều rộng trên hình được phóng đại.';tissues.pdl.refs=['attachment','endoperio'];
+function endingHint(){
+ const e=S.ending;if(e.systemic>.18&&!S.medicalCare)return ['Có biểu hiện toàn thân','Cần đánh giá mức độ nặng và xử lý nguồn nhiễm. Biểu hiện toàn thân không tự đồng nghĩa với sepsis.','sepsisDefinition'];if(S.sourceControlled&&periodontalSourceActive())return ['Còn nguồn nha chu thông thương','Nguồn trong ống tủy đã được xử lý; nguồn nha chu độc lập vẫn cần được đánh giá và chăm sóc.','endoperio'];if(endingInRecovery())return ['Theo dõi nhiều mô sau điều trị','Nguồn nhiễm giảm trước; đường dò, mô viêm và xương quanh chóp hồi phục theo các nhịp khác nhau.','sinus'];
+ if(e.neighbors.some(n=>n.inflammation>.12))return ['Vùng tổn thương chạm răng kế cận','Tổn thương mô quanh chân răng và tình trạng tủy được đánh giá riêng. Tủy răng 5 và 7 vẫn còn sống trong tình huống này.','apicalDiagnosis'];
+ if(e.systemic>.18)return ['Có biểu hiện toàn thân','Cần đánh giá mức độ nặng và xử lý nguồn nhiễm. Biểu hiện toàn thân không tự đồng nghĩa với sepsis.','sepsisDefinition'];
+ if(e.periodontal.communication)return ['Thông thương nội nha–nha chu','Có tổn thương bám dính nha chu cùng thông thương với vùng nội nha. Cần đánh giá cả hai nguồn.','endoperio'];
+ const title=endingTitle(),f=e.foci.find(f=>outcomeNames[f.outcome]===title)||e.foci[0];
+ const messages={localized:['Viêm quanh chóp có thể khu trú','Đáp ứng vật chủ có thể giới hạn tổn thương dù nguồn nhiễm trong ống tủy vẫn còn.','apicalPathology'],granuloma:['Một vùng viêm kéo dài','Mô hạt và đáp ứng miễn dịch có thể duy trì tổn thương khu trú quanh chóp.','apicalPathology'],cyst:['Một khoang có lớp biểu mô lót','Di tích biểu mô Malassez có thể tham gia hình thành nang viêm. Hình mô học đang được minh họa, không suy ra từ phim.','apicalPathology'],abscess:['Ổ mủ được hình thành','Mủ tích tụ tại mô quanh chóp; kích thước và diễn tiến liên quan nguồn nhiễm, đáp ứng vật chủ và khả năng dẫn lưu.','abscess'],draining:['Mủ có đường thoát','Đường dò dẫn lưu ra niêm mạc hoặc khe nướu. Giảm sưng không đồng nghĩa nguồn nhiễm đã hết.','apicalDiagnosis'],spreading:['Vượt khỏi vùng quanh chóp','Giới hạn xương, mô mềm và hiệu quả dẫn lưu ảnh hưởng hướng lan của nhiễm khuẩn.','spread']};return messages[f.outcome]||messages.localized;
+}
+function exam(){
+ if(!S.ending.active){examEarly();return}const e=S.ending;
+ const index=(label,value)=>`<div><small>${label}</small><strong>${value.toFixed(2)}</strong></div>`;
+ open('exam','THEO DÕI QUANH CHÓP',`<div class="name" style="font-style:normal">${endingTitle()}</div><div class="facts">${index('Nguồn nội nha',e.rootSource)}${e.hasPeriodontitis?index('Nguồn nha chu',e.periodontalSource):''}${index('Lan mô mềm tương đối',e.softTissue)}${index('Đáp ứng toàn thân',e.systemic)}${index('Mất bám dính đại diện',Math.max(e.periodontal.left,e.periodontal.right))}</div>${e.foci.map(f=>`<section class="articleSection"><h3>Chóp ${f.root===0?'bên trái':'bên phải'} răng 6</h3><p>${outcomeNames[f.outcome]}. ${f.drainRoute?`Đường dẫn lưu ${f.drainRoute==='sulcus'?'qua khe nướu':'ra niêm mạc'} ${f.drainOpen?'đang mở':'đang hình thành'}.`:''}</p></section>`).join('')}<p class="sub">${e.periodontal.communication?'Có tình trạng thông thương nội nha–nha chu trên nền mất bám dính.':e.hasPeriodontitis?'Có mất bám dính nha chu trong điều kiện đầu.':'Chưa có thông thương nội nha–nha chu phối hợp trong tình huống này.'}</p><div class="atlasNav">${[5,6,7].map(id=>`<button data-tooth="${id}">Răng ${id}</button>`).join('')}</div>${e.systemic>.18?'<button id="h343hostView" class="backButton">Xem phản ứng toàn thân</button>':''}<details class="controlsDetails"><summary>Vì sao diễn tiến này được chọn?</summary><p class="sub">Bộ chọn xét nguồn nhiễm, khả năng khu trú của vật chủ, xu hướng tạo mủ, đáp ứng biểu mô, hàng rào mô và khả năng dẫn lưu. Nang chỉ được xét sau giai đoạn viêm kéo dài có mô hạt; đường dò và lan rộng cần có điều kiện tổn thương phù hợp.</p><p class="sub">Mã khởi tạo: ${S.seed}. Trọng số và chỉ số là tham số minh họa; không phải tỷ lệ bệnh ở người.</p></details><details class="controlsDetails"><summary>Diễn biến đã ghi nhận</summary>${e.events.slice(-8).map(a=>`<p class="sub">${a.time.toFixed(1)} s · ${endingEventNames[a.kind]||a.kind}${a.root===null?'':` · chóp ${a.root===0?'trái':'phải'}`}</p>`).join('')}</details><button id="h343endingExport" class="backButton">Xuất diễn tiến CSV</button><details class="sourceList"><summary>Y văn và giải phẫu</summary>${sourceLinks(['apicalPathology','endoperio','attachment','sinus'])}</details>`);
+ $('panel').querySelectorAll('[data-tooth]').forEach(b=>b.onclick=()=>inspectRegionalTooth(Number(b.dataset.tooth)));$('endingExport').onclick=downloadEndingData;if(e.systemic>.18)$('hostView').onclick=()=>{e.showHost=true;S.view=0;S.pin=null;close()};
+}
+const endingEventNames={apical:'Bắt đầu theo dõi quanh chóp',granulation:'Hình thành mô hạt',cyst:'Đáp ứng biểu mô tạo nang',suppuration:'Đợt cấp tạo mủ',drainage:'Hình thành đường dẫn lưu',spread:'Lan sang mô lân cận',drain_open:'Đường dẫn lưu mở',drain_closed:'Đường dẫn lưu đóng',clinical_drainage:'Đã dẫn lưu',endodontic_control:'Đã xử lý nguồn nội nha',periodontal_care:'Đã chăm sóc nha chu'};
+function inspectRegionalTooth(id){
+ const t=regionAnatomy.find(t=>t.id===id);if(!t)return;if(id===6){if(S.ending.active)exam();else examEarly();return}
+ const n=S.ending.neighbors.find(n=>n.id===id),affected=n.inflammation>.08;
+ open('tooth','RĂNG '+id,`<div class="name" style="font-style:normal">${t.roots.length===1?'Một chân răng':'Hai chân răng'} · ${id===5?'bên trái':'bên phải'}</div><section class="articleSection"><h3>Mô quanh chân răng</h3><p>${affected?'Vùng tổn thương lân cận đã ảnh hưởng mô quanh chân răng này.':'Chưa ghi nhận ảnh hưởng đáng kể của vùng tổn thương lân cận trong mô hình.'}</p><h3>Tủy</h3><p>Tủy còn sống trong tình huống này. Hình tổn thương quanh chóp chồng lên một răng không tự xác định răng đó là nguồn nhiễm.</p></section><div class="facts"><div><small>Viêm tương đối</small><strong>${n.inflammation.toFixed(2)}</strong></div><div><small>Mất xương tương đối</small><strong>${n.boneLoss.toFixed(2)}</strong></div></div><button id="h343focusTooth" class="backButton">Quan sát gần</button><details class="sourceList"><summary>Cơ sở chẩn đoán</summary>${sourceLinks(['apicalDiagnosis','adjacent'])}</details>`);$('focusTooth').onclick=()=>{S.ending.showHost=false;S.view=1;S.pin={x:t.x,y:620,s:.9};close()};
+}
+function endingCSV(){const rows=[['model_version','seed','time_model_s','source_relative','root_source_relative','periodontal_source_relative','pus_relative','soft_tissue_relative','systemic_response_relative','tooth5_periodontal_inflammation','tooth7_periodontal_inflammation']];for(const p of S.ending.history)rows.push(['0.3.4.8',S.seed,p.t.toFixed(3),...['source','rootSource','periodontalSource','pus','spread','systemic','left','right'].map(k=>p[k].toFixed(5))]);return rows.map(row=>row.join(',')).join('\r\n')}
+function downloadEndingData(){const url=URL.createObjectURL(new Blob(['\ufeff'+endingCSV()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`periapical_${S.seed}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+icons.perio='<path d="M4 4q4-3 8 0 4-3 8 0v6l-3 11h-3l-2-7-2 7H7L4 10M2 11q5-5 10 0 5-5 10 0"/>';
+actionInfo.perio='Chăm sóc nha chu';actionInfo.root='Điều trị nội nha răng 6';
+function actions(){
+ if(S.level<5&&!S.ending.active)return actionsEarly();const e=S.ending,list=['exam'];
+ if(!S.sourceControlled)list.push('medicine','root');else{list.push('water','brush');if(periodontalSourceActive())list.push('medicine')}
+ if(S.abscess>20||e.foci.some(f=>f.pus>.18))list.push('drain');if(e.hasPeriodontitis&&!e.periodontalTreated)list.push('perio');if(S.level===7||e.systemic>.18||e.softTissue>.65)list.push('hospital');return list;
+}
+rebuildPeriodontalFibers();
+
+$('hint').onclick=()=>{const n=$('hint').dataset.act;if(n)act(n)};
+$('play').onclick=()=>{if(panel==='special')return;S.paused=!S.paused;if(!S.paused)void Audio.resume().then(sync);sync()};
+$('camera').onclick=()=>{if(panel==='special')return;S.ending.showHost=false;S.view=(S.view+1)%3;S.pin=null;sync()};
+$('action').onclick=()=>{if(panel)close();$('tray').hidden=!$('tray').hidden;syncTray(true);sync()};
+$('book').onclick=()=>{if(panel==='special')return;if(panel==='atlas')close();else book()};
+$('gear').onclick=()=>{if(panel==='special')return;if(panel==='settings')close();else settings()};
+runSeed=freshSeed();reset();render();let last=performance.now();
+function loop(now){
+ if(!root.isConnected){Audio.dispose();return}
+ const dt=clamp((now-last)/1000,0,.05);last=now;
+ if(!introActive&&!S.paused&&!panel&&(!S.ended||S.treatment)){simulationAccumulator+=dt*S.speed;while(simulationAccumulator>=FIXED_STEP){update(FIXED_STEP);simulationAccumulator-=FIXED_STEP}}else simulationAccumulator=0;
+ camera(dt);Audio.tick(!introActive&&!S.paused&&!panel&&!S.ended,S.level);render();requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+})();
+</script>
+</div>
+</body></html>
+

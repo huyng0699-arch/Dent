@@ -6,7 +6,7 @@ Phần mềm giúp khám phá hệ vi sinh khoang miệng, các lớp của răn
 
 ## Sử dụng
 
-Mở [HOST_ZERO_v0.3.4.7.html](HOST_ZERO_v0.3.4.7.html) bằng trình duyệt hiện đại. Tệp chứa sẵn mã, hình ảnh vector, dữ liệu kiến thức và âm thanh tổng hợp; không cần cài thư viện hoặc có mạng để chạy. Mạng chỉ cần khi mở các liên kết y văn.
+Mở [HOST_ZERO_v0.3.4.8.html](HOST_ZERO_v0.3.4.8.html) bằng trình duyệt hiện đại. Tệp chứa sẵn mã, hình ảnh vector, dữ liệu kiến thức và âm thanh tổng hợp; không cần cài thư viện hoặc có mạng để chạy. Mạng chỉ cần khi mở các liên kết y văn.
 
 - Bấm **CHƠI** để đi từ nụ cười của em bé đến răng hàm. Có thể bỏ qua hướng dẫn.
 - Chạm tên vi khuẩn để xem hồ sơ; biểu tượng sách mở kho tri thức.
@@ -15,7 +15,7 @@ Mở [HOST_ZERO_v0.3.4.7.html](HOST_ZERO_v0.3.4.7.html) bằng trình duyệt hi
 - Nút camera chuyển mức phóng đại; ở toàn cảnh có thể chạm nhãn giải phẫu.
 - Nút âm thanh bật/tắt nhanh. Cài đặt chứa tốc độ, mức nhạc, hiệu ứng và mã khởi tạo để lặp lại điều kiện đầu.
 
-## Nội dung bản 0.3.4.7
+## Nội dung bản 0.3.4.8
 
 - 20 hồ sơ vi sinh vật có đặc điểm, câu chuyện sinh thái và nguồn tham khảo.
 - 13 mục khám phá cơ chế, 23 khái niệm và 8 mục giải phẫu.
@@ -25,6 +25,8 @@ Mở [HOST_ZERO_v0.3.4.7.html](HOST_ZERO_v0.3.4.7.html) bằng trình duyệt hi
 - Nhạc nền thích ứng nhẹ, hiệu ứng theo thao tác, tùy chỉnh âm lượng và hỗ trợ giảm chuyển động.
 - Diễn tiến quanh chóp tự phân nhánh theo nguồn nhiễm, đáp ứng vật chủ, phản ứng biểu mô, dẫn lưu và hàng rào mô; hai chóp răng 6 được theo dõi riêng.
 - Răng 5 một chân ở bên trái, răng 7 hai chân ở bên phải. Theo dõi ảnh hưởng vùng quanh chân răng kế cận và giữ riêng tình trạng tủy.
+- Hai nguồn nội nha và nha chu thông thương được theo dõi riêng; điều trị một nguồn không tự xóa nguồn còn lại.
+- Nền giải phẫu khu vực được lưu vào lớp vẽ tĩnh để giảm vẽ lại; thao tác kéo giữ được vùng nhìn của răng kế cận.
 - Lượt mới nhận mã khởi tạo mới; có thể dùng lại mã trong cài đặt để tái lập. Phần quanh chóp có lịch sử và CSV riêng.
 
 ## Cơ sở và giới hạn khoa học
@@ -48,3 +50,7 @@ Các tệp phiên bản cũ được giữ nguyên để đối chiếu. Tiền 
 ## Chạy trên GitHub
 
 Workflow `Validate and package` chạy các kiểm tra rồi đóng gói đúng một HTML thành `index.html` trong gói `oral-simulation`. Tùy chọn xuất bản Pages chỉ chạy khi được kích hoạt thủ công và bật `publish`. GitHub Pages cần được bật với nguồn GitHub Actions trong Settings → Pages trước đó. Nguồn của repo vẫn giữ nguyên chế độ riêng tư. Trạng thái đóng gói thành công và trạng thái website đã xuất bản được báo riêng.
+
+## Bản xem trực tuyến
+
+Địa chỉ xuất bản riêng tư đã được cấp: [Vi sinh khoang miệng](https://oral-microbiology-huy-2026.nettedlion10.chatgpt.site). Khi bản triển khai hoàn tất, chủ tài khoản có thể mở tại địa chỉ này. Bản HTML được đóng gói cho địa chỉ này giống từng byte với `HOST_ZERO_v0.3.4.8.html`; trạng thái xuất bản và kết quả kiểm tra logic được báo riêng.

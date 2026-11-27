@@ -122,6 +122,24 @@ Sau can thiệp, đường dò, mô quanh chóp và xương có nhịp hồi ph�
 
 Lịch sử quanh chóp giữ tối đa 180 mẫu, nhật ký giữ 32 sự kiện. CSV riêng gồm phiên bản, mã khởi tạo, thời gian mô hình, nguồn nhiễm, mủ, lan mô mềm, biểu hiện toàn thân, viêm nha chu răng 5 và răng 7. Tất cả các cột sinh học là chỉ số tương đối.
 
+## Hai nguồn nhiễm độc lập trong 0.3.4.8
+
+Khi đã có thông thương nội nha–nha chu trên nền bệnh nha chu, mô hình theo dõi riêng chỉ số nguồn trong ống tủy (`rootSource`) và nguồn nha chu (`periodontalSource`). Nguồn tác động vào vùng quanh chóp được minh họa bằng:
+
+```text
+source = clamp(rootSource + communication * 0.75 * periodontalSource, 0, 1)
+```
+
+Hệ số 0.75 là hệ số kết hợp chỉ số để trình bày, không phải tỷ lệ đóng góp được đo ở người. Nguồn nha chu không được cộng vào vùng quanh chóp khi chưa có thông thương trong mô hình.
+
+Điều trị nội nha làm giảm mục tiêu duy trì nguồn ống tủy. Chăm sóc nha chu làm giảm mục tiêu duy trì nguồn nha chu. Các giá trị giảm theo thời gian thay vì bị đặt ngay về không. Nếu còn một nguồn hoạt động có thông thương, nhánh viêm/tạo mủ/lan rộng vẫn được xét khi đủ điều kiện và trạng thái chưa được ghi là đã hồi phục. Sau khi các nguồn liên quan được kiểm soát, mô viêm, mủ và mất xương tiếp tục có nhịp hồi phục riêng. Nền bệnh nha chu chưa được xử lý cũng không tự biến mất chỉ nhờ xử lý ống tủy.
+
+Đây là cách biểu diễn tình huống có nguồn nha chu độc lập đang hoạt động, không gán nhu cầu điều trị nha chu giống nhau cho mọi đường dò nguồn nội nha. Tham khảo [SDCEP về tổn thương nội nha–nha chu phối hợp](https://periodontalcare.sdcep.org.uk/guidance/managing-disease/other-periodontal-conditions/combined-endo-perio-lesions/).
+
+CSV quanh chóp của 0.3.4.8 có 11 cột; thêm `root_source_relative` và `periodontal_source_relative` sau chỉ số nguồn tổng hợp. Lịch sử vẫn giới hạn 180 mẫu. Phiên bản trước giữ nguyên schema 9 cột. Cả hai schema đều là dữ liệu do thuật toán tạo, không phải đo lường lâm sàng.
+
+Nền vùng xương được vẽ một lần vào canvas tĩnh rồi dùng lại. Thay đổi này và thay đổi giới hạn kéo camera không tham gia bộ sinh ngẫu nhiên của mô hình. Các kiểm tra tái lập được chạy cả khi thay đổi số lần vẽ.
+
 ## Nguồn nền tảng
 
 1. [ORCA/IADR: Terminology of Dental Caries and Dental Caries Management](https://pubmed.ncbi.nlm.nih.gov/31590168/).
