@@ -4,11 +4,15 @@ Interactive Scientific Simulation & Oral Health Education
 
 ## Sử dụng
 
-Mở [HOST_ZERO_v0.3.4.11.html](HOST_ZERO_v0.3.4.11.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
+Mở [HOST_ZERO_v0.3.4.14.html](HOST_ZERO_v0.3.4.14.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
 
 Chạm tên vi khuẩn để đọc hồ sơ; biểu tượng sách mở kho tri thức. Khay thao tác chứa các can thiệp. Chải răng chạy một lượt quét bề mặt. Cài đặt có âm lượng, tốc độ và mã khởi tạo để lặp lại cùng lượt.
 
-## Thay đổi trong 0.3.4.11
+## Thay đổi trong 0.3.4.14
+
+Xem [ghi chú tinh chỉnh và giới hạn khoa học](docs/refinement-v0.3.4.14.md). Kiểm thử bản hiện tại: `node --test tests/refinement-v14.test.cjs`.
+
+## Các tính năng kế thừa
 
 - Mô phỏng phủ vùng hiển thị; toàn bộ điều khiển chính nằm trong thanh sát đáy. Lời bình là lớp nổi ngắn, tự ẩn, không chiếm một vùng riêng dưới hình.
 - Mở đầu từ bé gái, tiến đến miệng, chọn R46 ở hàm dưới bên phải bệnh nhân, rồi chuyển qua toàn cảnh và bề mặt răng.
