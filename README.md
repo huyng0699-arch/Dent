@@ -1,6 +1,19 @@
-# Mô phỏng khoa học tương tác và giáo dục sức khỏe răng miệng
+# HOST ZERO · Mô phỏng khoa học tương tác và giáo dục sức khỏe răng miệng
 
 Interactive Scientific Simulation & Oral Health Education
+
+**Phiên bản hiện hành: [0.3.4.15](HOST_ZERO_v0.3.4.15.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
+
+## HOST ZERO v0.3.4.15
+
+- Vẽ lại hoạt cảnh mở đầu với khuôn mặt cân đối hơn, hai mắt đối xứng và chuyển động hàm dưới tách riêng khỏi phần mặt còn lại.
+- Thiết kế lại cung răng trên và dưới theo cung cong chữ U, đủ 14 răng mỗi hàm theo FDI (không gồm răng khôn), phân biệt hình thể răng cửa, nanh, tiền cối và cối; giữ dấu định vị R46.
+- Tinh chỉnh camera chuyển từ khuôn mặt đến khoang miệng rồi vào mô phỏng R46.
+- Chuẩn hóa lớp giao diện cuối: thanh điều khiển, lời bình, bảng thao tác, panel tri thức, nút gợi ý; bố cục đáp ứng cho điện thoại, máy tính bảng, desktop, màn hình thấp và xoay ngang.
+- Giữ nguyên các thuật toán mô phỏng, diễn tiến bệnh, điều trị, dữ liệu vi khuẩn, ba chế độ camera/zoom và cài đặt của v0.3.4.14.
+- Ghi chú: cung răng ở hoạt cảnh là minh họa nhìn chính diện, không phải mô hình nha khoa 3D hay dữ liệu giải phẫu cá thể.
+
+Chi tiết: [docs/refinement-v0.3.4.15.md](docs/refinement-v0.3.4.15.md). Các kiểm tra thị giác cuối cùng cần được xác nhận trực tiếp trên trang GitHub Pages sau khi triển khai.
 
 ## Bản quyền và quyền sử dụng / Copyright and access restrictions
 
