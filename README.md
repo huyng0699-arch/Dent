@@ -2,18 +2,18 @@
 
 Interactive Scientific Simulation & Oral Health Education
 
-**Phiên bản hiện hành: [0.3.4.16](HOST_ZERO_v0.3.4.15.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
+**Phiên bản hiện hành: [0.3.4.16](HOST_ZERO_v0.3.4.16.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
 
-## HOST ZERO v0.3.4.15
+## HOST ZERO v0.3.4.16
 
-- Vẽ lại hoạt cảnh mở đầu với khuôn mặt cân đối hơn, hai mắt đối xứng và chuyển động hàm dưới tách riêng khỏi phần mặt còn lại.
-- Thiết kế lại cung răng trên và dưới theo cung cong chữ U, đủ 14 răng mỗi hàm theo FDI (không gồm răng khôn), phân biệt hình thể răng cửa, nanh, tiền cối và cối; giữ dấu định vị R46.
-- Tinh chỉnh camera chuyển từ khuôn mặt đến khoang miệng rồi vào mô phỏng R46.
-- Chuẩn hóa lớp giao diện cuối: thanh điều khiển, lời bình, bảng thao tác, panel tri thức, nút gợi ý; bố cục đáp ứng cho điện thoại, máy tính bảng, desktop, màn hình thấp và xoay ngang.
-- Giữ nguyên các thuật toán mô phỏng, diễn tiến bệnh, điều trị, dữ liệu vi khuẩn, ba chế độ camera/zoom và cài đặt của v0.3.4.15.
-- Ghi chú: cung răng ở hoạt cảnh là minh họa nhìn chính diện, không phải mô hình nha khoa 3D hay dữ liệu giải phẫu cá thể.
+- Căn lại 28 răng trong hoạt cảnh với cung lợi trên và dưới; giữ nguyên hình nền cung lợi và lưỡi.
+- Đưa R46 về đúng điểm lấy nét, bỏ dấu nâu giả trên mặt răng.
+- Sửa bố cục mở đầu: chân dung toàn khung, tiêu đề và nút Bắt đầu hiển thị đúng vị trí.
+- Rút hướng dẫn lần đầu còn một điểm ngắn: khoanh sáng nút Thao tác, dòng “Chạm để mở.”
+- Giữ nguyên thuật toán sinh học, dữ liệu vi khuẩn, diễn tiến bệnh, điều trị và các chế độ camera của v0.3.4.15.
+- Ghi chú: cung răng trong hoạt cảnh là minh họa 2D nhìn chính diện, không phải mô hình nha khoa 3D hoặc dữ liệu giải phẫu cá thể.
 
-Chi tiết: [docs/refinement-v0.3.4.15.md](docs/refinement-v0.3.4.15.md). Các kiểm tra thị giác cuối cùng cần được xác nhận trực tiếp trên trang GitHub Pages sau khi triển khai.
+Chi tiết: [docs/refinement-v0.3.4.16.md](docs/refinement-v0.3.4.16.md). Kiểm tra giao diện cuối cùng cần xác nhận trên trang GitHub Pages sau triển khai.
 
 ## Bản quyền và quyền sử dụng / Copyright and access restrictions
 
@@ -35,22 +35,22 @@ Mở [HOST_ZERO_v0.3.4.16.html](HOST_ZERO_v0.3.4.16.html) bằng trình duyệt.
 
 Chạm tên vi khuẩn để đọc hồ sơ; biểu tượng sách mở kho tri thức. Khay thao tác chứa các can thiệp. Chải răng chạy một lượt quét bề mặt. Cài đặt có âm lượng, tốc độ và mã khởi tạo để lặp lại cùng lượt.
 
-## Thay đổi trong 0.3.4.14
+## Thay đổi trong 0.3.4.15
 
-Xem [ghi chú tinh chỉnh và giới hạn khoa học](docs/refinement-v0.3.4.14.md). Kiểm thử bản hiện tại: `node --test tests/refinement-v14.test.cjs`.
+Xem [ghi chú tinh chỉnh và giới hạn khoa học](docs/refinement-v0.3.4.14.md). Kiểm thử bản hiện tại: `node --test tests/refinement-v15.test.cjs`.
 
 ## Các tính năng kế thừa
 
 - Mô phỏng phủ vùng hiển thị; toàn bộ điều khiển chính nằm trong thanh sát đáy. Lời bình là lớp nổi ngắn, tự ẩn, không chiếm một vùng riêng dưới hình.
 - Mở đầu từ bé gái, tiến đến miệng, chọn R46 ở hàm dưới bên phải bệnh nhân, rồi chuyển qua toàn cảnh và bề mặt răng.
 - Thống nhất hướng nhìn từ phía má: trong lát cắt, R47 ở bên trái màn hình, R46 ở giữa và R45 ở bên phải. Chóp R46 được gọi theo gần/xa.
-- Hướng dẫn khoanh sáng lần lượt từng nút; có thể bỏ qua. Bỏ các thẻ giới thiệu dài.
+- Hướng dẫn lần đầu chỉ khoanh sáng nút Thao tác; không buộc người dùng đi qua các thẻ giới thiệu dài.
 - Giữ màu phần trăm nhẹ, bổ sung đường viền tương phản. Gợi ý can thiệp đánh dấu tại các nút phía đáy.
 - Thêm kết quả quan sát riêng cho khu trú, nang, áp xe, đường dẫn lưu, lan rộng, biểu hiện toàn thân và hồi phục. Từ kết quả có thể tiếp tục quan sát, dùng can thiệp hiện có hoặc bắt đầu lượt mới.
 - Kết quả hồi phục cần nguồn liên quan đã giảm và cả hai chóp đạt trạng thái hồi phục của mô hình. Bệnh nha chu độc lập còn lại được giữ riêng.
 - Giữ quá trình bám dính, phát triển biofilm, hai nguồn nội nha–nha chu và kho tri thức hiện có. HTML độc lập tiếp tục không chứa nguồn tra cứu ngoài.
 
-Các con số là số đơn vị đồ họa đại diện, không phải lượng vi khuẩn sinh học. [Tài liệu mô hình](docs/SCIENTIFIC_MODEL.md) mô tả thuật toán và cơ sở đối chiếu. Các bản phát hành cũ được gom vào `archive/releases/`; các bản .11–.14 vẫn được giữ làm dữ liệu hồi quy cho bộ kiểm thử.
+Các con số là số đơn vị đồ họa đại diện, không phải lượng vi khuẩn sinh học. [Tài liệu mô hình](docs/SCIENTIFIC_MODEL.md) mô tả thuật toán và cơ sở đối chiếu. Các bản phát hành cũ được gom vào `archive/releases/`; các bản .11–.15 vẫn được giữ làm dữ liệu hồi quy cho bộ kiểm thử.
 
 ## Kiểm tra
 
