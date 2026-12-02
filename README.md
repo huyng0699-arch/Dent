@@ -2,7 +2,7 @@
 
 Interactive Scientific Simulation & Oral Health Education
 
-**Phiên bản hiện hành: [0.3.4.15](HOST_ZERO_v0.3.4.15.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
+**Phiên bản hiện hành: [0.3.4.16](HOST_ZERO_v0.3.4.15.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
 
 ## HOST ZERO v0.3.4.15
 
@@ -10,7 +10,7 @@ Interactive Scientific Simulation & Oral Health Education
 - Thiết kế lại cung răng trên và dưới theo cung cong chữ U, đủ 14 răng mỗi hàm theo FDI (không gồm răng khôn), phân biệt hình thể răng cửa, nanh, tiền cối và cối; giữ dấu định vị R46.
 - Tinh chỉnh camera chuyển từ khuôn mặt đến khoang miệng rồi vào mô phỏng R46.
 - Chuẩn hóa lớp giao diện cuối: thanh điều khiển, lời bình, bảng thao tác, panel tri thức, nút gợi ý; bố cục đáp ứng cho điện thoại, máy tính bảng, desktop, màn hình thấp và xoay ngang.
-- Giữ nguyên các thuật toán mô phỏng, diễn tiến bệnh, điều trị, dữ liệu vi khuẩn, ba chế độ camera/zoom và cài đặt của v0.3.4.14.
+- Giữ nguyên các thuật toán mô phỏng, diễn tiến bệnh, điều trị, dữ liệu vi khuẩn, ba chế độ camera/zoom và cài đặt của v0.3.4.15.
 - Ghi chú: cung răng ở hoạt cảnh là minh họa nhìn chính diện, không phải mô hình nha khoa 3D hay dữ liệu giải phẫu cá thể.
 
 Chi tiết: [docs/refinement-v0.3.4.15.md](docs/refinement-v0.3.4.15.md). Các kiểm tra thị giác cuối cùng cần được xác nhận trực tiếp trên trang GitHub Pages sau khi triển khai.
@@ -31,7 +31,7 @@ Thông báo này áp dụng đối với các thành phần thuộc quyền sở
 
 ## Sử dụng (dành cho người được phép truy cập và sử dụng)
 
-Mở [HOST_ZERO_v0.3.4.14.html](HOST_ZERO_v0.3.4.14.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
+Mở [HOST_ZERO_v0.3.4.16.html](HOST_ZERO_v0.3.4.16.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
 
 Chạm tên vi khuẩn để đọc hồ sơ; biểu tượng sách mở kho tri thức. Khay thao tác chứa các can thiệp. Chải răng chạy một lượt quét bề mặt. Cài đặt có âm lượng, tốc độ và mã khởi tạo để lặp lại cùng lượt.
 
@@ -50,16 +50,16 @@ Xem [ghi chú tinh chỉnh và giới hạn khoa học](docs/refinement-v0.3.4.1
 - Kết quả hồi phục cần nguồn liên quan đã giảm và cả hai chóp đạt trạng thái hồi phục của mô hình. Bệnh nha chu độc lập còn lại được giữ riêng.
 - Giữ quá trình bám dính, phát triển biofilm, hai nguồn nội nha–nha chu và kho tri thức hiện có. HTML độc lập tiếp tục không chứa nguồn tra cứu ngoài.
 
-Các con số là số đơn vị đồ họa đại diện, không phải lượng vi khuẩn sinh học. [Tài liệu mô hình](docs/SCIENTIFIC_MODEL.md) mô tả thuật toán và cơ sở đối chiếu. Những tệp phiên bản cũ được giữ để đối chiếu.
+Các con số là số đơn vị đồ họa đại diện, không phải lượng vi khuẩn sinh học. [Tài liệu mô hình](docs/SCIENTIFIC_MODEL.md) mô tả thuật toán và cơ sở đối chiếu. Các bản phát hành cũ được gom vào `archive/releases/`; các bản .11–.14 vẫn được giữ làm dữ liệu hồi quy cho bộ kiểm thử.
 
 ## Kiểm tra
 
 ```bash
-node --test tests/model.test.cjs
+node --test tests/*.test.cjs
 ```
 
 Bộ kiểm tra bao gồm sinh thái ban đầu, tính tái lập, định vị R46, hướng R45/R47, camera và kéo hình, cấu trúc điều khiển toàn màn hình, tour thao tác, các nhánh kết quả và điều kiện hồi phục. Kiểm tra logic và dựng ảnh Canvas2D không thay thế kiểm tra toàn bộ bố cục và âm thanh trên trình duyệt.
 
-Workflow GitHub chỉ kiểm tra và đóng gói một HTML. Xuất bản Pages là thao tác thủ công riêng.
+Mỗi lần đẩy `main`, workflow chạy bộ kiểm tra, đóng gói bản hiện hành và triển khai GitHub Pages. Workflow chụp ảnh giao diện là tác vụ thủ công riêng, không tự chạy.
 
 Ảnh kiểm tra nội bộ được dựng trực tiếp từ Canvas2D và SVG của ứng dụng. Trình duyệt kiểm thử chặn giao thức tệp cục bộ; vì vậy bố cục DOM/CSS, thao tác trên trình duyệt và phát âm thanh chưa được nghiệm thu trực tiếp.

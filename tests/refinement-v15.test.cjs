@@ -2,10 +2,10 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'../HOST_ZERO_v0.3.4.15.html'),'utf8');
-const prior=fs.readFileSync(path.join(__dirname,'../HOST_ZERO_v0.3.4.14.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../archive/releases/HOST_ZERO_v0.3.4.15.html'),'utf8');
+const prior=fs.readFileSync(path.join(__dirname,'../archive/releases/HOST_ZERO_v0.3.4.14.html'),'utf8');
 function block(src,a,b){const i=src.indexOf(a);assert.ok(i>=0,a);const j=src.indexOf(b,i+a.length);assert.ok(j>i,b);return src.slice(i,j)}
-test('v15 release and Pages entry point target the new build',()=>{assert.ok(html.includes('<title>Mô phỏng vi sinh khoang miệng · 0.3.4.15</title>'));assert.ok(html.includes('V0.3.4.15'));const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');assert.ok(index.includes('HOST_ZERO_v0.3.4.15.html'));assert.ok(index.includes('Mở mô phỏng HOST ZERO 0.3.4.15'))});
+test('v15 archived release remains intact for regression comparison',()=>{assert.ok(html.includes('<title>Mô phỏng vi sinh khoang miệng · 0.3.4.15</title>'));assert.ok(html.includes('V0.3.4.15'))});
 test('opening portrait uses a balanced face with matched eye geometry',()=>{const svg=block(html,'<svg id="h343openingScene"','</svg>');assert.ok(svg.includes('data-design="balanced-frontal-face-natural-dental-arches"'));assert.ok(svg.includes('data-eye="left"')&&svg.includes('data-eye="right"'));assert.ok(svg.includes('cx="261" cy="253" rx="5.5" ry="7"'));assert.ok(svg.includes('cx="339" cy="253" rx="5.5" ry="7"'));assert.ok(svg.includes('id="h343jaw"'));assert.ok(svg.includes('id="h343girlSmile"'));assert.ok(svg.includes('id="h343girlMouth"'))});
 test('opening mouth contour is symmetric and jaw movement stays independent',()=>{assert.ok(html.includes('Q300 ${mix(307,301,m)} 334'));assert.ok(html.includes('Q300 ${mix(330,356,m)} 266'));assert.ok(html.includes("$('jaw').setAttribute('transform',`translate(0 ${m*6})`)"));assert.ok(html.includes("$('lowerArch').setAttribute('transform',`translate(0 ${mix(-145,0,m)})`)"))});
 test('upper and lower arches each contain the full 14-tooth FDI sequence',()=>{const svg=block(html,'<svg id="h343openingScene"','</svg>');const upper=[...svg.matchAll(/data-fdi="(\d+)" data-arch="upper"/g)].map(m=>Number(m[1]));const lower=[...svg.matchAll(/data-fdi="(\d+)" data-arch="lower"/g)].map(m=>Number(m[1]));assert.deepEqual(upper,[17,16,15,14,13,12,11,21,22,23,24,25,26,27]);assert.deepEqual(lower,[47,46,45,44,43,42,41,31,32,33,34,35,36,37]);assert.ok(svg.includes('id="h343lowerArch"'));assert.ok(svg.includes('id="h343focus46"'))});

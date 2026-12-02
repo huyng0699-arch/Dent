@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const html=fs.readFileSync(path.join(__dirname,'../HOST_ZERO_v0.3.4.11.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../archive/releases/HOST_ZERO_v0.3.4.11.html'),'utf8');
 function canvasContext(){return new Proxy({measureText:s=>({width:s.length*6}),createLinearGradient:()=>({addColorStop(){}}),createRadialGradient:()=>({addColorStop(){}})},{get:(t,k)=>k in t?t[k]:(...args)=>{},set:(t,k,v)=>(t[k]=v,true)})}
 function runtime(AudioContext){
  const elements=new Map(),listeners=new Map();
