@@ -1,0 +1,85 @@
+name: Validate refinement and capture UI
+on:
+  push:
+    branches: [refine-v0.3.4.12]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Run model tests
+        run: node --test tests/refinement.test.cjs
+      - name: Install headless browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Exercise desktop and mobile UI and capture screenshots
+        run: |
+          mkdir -p screenshots
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const {pathToFileURL}=require('node:url');
+          const path=require('node:path');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              for(const [name,width,height] of [['mobile',390,844],['desktop',1440,900],['small',320,640]]){
+                const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+                const errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const save=tag=>page.screenshot({path:'screenshots/'+name+'-'+tag+'.png'});
+                await page.goto(pathToFileURL(path.resolve('HOST_ZERO_v0.3.4.12.html')).href);
+                await save('01-opening');
+                await page.locator('#h343begin').click();
+                await page.waitForTimeout(1100);
+                await save('02-mouth');
+                await page.waitForSelector('#h343tourNote',{state:'visible',timeout:15000});
+                await page.locator('#h343tourSkip').click();
+                await page.waitForTimeout(900);
+                await save('03-surface');
+                assert.equal(await page.locator('#h343acid').count(),0);
+                for(const id of ['action','play','audio','camera','book','gear']){
+                  const r=await page.locator('#h343'+id).boundingBox();
+                  assert.ok(r&&r.x>=0&&r.y>=0&&r.x+r.width<=width+1&&r.y+r.height<=height+1,id+' outside viewport');
+                }
+                for(let i=0;i<3;i++){
+                  await page.locator('#h343camera').click();
+                  await page.waitForTimeout(500);
+                  await save('04-camera-'+i);
+                }
+                await page.locator('#h343gear').click();
+                const settings=await page.locator('#h343panel').innerText();
+                assert.ok(!/Chỉ báo acid|Đồng hồ pH/.test(settings));
+                await save('05-settings');
+                await page.locator('#h343close').click();
+                await page.locator('#h343book').click();
+                await save('06-library');
+                await page.locator('#h343close').click();
+                await page.waitForTimeout(12000);
+                await save('07-before-brush');
+                await page.locator('#h343action').click();
+                await page.locator('[data-act="brush"]').click();
+                await page.waitForTimeout(1500);
+                await save('08-brushing');
+                await page.waitForTimeout(2300);
+                await save('09-after-brush');
+                assert.deepEqual(errors,[]);
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refinement-ui-screenshots
+          path: screenshots/
+          if-no-files-found: warn
