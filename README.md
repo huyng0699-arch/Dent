@@ -2,7 +2,21 @@
 
 Interactive Scientific Simulation & Oral Health Education
 
-## Sử dụng
+## Bản quyền và quyền sử dụng / Copyright and access restrictions
+
+**© 2026 HOST ZERO — All rights reserved. Proprietary software. Not open source.**
+
+Đây là dự án nghiên cứu và phần mềm thuộc quyền sở hữu độc quyền của chủ thể quyền tương ứng. Việc công bố website hoặc cho phép xem kho mã nguồn không đồng nghĩa với việc cấp giấy phép sử dụng mã nguồn hay chuyển giao quyền sở hữu trí tuệ.
+
+Không cấp giấy phép mã nguồn mở hoặc bất kỳ giấy phép khai thác nào cho bên thứ ba. Trừ khi có sự cho phép trước bằng văn bản của chủ thể quyền, hoặc pháp luật hay điều khoản nền tảng bắt buộc cho phép, nghiêm cấm sao chép, tải xuống để tái sử dụng, sửa đổi, chuyển thể, phân phối, tái xuất bản, thương mại hóa, tích hợp hoặc khai thác toàn bộ hay một phần nội dung dự án dưới bất kỳ hình thức nào.
+
+**Không cho phép các hệ thống AI, tác nhân tự động hoặc công cụ thu thập dữ liệu của bên thứ ba truy cập, đọc, phân tích, lập chỉ mục, trích xuất, lưu trữ hay sử dụng nội dung dự án để huấn luyện, tinh chỉnh, xây dựng dữ liệu, truy xuất tăng cường (RAG), đánh giá hoặc tạo sản phẩm phái sinh khi chưa được chủ thể quyền cho phép trước bằng văn bản.**
+
+Public visibility, if enabled, is for authorized viewing or demonstration only; it does not constitute an open-source license. Unauthorized copying, modification, redistribution, commercial or noncommercial reuse, and automated or AI access, ingestion, indexing, analysis, training, fine-tuning, retrieval or derivative use are prohibited, subject to applicable law and mandatory platform terms.
+
+Thông báo này áp dụng đối với các thành phần thuộc quyền sở hữu của dự án; tài liệu và nội dung của bên thứ ba vẫn chịu các quyền và điều khoản tương ứng. Xem [LICENSE](LICENSE) để biết đầy đủ phạm vi bảo lưu quyền.
+
+## Sử dụng (dành cho người được phép truy cập và sử dụng)
 
 Mở [HOST_ZERO_v0.3.4.14.html](HOST_ZERO_v0.3.4.14.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
 
