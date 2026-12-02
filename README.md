@@ -37,7 +37,7 @@ Chạm tên vi khuẩn để đọc hồ sơ; biểu tượng sách mở kho tri
 
 ## Thay đổi trong 0.3.4.15
 
-Xem [ghi chú tinh chỉnh và giới hạn khoa học](docs/refinement-v0.3.4.14.md). Kiểm thử bản hiện tại: `node --test tests/refinement-v15.test.cjs`.
+Xem [ghi chú tinh chỉnh và giới hạn khoa học](docs/refinement-v0.3.4.15.md). Kiểm thử hồi quy bản .15: `node --test tests/refinement-v15.test.cjs`.
 
 ## Các tính năng kế thừa
 
