@@ -387,7 +387,7 @@ function releaseSurfaceCell(c){
 }
 function contactSurface(a){
  const c=a.c;if(S.cells.filter(c=>c.zone===0).length>=SURFACE_CAP||S.brush||sealantAt(c.x)>.3||interpolate(S.pellicle,c.x)<.12||random()>adhesionAffinity(c.id,c.x)){releaseSurfaceCell(c);return false}
- const slot=surfaceSlot(c.x,c.y);if(!slot){releaseSurfaceCell(c);return false}c.x=slot.x;c.y=slot.y;
+ const slot=surfaceSlot(c.x,c.y);if(!slot){releaseSurfaceCell(c);return false}c.settling={x:c.x,y:c.y};c.x=slot.x;c.y=slot.y;
  c.adhesion='reversible';c.adhesionAge=0;c.bindingTarget=rand(1.4,3);c.bindingProgress=0;c.age=0;c.colony=++S.colonySerial;physiology(c);S.cells.push(c);colonizationEvent('contact',c);return true;
 }
 function growthRate(c,h=surfaceNeighborhood(c.x)){
@@ -500,30 +500,48 @@ function finishBrush(){
 function drawColonization(){
  for(const a of S.surfaceFlux){const p=pos(a.p,smooth(a.u)),c=a.c;g.save();g.translate(p[0],p[1]);g.rotate(p[2]);g.scale(.72,.72);g.globalAlpha=a.outgoing?clamp(1-a.u,.15,.8):.65;g.drawImage(sprites[c.id][c.variant],-18,-12,36,24);g.restore()}
 }
+/* Spatial depiction only: matrix continuity and molecular adhesion are distinct.
+   Edges are illustrative, not universal strain-specific molecular affinities. */
+function matrixEdges(cells){
+ const edges=[],degree=new Map(),candidates=[];
+ for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++){
+  const a=cells[i],b=cells[j],dist=Math.hypot(a.x-b.x,a.y-b.y);if(dist<3||dist>16)continue;
+  const eps=Math.min(interpolate(S.eps,a.x),interpolate(S.eps,b.x)),weight=coadhesionWeight(a.id,b.id);
+  const clonal=a.id===b.id&&a.colony!==undefined&&a.colony===b.colony;
+  const type=clonal?'clonal':weight&&dist<=10?'coadhesion':'matrix';
+  if(type==='matrix'&&(eps<.12||dist>11))continue;
+  if(type==='clonal'&&eps<.018)continue;
+  const age=clamp(Math.min(a.attachedAge??0,b.attachedAge??0)/5,0,1);if(age<=0)continue;
+  candidates.push({a,b,type,eps,dist,age,score:dist-(clonal?4:type==='coadhesion'?2:0)});
+ }
+ candidates.sort((a,b)=>a.score-b.score);
+ for(const e of candidates){
+  if((degree.get(e.a)||0)>=3||(degree.get(e.b)||0)>=3)continue;
+  degree.set(e.a,(degree.get(e.a)||0)+1);degree.set(e.b,(degree.get(e.b)||0)+1);edges.push(e);
+ }return edges;
+}
 function drawBiofilm(){
  g.save();g.beginPath();
  for(let x=L;x<=R;x+=2){const y=surface(x)-.55;x===L?g.moveTo(x,y):g.lineTo(x,y)}
  g.strokeStyle='#d7b989';g.lineWidth=.65;g.globalAlpha=interpolate(S.pellicle,S.lesionX)*.48;g.stroke();g.restore();
- // A fine translucent basal interface, not a massive solid block.
- drawBand(basalHeight,'#c3caaa32','#96a37b69');
+ drawBand(basalHeight,'#d7c5b31c','#b7a89756');
  const cells=S.cells.filter(stableSurface);
- // EPS is a continuous local matrix, not a set of universal pairwise tethers.
+ // Irregular translucent microcolony matrix, clipped to the tooth exterior.
+ g.save();const exterior=new Path2D();exterior.moveTo(L,-120);exterior.lineTo(R,-120);
+ for(let x=R;x>=L;x-=2)exterior.lineTo(x,surface(x)-.4);exterior.closePath();g.clip(exterior);
  for(const c of cells){
-  const eps=interpolate(S.eps,c.x);if(eps<.018)continue;
-  const [x,y]=cellPos(c);g.save();g.globalAlpha=Math.min(.20,eps*.25);
-  oval(g,x,y,5+eps*4,3+eps*3,'#aab08a');g.restore();
+  const eps=interpolate(S.eps,c.x),age=clamp((c.attachedAge??0)/6,0,1);if(eps<.018||age<=0)continue;
+  const [x,y]=cellPos(c),r=3.2+4.8*eps;
+  g.save();g.globalAlpha=age;const z=g.createRadialGradient(x,y,.3,x,y,r);z.addColorStop(0,'#c7bba04d');z.addColorStop(.68,'#c9bd9b30');z.addColorStop(1,'#c9bd9b00');
+  oval(g,x,y,r,r*.63,z);g.restore();
  }
- // Only documented illustrative pairs in close contact get a short interface.
- // No visual line for metabolic cross-feeding alone.
- for(let i=0;i<cells.length;i++){
-  const a=cells[i],A=cellPos(a);
-  for(let j=i+1;j<cells.length;j++){
-   const b=cells[j],weight=coadhesionWeight(a.id,b.id);if(!weight)continue;
-   const B=cellPos(b),d=Math.hypot(A[0]-B[0],A[1]-B[1]);if(d<3||d>10)continue;
-   g.save();g.globalAlpha=.18+.15*weight;g.strokeStyle='#8d9876';g.lineWidth=.65;g.beginPath();
-   g.moveTo(mix(A[0],B[0],.38),mix(A[1],B[1],.38));g.lineTo(mix(A[0],B[0],.62),mix(A[1],B[1],.62));g.stroke();g.restore();
-  }
- }
+ for(const e of matrixEdges(cells)){
+  const A=cellPos(e.a),B=cellPos(e.b),dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);if(d<2)continue;
+  g.save();g.globalAlpha=e.age*Math.min(.48,.12+e.eps*.42);g.lineCap='round';g.beginPath();
+  if(e.type==='coadhesion'){g.moveTo(mix(A[0],B[0],.34),mix(A[1],B[1],.34));g.lineTo(mix(A[0],B[0],.66),mix(A[1],B[1],.66));g.strokeStyle='#b09982';g.lineWidth=.8}
+  else{g.moveTo(A[0],A[1]);g.quadraticCurveTo((A[0]+B[0])/2,(A[1]+B[1])/2-.9,B[0],B[1]);g.strokeStyle='#c5b89b';g.lineWidth=1.6}
+  g.stroke();g.restore();
+ }g.restore();
  if(S.fluorideGlow>0){g.globalAlpha=Math.min(.75,S.fluorideGlow*.35);for(let i=0;i<35;i++){const x=L+(i*17)%(R-L);oval(g,x,surface(x)+1,2,1,'#b8e7d5')}g.globalAlpha=1}
 }
 function colonizationHint(){
@@ -754,11 +772,11 @@ function drawLesion(){
 }
 function drawPulp(){g.save();g.clip(pulp);let k=S.necrosis,z=g.createLinearGradient(0,350,0,830);z.addColorStop(0,k>.35?'#49343f':'#ce6975');z.addColorStop(clamp(k,.02,.98),'#77404e');z.addColorStop(1,'#c45664');rect(g,88,345,185,495,S.rootTreated?'#5b625e':k>0?z:'#c65b6a');for(let side of [-1,1]){let x=180+side*52,tracks=S.rootTreated?[[0,'#dbaf80',9],[0,'#f5d0a5',3]]:[[0,'#733943',8],[-3,'#f08b81',3],[3,'#799dc4',3],[0,'#f1cc80',1.5]];for(let [off,f,w] of tracks)path(g,`M${x+off} 830 Q${x+off} 605 ${180+off+side*20} 520 Q${180+off} 470 ${180+off+side*64} 372`,null,f,w)}if(k&&!S.rootTreated){g.globalAlpha=.68*k;rect(g,90,345,180,495,'#24232c');g.globalAlpha=1}g.restore()}
 function blood(){g.drawImage(art.vessel,0,0);for(let b of S.blood){let r=routes[b.j],p=pos(r.p,b.u),off=b.off*r.w*.55,s=b.j===0?1:r.w>10?.65:.35;g.save();g.translate(p[0]+Math.sin(p[2])*off,p[1]-Math.cos(p[2])*off);g.rotate(p[2]);oval(g,0,0,8*s,4.5*s,'#d97876','#ef9a89');oval(g,0,0,3.8*s,1.7*s,'#98434c');g.restore()}}
-function cellPos(c){let u=c.birth?smooth(c.age/1.15):1;return c.birth?[mix(c.birth.x,c.x,u),mix(c.birth.y,c.y,u)]:[c.x,c.y]}
+function cellPos(c){const from=c.birth||c.settling,u=from?smooth(c.age/(c.birth?1.15:.45)):1;return from?[mix(from.x,c.x,u),mix(from.y,c.y,u)]:[c.x,c.y]}
 function entities(){
  drawColonization();
  for(let f of S.food){oval(g,f.x,f.y,f.size*.6,f.size*.5,'#d3b479');oval(g,f.x-1,f.y-1,1.3,1,'#fae4b0')}
- for(let c of S.cells){if(Math.abs(c.y-S.cy)>H/(2*S.scale)+40)continue;let [x,y]=cellPos(c),j=Math.sin(S.time*1.5+c.phase),s=mix(.46,1,smooth(c.age/1.15)),div=c.division>0?.12*Math.sin(c.division/.9*Math.PI):0;g.save();g.translate(x+j*.5,y+j*.3);g.rotate(c.a+j*.05);const visualScale=c.zone===0?.58:.8;g.scale(s*(1+div)*visualScale,s*visualScale);if(c.adhesion==='reversible')g.globalAlpha=.65;if(c.bonus)g.globalAlpha=Math.min(1,c.life/1.5);g.drawImage(sprites[c.id][c.variant],-18,-12,36,24);g.restore()}
+ for(let c of S.cells){if(Math.abs(c.y-S.cy)>H/(2*S.scale)+40)continue;let [x,y]=cellPos(c),j=Math.sin(S.time*1.5+c.phase),s=mix(.46,1,smooth(c.age/1.15)),div=c.division>0?.12*Math.sin(c.division/.9*Math.PI):0;g.save();g.translate(x+j*.5,y+j*.3);g.rotate(c.a+j*.05);const visualScale=c.zone===0?(atlas[c.id].form==='chain'?.39:atlas[c.id].form==='branch'?.43:.48):.8;g.scale(s*(1+div)*visualScale,s*visualScale);if(c.adhesion==='reversible')g.globalAlpha=.65;if(c.bonus)g.globalAlpha=Math.min(1,c.life/1.5);g.drawImage(sprites[c.id][c.variant],-18,-12,36,24);g.restore()}
  for(let q of S.white){let r=q.kind?10:7;oval(g,q.x,q.y,r,r*.94,'#dce5dc','#f0f3e6');if(q.kind)oval(g,q.x+1,q.y,5,6,'#6d788e');else for(let i=0;i<3;i++){let a=q.a+i*T/3;oval(g,q.x+Math.cos(a)*2.8,q.y+Math.sin(a)*2.8,2.8,2.8,'#77648c')}if(q.cool>1.3)oval(g,q.x,q.y,r+3,r+3,null,'#d9eac5')}
  for(let q of S.proteins){g.save();g.translate(q.x,q.y);g.rotate(q.a);if(q.kind)path(g,'M0 4V-1L-4 -5M0 -1L4 -5',null,'#9ed6e1',1.4);else for(let i=0;i<6;i++)line(g,0,0,Math.cos(i*T/6)*4,Math.sin(i*T/6)*4,'#bfd492',1.2);g.restore()}
  for(let p of S.particles){g.globalAlpha=clamp(p.life/p.max,0,1);oval(g,p.x,p.y,1.2,1.2,p.f);g.globalAlpha=1}
@@ -798,9 +816,10 @@ function labels(){
  }}
 
 /* A subtle environmental colour, not a quantitative pH scale. Only air above enamel is tinted. */
+const ambientAcidStrength=ph=>clamp((7-ph)/3.2,0,1);
 function drawAmbientAcidity(){
  if(S.level>3)return;
- const acid=clamp((7-S.gaugePh)/3.2,0,1);
+ const acid=ambientAcidStrength(S.gaugePh);
  if(acid<.001)return;
  const r=Math.round(mix(205,155,acid)),gr=Math.round(mix(157,111,acid)),b=Math.round(mix(185,189,acid));
  g.save();const q=new Path2D();q.moveTo(L,-120);q.lineTo(R,-120);
