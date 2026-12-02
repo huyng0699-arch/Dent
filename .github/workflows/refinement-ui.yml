@@ -1,0 +1,113 @@
+name: Validate refinement and capture UI
+on:
+  push:
+    branches: [refine-v0.3.4.12]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Run model tests
+        run: node --test tests/refinement.test.cjs tests/refinement-v13.test.cjs
+      - name: Install headless browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Exercise desktop and mobile UI and capture screenshots
+        run: |
+          mkdir -p screenshots
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const {pathToFileURL}=require('node:url');
+          const path=require('node:path');
+          const fs=require('node:fs');
+          const src=fs.readFileSync('HOST_ZERO_v0.3.4.13.html','utf8');
+          const anchor='reset();render();let last=performance.now()';
+          assert.ok(src.includes(anchor));
+          fs.writeFileSync('ui-review-v13.html',src.replace(anchor,`reset();window.__review={state:()=>S,act,update,render,surface,stableSurface,isBasal,advance(seconds){for(let i=0;i<Math.ceil(seconds*60);i++)update(1/60);render()}};render();let last=performance.now()`));
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              for(const [name,width,height] of [['mobile',390,844],['desktop',1440,900],['small',320,640]]){
+                const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+                const errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const save=tag=>page.screenshot({path:'screenshots/'+name+'-'+tag+'.png'});
+                await page.goto(pathToFileURL(path.resolve('ui-review-v13.html')).href);
+                await save('01-opening');
+                await page.locator('#h343begin').click();
+                await page.waitForTimeout(1100);
+                await save('02-mouth');
+                await page.waitForSelector('#h343tourNote',{state:'visible',timeout:15000});
+                await page.locator('#h343tourSkip').click();
+                await page.waitForTimeout(900);
+                await save('03-surface');
+                assert.equal(await page.locator('#h343acid').count(),0);
+                for(const id of ['action','play','audio','camera','book','gear']){
+                  const r=await page.locator('#h343'+id).boundingBox();
+                  assert.ok(r&&r.x>=0&&r.y>=0&&r.x+r.width<=width+1&&r.y+r.height<=height+1,id+' outside viewport');
+                }
+                for(let i=0;i<3;i++){
+                  await page.locator('#h343camera').click();
+                  await page.waitForTimeout(500);
+                  await save('04-camera-'+i);
+                }
+                await page.locator('#h343gear').click();
+                const settings=await page.locator('#h343panel').innerText();
+                assert.ok(!/Chỉ báo acid|Đồng hồ pH/.test(settings));
+                await save('05-settings');
+                await page.locator('#h343close').click();
+                await page.locator('#h343book').click();
+                await save('06-library');
+                await page.locator('#h343close').click();
+                await page.waitForTimeout(12000);
+                await save('07-before-brush');
+                await page.locator('#h343action').click();
+                await page.locator('[data-act="brush"]').click();
+                await page.waitForTimeout(1500);
+                await save('08-brushing');
+                await page.waitForTimeout(2300);
+                await save('09-after-brush');
+                // Advance real model time, not a random synthetic visual; keep the naturally evolved state.
+                const ecology=await page.evaluate(()=>{
+                  const r=window.__review,s=r.state();s.view=0;s.pin=null;
+                  r.advance(120);
+                  return {level:s.level,cells:s.cells.filter(r.stableSurface).length,eps:Math.max(...s.eps),mature:Math.max(...s.mature)};
+                });
+                console.log(name,'naturally evolved sample',JSON.stringify(ecology));
+                await save('10-evolved');
+                // Separate explicitly labeled controlled mature-plaque challenge.
+                const mature=await page.evaluate(()=>{
+                  const r=window.__review,s=r.state();s.level=0;s.p=0;s.ended=false;s.sourceControlled=false;s.view=0;s.pin=null;s.cells=[];s.pellicle.fill(1);s.eps.fill(.7);s.mature.fill(.7);s.loose.fill(5);s.substrate=.85;s.sucrose=.85;
+                  for(let i=0;i<25;i++){const x=27+i*12;for(const depth of [3.5,19])s.cells.push({id:[0,1,2,3,4,5,6,15][i%8],x,y:r.surface(x)-depth,zone:0,age:20,a:0,phase:0,variant:i%6,division:0,birth:null,bonus:false,life:Infinity,route:null,adhesion:'attached',attachedAge:20,growthProgress:0,cycle:10,detachBudget:100,detachLoad:0,colony:i+1})}
+                  r.advance(2);return {cells:s.cells.length,basal:s.cells.filter(r.isBasal).length,ph:s.ph};
+                });
+                console.log(name,'controlled mature challenge',JSON.stringify(mature));
+                await save('11-controlled-mature');
+                await page.evaluate(()=>{const r=window.__review;r.act('brush');r.advance(3.2)});
+                await save('12-controlled-after-brush');
+                const residual=await page.evaluate(()=>{const r=window.__review,s=r.state();return {basal:s.cells.filter(r.isBasal).length,eps:Math.max(...s.eps),ph:s.ph}});
+                assert.ok(residual.basal>0&&residual.eps>0);
+                console.log(name,'controlled residual',JSON.stringify(residual));
+                await page.evaluate(()=>window.__review.advance(45));
+                await save('13-controlled-recolonization');
+                assert.deepEqual(errors,[]);
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refinement-ui-screenshots
+          path: screenshots/
+          if-no-files-found: warn
