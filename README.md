@@ -2,18 +2,18 @@
 
 Interactive Scientific Simulation & Oral Health Education
 
-**Phiên bản hiện hành: [0.3.4.16](HOST_ZERO_v0.3.4.16.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
+**Phiên bản hiện hành: [0.3.5.0](HOST_ZERO_v0.3.5.0.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
 
-## HOST ZERO v0.3.4.16
+## HOST ZERO v0.3.5.0
 
-- Căn lại 28 răng trong hoạt cảnh với cung lợi trên và dưới; giữ nguyên hình nền cung lợi và lưỡi.
-- Đưa R46 về đúng điểm lấy nét, bỏ dấu nâu giả trên mặt răng.
-- Sửa bố cục mở đầu: chân dung toàn khung, tiêu đề và nút Bắt đầu hiển thị đúng vị trí.
-- Rút hướng dẫn lần đầu còn một điểm ngắn: khoanh sáng nút Thao tác, dòng “Chạm để mở.”
-- Giữ nguyên thuật toán sinh học, dữ liệu vi khuẩn, diễn tiến bệnh, điều trị và các chế độ camera của v0.3.4.15.
-- Ghi chú: cung răng trong hoạt cảnh là minh họa 2D nhìn chính diện, không phải mô hình nha khoa 3D hoặc dữ liệu giải phẫu cá thể.
+- Gỡ tiêu đề kỹ thuật R46/hàm dưới phải và nhãn giai đoạn bề mặt men khỏi màn hình chính ban đầu.
+- Settings ở góc trên phải, mờ nhẹ; loa và âm lượng trong Settings.
+- Nút tốc độ cạnh chạy/dừng: ×0.5 → ×1 → ×2 → ×3. Mức ×0.5 giữ nguyên tốc độ thực tế của .16.
+- Music (hai nốt nhạc) mở danh sách ba giai điệu tổng hợp nguyên bản và tùy chọn không nhạc nền; giữ hiệu ứng âm thanh riêng.
+- Tinh chỉnh minh họa nướu, nhú nướu, dây chằng nha chu và thân răng kế cận. Không thay thuật toán sinh học, hoạt cảnh mở đầu, đường biên R46 hoặc cơ chế điều trị.
+- Giữ phiên bản .16 để hồi quy; phần giải phẫu ổn định có ghi chú trong mã. Chất lượng thị giác cần kiểm tra trên GitHub Pages thật.
 
-Chi tiết: [docs/refinement-v0.3.4.16.md](docs/refinement-v0.3.4.16.md). Kiểm tra giao diện cuối cùng cần xác nhận trên trang GitHub Pages sau triển khai.
+Chi tiết: [docs/refinement-v0.3.5.0.md](docs/refinement-v0.3.5.0.md).
 
 ## Bản quyền và quyền sử dụng / Copyright and access restrictions
 
@@ -31,7 +31,7 @@ Thông báo này áp dụng đối với các thành phần thuộc quyền sở
 
 ## Sử dụng (dành cho người được phép truy cập và sử dụng)
 
-Mở [HOST_ZERO_v0.3.4.16.html](HOST_ZERO_v0.3.4.16.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
+Mở [HOST_ZERO_v0.3.5.0.html](HOST_ZERO_v0.3.5.0.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
 
 Chạm tên vi khuẩn để đọc hồ sơ; biểu tượng sách mở kho tri thức. Khay thao tác chứa các can thiệp. Chải răng chạy một lượt quét bề mặt. Cài đặt có âm lượng, tốc độ và mã khởi tạo để lặp lại cùng lượt.
 
@@ -50,7 +50,7 @@ Xem [ghi chú tinh chỉnh và giới hạn khoa học](docs/refinement-v0.3.4.1
 - Kết quả hồi phục cần nguồn liên quan đã giảm và cả hai chóp đạt trạng thái hồi phục của mô hình. Bệnh nha chu độc lập còn lại được giữ riêng.
 - Giữ quá trình bám dính, phát triển biofilm, hai nguồn nội nha–nha chu và kho tri thức hiện có. HTML độc lập tiếp tục không chứa nguồn tra cứu ngoài.
 
-Các con số là số đơn vị đồ họa đại diện, không phải lượng vi khuẩn sinh học. [Tài liệu mô hình](docs/SCIENTIFIC_MODEL.md) mô tả thuật toán và cơ sở đối chiếu. Các bản phát hành cũ được gom vào `archive/releases/`; các bản .11–.15 vẫn được giữ làm dữ liệu hồi quy cho bộ kiểm thử.
+Các con số là số đơn vị đồ họa đại diện, không phải lượng vi khuẩn sinh học. [Tài liệu mô hình](docs/SCIENTIFIC_MODEL.md) mô tả thuật toán và cơ sở đối chiếu. Các bản phát hành cũ được gom vào `archive/releases/`; các bản .11–.16 vẫn được giữ làm dữ liệu hồi quy cho bộ kiểm thử.
 
 ## Kiểm tra
 

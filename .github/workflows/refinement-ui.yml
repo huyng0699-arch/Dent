@@ -26,10 +26,10 @@ jobs:
           const {pathToFileURL}=require('node:url');
           const path=require('node:path');
           const fs=require('node:fs');
-          const src=fs.readFileSync('HOST_ZERO_v0.3.4.16.html','utf8');
+          const src=fs.readFileSync('HOST_ZERO_v0.3.5.0.html','utf8');
           const anchor='reset();render();let last=performance.now()';
           assert.ok(src.includes(anchor));
-          fs.writeFileSync('ui-review-v16.html',src.replace(anchor,`reset();window.__review={state:()=>S,act,update,render,surface,stableSurface,isBasal,advance(seconds){for(let i=0;i<Math.ceil(seconds*60);i++)update(1/60);render()}};render();let last=performance.now()`));
+          fs.writeFileSync('ui-review-v350.html',src.replace(anchor,`reset();window.__review={state:()=>S,act,update,render,surface,stableSurface,isBasal,advance(seconds){for(let i=0;i<Math.ceil(seconds*60);i++)update(1/60);render()}};render();let last=performance.now()`));
           (async()=>{
             const browser=await chromium.launch({headless:true});
             try {
@@ -38,7 +38,7 @@ jobs:
                 const errors=[];
                 page.on('pageerror',e=>errors.push(e.message));
                 const save=tag=>page.screenshot({path:'screenshots/'+name+'-'+tag+'.png'});
-                await page.goto(pathToFileURL(path.resolve('ui-review-v16.html')).href);
+                await page.goto(pathToFileURL(path.resolve('ui-review-v350.html')).href);
                 await save('01-opening');
                 assert.ok(await page.locator('#h343begin').isVisible(),'launch button must be visible on the opening portrait');
                 await page.locator('#h343begin').click();
@@ -50,7 +50,7 @@ jobs:
                 await page.waitForTimeout(900);
                 await save('03-surface');
                 assert.equal(await page.locator('#h343acid').count(),0);
-                for(const id of ['action','play','audio','camera','book','gear']){
+                for(const id of ['action','play','speedQuick','musicPicker','camera','book','gear']){
                   const r=await page.locator('#h343'+id).boundingBox();
                   assert.ok(r&&r.x>=0&&r.y>=0&&r.x+r.width<=width+1&&r.y+r.height<=height+1,id+' outside viewport');
                 }
@@ -112,6 +112,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: refinement-ui-screenshots-v16
+          name: refinement-ui-screenshots-v350
           path: screenshots/
           if-no-files-found: warn
