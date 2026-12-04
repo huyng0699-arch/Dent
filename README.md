@@ -6,12 +6,14 @@ Interactive Scientific Simulation & Oral Health Education
 
 ## HOST ZERO v0.3.5.0
 
-- Gỡ tiêu đề kỹ thuật R46/hàm dưới phải và nhãn giai đoạn bề mặt men khỏi màn hình chính ban đầu.
-- Settings ở góc trên phải, mờ nhẹ; loa và âm lượng trong Settings.
-- Nút tốc độ cạnh chạy/dừng: ×0.5 → ×1 → ×2 → ×3. Mức ×0.5 giữ nguyên tốc độ thực tế của .16.
-- Music (hai nốt nhạc) mở danh sách ba giai điệu tổng hợp nguyên bản và tùy chọn không nhạc nền; giữ hiệu ứng âm thanh riêng.
-- Tinh chỉnh minh họa nướu, nhú nướu, dây chằng nha chu và thân răng kế cận. Không thay thuật toán sinh học, hoạt cảnh mở đầu, đường biên R46 hoặc cơ chế điều trị.
-- Giữ phiên bản .16 để hồi quy; phần giải phẫu ổn định có ghi chú trong mã. Chất lượng thị giác cần kiểm tra trên GitHub Pages thật.
+- Tạm dừng được báo ngay trên nút chạy; toàn bộ hình giải phẫu và tổn thương vẫn nhìn thấy.
+- Ba lựa chọn góc nhìn trực tiếp: Toàn cảnh, Răng mục tiêu, Cận cảnh. Số phần trăm mở giải thích tiến triển trong từng giai đoạn mô phỏng.
+- Nhãn loài không lặp, tránh chồng lấn và nằm trong vùng an toàn của màn hình; tối đa 4 nhãn ở khung hẹp, 6 nhãn ở khung rộng. Luân phiên theo thời gian xem, độc lập với tốc độ sinh học.
+- Khay tác vụ có nhãn ngắn dưới biểu tượng. Settings và Music tự điều chỉnh chiều cao theo nội dung; loa và âm lượng ở trong Settings.
+- Giảm độ đậm của vân xương, men và ngà; chỉnh bờ nướu và hướng các bó collagen quanh cổ răng; làm rõ bó sợi dây chằng.
+- Làm mềm bờ hốc sâu và hình vùng mất khoáng; tăng nhận biết ma trận quanh vi cụm, giữ lớp nền bám mỏng.
+- Hồ sơ loài mở đầu bằng hình dạng, nơi sống và vai trò; bảng phân loại đầy đủ nằm trong phần chuyên sâu.
+- Tốc độ mặc định ×0.5; các mức ×1, ×2, ×3 và ba lựa chọn nhạc nền cùng tùy chọn tắt nhạc tiếp tục hoạt động.
 
 Chi tiết: [docs/refinement-v0.3.5.0.md](docs/refinement-v0.3.5.0.md).
 
@@ -62,4 +64,5 @@ Bộ kiểm tra bao gồm sinh thái ban đầu, tính tái lập, định vị 
 
 Mỗi lần đẩy `main`, workflow chạy bộ kiểm tra, đóng gói bản hiện hành và triển khai GitHub Pages. Workflow chụp ảnh giao diện là tác vụ thủ công riêng, không tự chạy.
 
-Ảnh kiểm tra nội bộ được dựng trực tiếp từ Canvas2D và SVG của ứng dụng. Trình duyệt kiểm thử chặn giao thức tệp cục bộ; vì vậy bố cục DOM/CSS, thao tác trên trình duyệt và phát âm thanh chưa được nghiệm thu trực tiếp.
+Giao diện đã được kiểm tra trực tiếp trong trình duyệt ở khung mặc định và khung hẹp 390 × 844: mở đầu, tạm dừng, góc nhìn, nhãn thao tác, Settings và hồ sơ loài. Kiểm tra hình ảnh và điều khiển không thay thế đánh giá nội dung lâm sàng hoặc nghe âm thanh.
+
