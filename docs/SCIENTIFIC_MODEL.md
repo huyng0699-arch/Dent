@@ -2,7 +2,19 @@
 
 ## Mục đích
 
-Lát cắt giúp người sử dụng liên hệ một thao tác với thay đổi trong hệ vi sinh và mô răng. Phần trình bày dùng mô tả khoa học tương tác và giáo dục sức khỏe răng miệng. Cốt mở đầu là em bé không tên, răng hàm và góc quan sát từ bên ngoài; kết thúc vẫn nằm trong các nhánh hiện có.
+Lát cắt giúp người sử dụng liên hệ một thao tác với thay đổi trong hệ vi sinh và mô răng. Phần trình bày dùng mô tả khoa học tương tác và giáo dục sức khỏe răng miệng. Cốt mở đầu là em bé không tên, răng hàm và góc quan sát từ bên ngoài; bệnh tiếp tục theo các nhánh diễn tiến có điều kiện.
+
+## Hiệu chỉnh hiện hành trong 0.3.5.0
+
+Diễn tiến quanh chóp không tự mở bảng kết quả hay buộc bắt đầu lại. Các trạng thái bệnh là các nhánh có điều kiện. Đồng thời, mất men–ngà tiếp tục nếu môi trường sâu răng còn hoạt động; thân răng mất nâng đỡ có thể sụp vỡ. Phần mất mô cứng là trạng thái không đảo ngược bằng tái khoáng hoặc giảm nhiễm khuẩn đơn thuần. Cơ sở: [NIDCR về tiến trình sâu răng](https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process).
+
+Sâu chân răng trong bản này cần tụt nướu làm lộ bề mặt cùng hoạt tính sinh acid. Tiêu chân quanh chóp được xét riêng khi viêm kéo dài và nguồn hoạt động; không gán bắt buộc cho mọi áp xe. Nghiên cứu [Vier & Figueiredo (2004), DOI 10.1111/j.1365-2591.2004.00830.x](https://doi.org/10.1111/j.1365-2591.2004.00830.x) là cơ sở cho khả năng tiêu chân đi kèm tổn thương quanh chóp, không cung cấp xác suất hoặc tốc độ mô phỏng. Hệ số và mặt cắt sụp thân/tiêu chân chỉ là lựa chọn triển khai định tính, chưa mô hình hóa cơ học gãy răng.
+
+Vi khuẩn ngà và ống tủy cập nhật vị trí theo vùng tổn thương đang mở rộng; số lượng hình bị giới hạn vì hiệu năng không giới hạn độ sâu xâm nhập. Không coi chuyển động biểu tượng là phép giải vận chuyển tế bào hay tốc độ xâm nhập đã được đo.
+
+Gai nướu được dựng theo từng khoảng kẽ; biểu mô nối, nhóm sợi nướu và các bó dây chằng nối xê măng–xương ổ có vị trí riêng. Đường dẫn lưu minh họa đi sát mặt ngoài chân răng rồi đến khe nướu hoặc niêm mạc, không khẳng định đây là đường đi duy nhất trong cơ thể. Dẫn lưu qua khe nướu không tự xác lập viêm nha chu. Đối chiếu [AAE về quan hệ tủy–nha chu](https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/05/ss01ecfe.pdf), [AAE về tổn thương nội nha–nha chu](https://www.aae.org/specialty/endodontic-periodontic-lesions/) và [McGill Histology Atlas](https://earlet.biomed.mcgill.ca/HA/html/oc_28_E.html).
+
+Các mô tả phiên bản cũ bên dưới là lịch sử phát triển. Quy tắc tự mở kết quả của 0.3.4.11 đã được bỏ trong bản hiện hành. Chi tiết thuật toán và phạm vi kiểm tra: [refinement-v0.3.5.0.md](refinement-v0.3.5.0.md).
 
 ## Đối chiếu cơ chế với y văn
 
@@ -200,4 +212,5 @@ Lượt mới tạo mã khởi tạo mới và xóa trạng thái kết quả đ
 14. [Effect of game-based teaching on the oral health of children: systematic review of randomized trials](https://pubmed.ncbi.nlm.nih.gov/39087211/).
 
 Danh pháp vi sinh được đối chiếu trong tài liệu phát triển; ứng dụng không chứa liên kết tra cứu ngoài. Danh pháp và nơi cư trú được đối chiếu thêm với [eHOMD](https://www.homd.org/taxa/taxon_table).
+
 

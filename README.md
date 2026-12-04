@@ -6,16 +6,16 @@ Interactive Scientific Simulation & Oral Health Education
 
 ## HOST ZERO v0.3.5.0
 
-- Tạm dừng được báo ngay trên nút chạy; toàn bộ hình giải phẫu và tổn thương vẫn nhìn thấy.
-- Ba lựa chọn góc nhìn trực tiếp: Toàn cảnh, Răng mục tiêu, Cận cảnh. Số phần trăm mở giải thích tiến triển trong từng giai đoạn mô phỏng.
-- Nhãn loài không lặp, tránh chồng lấn và nằm trong vùng an toàn của màn hình; tối đa 4 nhãn ở khung hẹp, 6 nhãn ở khung rộng. Luân phiên theo thời gian xem, độc lập với tốc độ sinh học.
-- Khay tác vụ có nhãn ngắn dưới biểu tượng. Settings và Music tự điều chỉnh chiều cao theo nội dung; loa và âm lượng ở trong Settings.
-- Giảm độ đậm của vân xương, men và ngà; chỉnh bờ nướu và hướng các bó collagen quanh cổ răng; làm rõ bó sợi dây chằng.
-- Làm mềm bờ hốc sâu và hình vùng mất khoáng; tăng nhận biết ma trận quanh vi cụm, giữ lớp nền bám mỏng.
-- Hồ sơ loài mở đầu bằng hình dạng, nơi sống và vai trò; bảng phân loại đầy đủ nằm trong phần chuyên sâu.
-- Tốc độ mặc định ×0.5; các mức ×1, ×2, ×3 và ba lựa chọn nhạc nền cùng tùy chọn tắt nhạc tiếp tục hoạt động.
+- Mô phỏng tiếp tục qua các nhánh quanh chóp, không tự bật bảng kết quả hoặc buộc bắt đầu lượt mới.
+- Vi khuẩn trong ngà theo cả chiều sâu và chiều rộng hốc; quần thể ống tủy tiếp tục đi xuống theo mặt tiến triển.
+- Men và ngà tiếp tục mất mô khi hoạt tính sâu răng còn duy trì, kể cả sau khi xuất hiện áp xe. Thân răng sụp vỡ dần; sâu chân bị lộ và tiêu chân do viêm được thể hiện theo điều kiện riêng.
+- Dựng lại gai nướu từng khoảng kẽ, khe nướu, biểu mô nối, nhóm sợi nướu và các bó dây chằng nối xê măng với xương ổ. Mất xương và tụt nướu chỉ gắn với tình trạng nha chu tương ứng.
+- Đường dẫn lưu trong hình đi sát mặt ngoài chân răng, hướng đến khe nướu hoặc rẽ ra niêm mạc. Đường dò nội nha đơn độc không tự đồng nghĩa với viêm nha chu.
+- Nút zoom đổi trực tiếp giữa góc tự động, cận cảnh và toàn cảnh. Tạm dừng được báo ngay trên nút chạy.
+- Nhãn loài không lặp và tránh chồng lấn; tối đa 4 nhãn ở khung hẹp, 6 nhãn ở khung rộng. Hồ sơ có phần cơ bản và chuyên sâu.
+- Settings ở góc trên, loa và âm lượng ở bên trong; Music có ba giai điệu tổng hợp và tùy chọn tắt. Tốc độ mặc định ×0.5, thêm ×1, ×2, ×3.
 
-Chi tiết: [docs/refinement-v0.3.5.0.md](docs/refinement-v0.3.5.0.md).
+Chi tiết thay đổi và giới hạn: [docs/refinement-v0.3.5.0.md](docs/refinement-v0.3.5.0.md) · [Mô hình khoa học](docs/SCIENTIFIC_MODEL.md).
 
 ## Bản quyền và quyền sử dụng / Copyright and access restrictions
 

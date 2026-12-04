@@ -1,29 +1,43 @@
 # HOST ZERO v0.3.5.0
 
-Lượt tinh chỉnh giao diện trên phiên bản hiện hành. Các thay đổi tập trung vào khả năng quan sát giải phẫu, diễn tiến tổn thương và cách đọc kiến thức.
+## Diễn tiến liên tục và vi khuẩn mô sâu
 
-## Thay đổi
+Mô phỏng không còn tự mở bảng kết quả quan sát khi đạt một nhánh quanh chóp. Các nhánh khu trú, mô hạt, đáp ứng tạo nang, áp xe, đường dò, lan rộng, biểu hiện toàn thân và hồi phục vẫn được xét theo điều kiện mô hình; không phải một chuỗi bắt buộc cho mọi tình huống. Người dùng chủ động mở thăm khám, kiến thức hoặc tạm dừng.
 
-- Bỏ lớp phủ tối ngang màn hình khi tạm dừng. Nút chạy đổi thành Tiếp tục và có nhãn Đang dừng.
-- Camera mở ba lựa chọn có trạng thái đang chọn: Toàn cảnh, Răng mục tiêu, Cận cảnh. Bộ tính tọa độ và chuyển động camera được giữ ổn định.
-- Số phần trăm mở phần giải thích: tiến triển trong giai đoạn hiện tại, bắt đầu lại từ 0% khi sang giai đoạn mới; thời gian đã rút gọn để quan sát.
-- Khay tác vụ có chữ ngắn dưới biểu tượng và giữ mô tả đầy đủ cho công nghệ hỗ trợ. Danh sách nhiều hơn sáu tác vụ được chia thành hai hàng.
-- Settings, Music, góc nhìn và phần giải thích phần trăm có chiều cao theo nội dung, giới hạn theo vùng nhìn và hỗ trợ cuộn.
-- Nhãn vi khuẩn giới hạn bốn tên khi chiều rộng nhỏ hơn 720 px, sáu tên ở khung rộng; mỗi loài có một nhãn trong khung. Vị trí tránh chồng nhau, mép màn hình, thanh điều khiển và vùng lời bình. Luân phiên mỗi năm giây thời gian xem; dừng luân phiên khi tạm dừng hoặc mở bảng. Loài vừa được chọn được ưu tiên và làm rõ sau khi đóng hồ sơ.
-- Vân men, ngà và xương giảm tương phản. Bờ nướu và nhú kẽ được làm mềm; các nét collagen đi từ vùng cổ răng vào mô liên kết thay cho các vạch đều ngang vùng nướu. Tăng độ rõ của các bó dây chằng giữa chân răng và xương ổ.
-- Vùng mất khoáng dưới bề mặt chuyển màu mềm và giảm chấm vuông. Hốc mất mô dùng đường cong và vùng tận cùng tròn hơn, với sắc nâu chuyển dần theo chiều sâu.
-- Ma trận quanh vi cụm và các liên kết ngoại bào dễ nhận biết hơn; lớp nền sát men vẫn mỏng. Phản ứng chải răng và các vùng còn sót tiếp tục do mô hình hiện có quyết định.
-- Hồ sơ cơ bản gồm hình dạng, nơi sống, vai trò và khả năng gây bệnh. Toàn bộ bảng đặc tính, cơ chế và quan hệ cộng đồng được giữ trong phần chuyên sâu.
+Quần thể ngà lưu vị trí tương đối trong vùng tổn thương và cập nhật đích khi hốc mở rộng hoặc đi sâu. Quần thể tủy cập nhật đích dọc buồng tủy và hai ống tủy theo mặt tiến triển. Chạm giới hạn số hình vi khuẩn không còn làm quần thể đứng yên ở vị trí ban đầu. Hốc và vi khuẩn dùng chung biên hình học; hình vi khuẩn được cắt theo mô tương ứng.
 
-## Phạm vi khoa học
+## Mô nha chu và đường dẫn lưu
 
-Hình thể ngoài R46, đường nối men–ngà, tủy và ống tủy, hoạt ảnh mở đầu, thuật toán bám dính/tăng trưởng, cân bằng khoáng, chải răng, diễn tiến quanh chóp, chỉ định và tác động can thiệp được giữ ổn định. Việc làm mềm đường vẽ hốc sâu không đổi hàm chiều rộng hoặc độ sâu dùng cho mô hình.
+Mỗi khoảng kẽ có một gai nướu dưới vùng tiếp xúc. Khe nướu, biểu mô nối và mô liên kết được thể hiện riêng. Nhóm sợi răng–nướu, xương ổ–nướu, vòng và xuyên vách được tách khỏi hệ bó dây chằng mào xương ổ, ngang, chéo, chóp và liên chân. Sợi vòng được biểu diễn bằng nét chiếu giản lược trong mặt cắt dọc. Bó dây chằng chỉ nằm giữa bề mặt xê măng và xương còn lại; vùng mất xương và tụt nướu thay đổi theo trạng thái nha chu.
 
-Các sợi, vi khuẩn, màu mô và kích thước vẫn là minh họa định tính trong mặt cắt 2D. Khung thời gian và phần trăm phục vụ quan sát tiến trình mô phỏng.
+Đường dẫn lưu đi gần mặt ngoài chân răng trong hình chiếu, tiếp tục đến khe nướu hoặc rẽ ra niêm mạc gần mào xương. Đây là một đường minh họa, không khẳng định mọi đường dò lâm sàng đều chạy dọc toàn bộ dây chằng. Đường dò nội nha đơn độc và bệnh nha chu có mất bám dính được theo dõi riêng.
 
-## Kiểm tra
+## Mất mô sau tổn thương quanh chóp
 
-Bộ hồi quy hiện hành kiểm tra cú pháp, tốc độ, âm thanh, ba góc nhìn, các khối thuật toán ổn định, bố trí nhãn ở nhiều tỷ lệ màn hình, luân phiên nhãn theo thời gian xem, lựa chọn camera và tính đầy đủ của hai mươi hồ sơ loài.
+Một bộ trạng thái mất mô cứng chạy song song với thuật toán quanh chóp. Hoạt tính sinh acid trong mô hình có thể tiếp tục làm rộng vùng mất men–ngà và gây sụp phần thân răng mất nâng đỡ. Biofilm không còn nằm lơ lửng trên phần thân đã mất; vi khuẩn phù hợp được chuyển xuống vùng ngà hoặc rời bề mặt.
 
-Đã kiểm tra giao diện trực tiếp trong trình duyệt ở khung mặc định và 390 × 844 cho mở đầu, trạng thái tạm dừng, toàn cảnh giải phẫu, menu tác vụ, Settings và hồ sơ loài. Việc phát âm thanh cần được đánh giá bằng nghe riêng; ảnh giao diện không xác nhận chất lượng âm thanh.
+Sâu chân răng chỉ được tích lũy khi có bề mặt chân bị lộ do tụt nướu và điều kiện sinh acid. Tiêu chân quanh chóp cần viêm kéo dài, nguồn hoạt động và tính nhạy cảm của tình huống; không xuất hiện mặc định sau mọi áp xe. Hình mất mô, vi khuẩn ống tủy và đường dẫn lưu được điều chỉnh theo phần chân còn lại. Kiểm soát nguồn không làm mô cứng đã mất tự mọc lại.
 
+Các hệ số mất men/ngà, mức sụp thân, sâu chân và tiêu chân là tham số quan sát định tính. Chúng chưa được hiệu chuẩn để dự báo thời gian, nguy cơ gãy hoặc mức mất mô ở người. Hình này không giải mô hình cơ sinh học của gãy răng. Giảm tải viêm quanh chóp và giảm hoạt tính sâu răng là các quá trình khác nhau; phần can thiệp hiện vẫn dùng phép giản lược của mô hình giáo dục.
+
+## Giao diện
+
+- Nút zoom đổi trực tiếp góc tự động → cận cảnh → toàn cảnh, không mở bảng chọn góc nhìn.
+- Tạm dừng hiển thị trên nút chạy, giữ toàn bộ vùng giải phẫu để quan sát.
+- Nhãn loài tối đa 4 ở khung hẹp và 6 ở khung rộng, không trùng loài hoặc chồng nhau; luân phiên theo thời gian xem.
+- Settings và Music có chiều cao theo nội dung. Khay tác vụ có chú thích ngắn. Hồ sơ loài giữ phần cơ bản và chuyên sâu.
+- Lời bình luân phiên các hiện tượng quanh chóp và mất mô cứng đang có; nội dung đầy đủ nằm trong kho tri thức.
+
+Hình thể nền R46, hoạt ảnh mở đầu, thuật toán bám dính/tăng trưởng bề mặt, chải răng, cân bằng khoáng sớm và trọng số chuyển nhánh quanh chóp được giữ. Bản này bổ sung diễn tiến mất mô cứng và sửa tọa độ vi khuẩn; không còn được mô tả là chỉ thay đổi giao diện.
+
+## Kiểm tra và nguồn đối chiếu
+
+Bộ kiểm tra hiện hành bao gồm chuyển góc trực tiếp, giới hạn nhãn, hai mươi hồ sơ loài, quần thể sâu theo hốc khi đã đủ số lượng, diễn tiến qua mốc quan sát không bật bảng, mất mô tiếp diễn sau quanh chóp, điều kiện sâu/tiêu chân, vị trí đường dẫn lưu và gai nướu. Kiểm tra mã xác nhận các ràng buộc triển khai; không chứng nhận tính đúng lâm sàng hoặc hiệu chuẩn định lượng.
+
+Nguồn giải phẫu và bệnh sinh:
+
+- [McGill Histology Atlas: periodontal ligament](https://earlet.biomed.mcgill.ca/HA/html/oc_28_E.html).
+- [AAE: Pulpal and periodontal relationships](https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/05/ss01ecfe.pdf).
+- [AAE: Endodontic Periodontic Lesions](https://www.aae.org/specialty/endodontic-periodontic-lesions/).
+- [NIDCR: The Tooth Decay Process](https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process).
+- Vier & Figueiredo (2004), *Internal apical resorption and its correlation with type of apical lesion*, DOI [10.1111/j.1365-2591.2004.00830.x](https://doi.org/10.1111/j.1365-2591.2004.00830.x). Mẫu nghiên cứu chọn từ các chóp bệnh lý đã nhổ; không dùng tỷ lệ của mẫu để gán xác suất lâm sàng cho mô phỏng.

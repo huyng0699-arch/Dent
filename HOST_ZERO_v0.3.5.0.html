@@ -212,11 +212,7 @@ body{display:block;min-height:0}
 #hz343 .tray .ib small{font:550 12px/1.1 system-ui;white-space:nowrap}
 #hz343.tray-open .learn{bottom:calc(164px + env(safe-area-inset-bottom))}
 #hz343.tray-open.tray-tall .learn{bottom:calc(232px + env(safe-area-inset-bottom))}
-#hz343 #h343panel:is([data-kind=settings],[data-kind=music],[data-kind=camera],[data-kind=progress]){top:auto;bottom:calc(82px + env(safe-area-inset-bottom));height:auto;max-height:calc(100dvh - 106px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(520px,calc(100% - 32px))}
-#hz343 .viewChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#hz343 .viewChoice{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 5px;border:1px solid #dfc8bb;border-radius:11px;background:#fff4eb;font:600 14px/1.4 system-ui}
-#hz343 .viewChoice svg{width:27px;height:27px}
-#hz343 .viewChoice[aria-pressed=true]{background:#f5ded3;border-color:#b9807c}
+#hz343 #h343panel:is([data-kind=settings],[data-kind=music],[data-kind=progress]){top:auto;bottom:calc(82px + env(safe-area-inset-bottom));height:auto;max-height:calc(100dvh - 106px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(520px,calc(100% - 32px))}
 #hz343 .basicFacts{display:grid;gap:14px;margin:4px 0 20px}
 #hz343 .basicFacts>div{padding-bottom:12px;border-bottom:1px solid #ead9ce}
 #hz343 .basicFacts dt{font:600 13px/1.5 system-ui;color:#a16c65}
@@ -230,11 +226,10 @@ body{display:block;min-height:0}
  #hz343 .tray .ib small{font-size:10.5px}
  #hz343.tray-open .learn{bottom:calc(149px + env(safe-area-inset-bottom))}
  #hz343.tray-open.tray-tall .learn{bottom:calc(209px + env(safe-area-inset-bottom))}
- #hz343 .viewChoice{font-size:13px;padding:12px 3px}
  #hz343 .bar #h343percent{height:41px}
 }
 @media(orientation:landscape) and (max-height:560px){
- #hz343 #h343panel:is([data-kind=settings],[data-kind=music],[data-kind=camera],[data-kind=progress]){bottom:58px;max-height:calc(100dvh - 70px)}
+ #hz343 #h343panel:is([data-kind=settings],[data-kind=music],[data-kind=progress]){bottom:58px;max-height:calc(100dvh - 70px)}
  #hz343 .tray .ib{height:50px}
  #hz343.tray-open .learn{bottom:112px}
  #hz343.tray-open.tray-tall .learn{bottom:166px}
@@ -572,6 +567,13 @@ function releaseSurfaceCell(c){
  if(S.surfaceFlux.length<14)S.surfaceFlux.push({c,p:[[c.x,c.y],[c.x+(left?-18:18),c.y-16],[left?L-28:R+28,77]],u:0,d:rand(1.6,2.8),outgoing:true});
 }
 function contactSurface(a){
+ if(!surfaceSupported(a.c.x)){
+  const c=a.c;if(S.level>=3&&!S.sourceControlled&&atlas[c.id].habitats.includes(1)&&S.cells.filter(q=>q.zone===1).length<zoneCapacity(1)){
+   const r=dentinRange(),u=(ecologyHash(Math.floor(c.phase*10000)+c.id)%997)/997;
+   c.zone=1;c.age=0;c.route={p:[[c.x,c.y],[S.lesionX,mix(r.top,r.bottom,u)]],u:0,d:2.4};
+   captureDentinSite(c,c.route.p.at(-1));S.cells.push(c);return true;
+  }releaseSurfaceCell(c);return false;
+ }
  const c=a.c;if(S.cells.filter(c=>c.zone===0).length>=zoneCapacity(0)||S.brush||sealantAt(c.x)>.3||interpolate(S.pellicle,c.x)<.12||random()>adhesionAffinity(c.id,c.x)){releaseSurfaceCell(c);return false}
  const slot=surfaceSlot(c.x,c.y);if(!slot){releaseSurfaceCell(c);return false}c.settling={x:c.x,y:c.y};c.x=slot.x;c.y=slot.y;
  c.adhesion='reversible';c.adhesionAge=0;c.bindingTarget=rand(1.4,3);c.bindingProgress=0;c.age=0;c.colony=++S.colonySerial;physiology(c);S.cells.push(c);colonizationEvent('contact',c);return true;
@@ -707,6 +709,7 @@ function matrixEdges(cells){
  }return edges;
 }
 function drawBiofilm(){
+ g.save();const supported=new Path2D();for(let x=L;x<R;x+=4)if(surfaceSupported(x+2))supported.rect(x,-120,4,610);g.clip(supported);
  g.save();g.beginPath();
  for(let x=L;x<=R;x+=2){const y=surface(x)-.55;x===L?g.moveTo(x,y):g.lineTo(x,y)}
  g.strokeStyle='#d7b989';g.lineWidth=.65;g.globalAlpha=interpolate(S.pellicle,S.lesionX)*.48;g.stroke();g.restore();
@@ -728,7 +731,7 @@ function drawBiofilm(){
   else{g.moveTo(A[0],A[1]);g.quadraticCurveTo((A[0]+B[0])/2,(A[1]+B[1])/2-.9,B[0],B[1]);g.strokeStyle='#c3b18e';g.lineWidth=1.15+e.eps*.65}
    const stroke=g.strokeStyle,lw=g.lineWidth;g.strokeStyle='#d1c4a88c';g.lineWidth=lw+2.6;g.stroke();g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();g.restore();
  }g.restore();
- if(S.fluorideGlow>0){g.globalAlpha=Math.min(.75,S.fluorideGlow*.35);for(let i=0;i<35;i++){const x=L+(i*17)%(R-L);oval(g,x,surface(x)+1,2,1,'#b8e7d5')}g.globalAlpha=1}
+ if(S.fluorideGlow>0){g.globalAlpha=Math.min(.75,S.fluorideGlow*.35);for(let i=0;i<35;i++){const x=L+(i*17)%(R-L);oval(g,x,surface(x)+1,2,1,'#b8e7d5')}g.globalAlpha=1}g.restore();
 }
 function colonizationHint(){
  const attached=S.cells.filter(stableSurface),matrix=S.eps.reduce((a,b)=>a+b,0)/27;
@@ -799,9 +802,16 @@ function camera(dt){
 function regionLabels(){
  if(S.scale>.65)return;for(const t of regionAnatomy){const p=project(t.x,124);g.textAlign='center';txt(g,'R'+toothFDI(t.id),p[0],Math.max(64,p[1]),'#80515e',12);g.textAlign='start';const a=project(t.x-70,300),b=project(t.x+70,860);tissueHits.push({x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(b[0]-a[0]),h:Math.abs(b[1]-a[1]),tissue:'tooth'+t.id})}
 }
+function anatomyLabelEntries(){
+ const enamelY=Math.max(220,tissueCutY(40)+9),dentinY=Math.max(300,tissueCutY(130)+9);
+ const dentinInCavity=dentinY<=S.front&&Math.abs(130-S.lesionX)<cavityHalfWidth(dentinY)+5;
+ const entries=[['NGÀ','dentin',dentinInCavity||dentinY>365?113:130,dentinInCavity||dentinY>365?520:dentinY,181],['NƯỚU','gingiva',310,340+gingivalRecession(1)*.5,173],['XÊ MĂNG','cementum',263,535,276],['DÂY CHẰNG','pdl',275,605,310],['XƯƠNG Ổ','bone',315,690,369],['TỦY','pulp',180,420,227]];
+ if(enamelY<dej(40)-5)entries.unshift(['MEN','enamel',40,enamelY,125]);
+ return entries;
+}
 function anatomyLabels(){
  tissueHits=[];if(S.view!==2)return;
- const entries=[['MEN','enamel',40,220,125],['NGÀ','dentin',130,300,181],['NƯỚU','gingiva',310,340,173],['XÊ MĂNG','cementum',263,535,276],['DÂY CHẰNG','pdl',275,605,310],['XƯƠNG Ổ','bone',315,690,369],['TỦY','pulp',180,420,227]];
+ const entries=anatomyLabelEntries();
  const occupied=[];
  for(const [name,id,x,y,Y] of entries){const p=project(x,y);if(p[1]<55||p[1]>470)continue;g.font='10px system-ui';const w=g.measureText(name).width+14,X=p[0]>W/2?W-w-14:14;
  let yy=null;for(const dy of [0,28,-28,56,-56,84,-84,112,-112]){const q=clamp(Y+dy,78,420),box={x:X-3,y:q-18,w:w+6,h:28};if(!occupied.some(b=>box.x<b.x+b.w+3&&box.x+box.w+3>b.x&&box.y<b.y+b.h+3&&box.y+box.h+3>b.y)){occupied.push(box);yy=q;break}}
@@ -860,6 +870,7 @@ let S,panel='',collected=new Set(),hits=[],anchors=new Map(),drag=null,trayKey='
 const bin=x=>clamp(Math.floor((x-L)/(R-L)*27),0,26),bx=i=>L+(i+.5)*(R-L)/27;
 function world(){return {
 time:0,level:0,p:0,hold:0,lesionX:180,front:ENTRY,necrosis:0,abscess:0,systemic:0,cells:[],food:[],particles:[],white:[],proteins:[],fills:[],
+tissue:{age:0,enamel:0,dentin:0,collapse:0,rootCaries:[0,0],resorption:[0,0],lastDrive:0},
 loose:new Float32Array(27),eps:new Float32Array(27),mature:new Float32Array(27),acid:new Float32Array(27),
 ph:7,gaugePh:7,substrate:.18,acidTime:0,regrow:0,lastBrush:0,growthClock:0,meal:0,mealPulse:0,wave:0,coverage:0,
 water:0,sleep:0,brush:0,brushQueue:false,fluoride:0,fluorideGlow:0,community:false,rinse:false,varnish:false,control:0,bloom:0,bloomDelay:0,bloomClock:0,
@@ -884,11 +895,146 @@ function protection(){return clamp(S.fluoride*.53+(S.community?.16:0)+(S.rinse?.
 function syncDepth(){let e=surface(S.lesionX),d=dej(S.lesionX);S.front=S.level<2?e:S.level===2?mix(e+2,d,S.p):S.level===3?mix(d,410,S.p):S.level===4?mix(410,825,S.p):825}
 function width(y,x,level,p){let e=surface(x),d=dej(x);if(y<d){let u=clamp((y-e)/(d-e),0,1),m=level>2?1:smooth(p);return Math.max(1,(3.1+6.2*m)*(1-.48*u)+Math.sin(y*.24)*.65)}let u=clamp((y-d)/(410-d),0,1);return 5+(35+65*(level>3?1:p))*smooth((y-d)/28)*Math.pow(Math.max(0,Math.sin(Math.PI*u)),.75)}
 function opening(y){return Math.min(width(y,S.lesionX,S.level,S.p),Math.max(0,(S.front-y)*1.3))}
+function cavityHalfWidth(y,x=S.lesionX,level=S.level,p=S.p,depth=S.front){
+ const e=surface(x),end=Math.max(e+2,Math.min(depth,410));if(y<e||y>end)return 0;
+ const cap=Math.min(18,(end-e)*.45),t=S.tissue;
+ const extension=t&&level>=3?(y<dej(x)?t.enamel*(14+108*(1-clamp((y-e)/(dej(x)-e),0,1))):t.dentin*(20+60*Math.sin(Math.PI*clamp((y-dej(x))/(410-dej(x)),0,1)))):0;
+ return (width(y,x,level,p)+extension)*Math.sqrt(clamp((end-y)/Math.max(.1,cap),0,1));
+}
+function dentinRange(){
+ const top=Math.max(dej(S.lesionX)+4,tissueCutY(S.lesionX)+5);return {top,bottom:Math.max(top+1,Math.min(402,S.front-5))};
+}
+function captureDentinSite(c,target){
+ const r=dentinRange(),span=Math.max(1,cavityHalfWidth(target[1])-3);
+ c.dentinSite={depth:clamp((target[1]-r.top)/(r.bottom-r.top),0,1),side:clamp((target[0]-S.lesionX)/span,-.82,.82)};
+}
+function dentinTarget(c){
+ const r=dentinRange(),y=mix(r.top,r.bottom,c.dentinSite.depth),span=Math.max(0,cavityHalfWidth(y)-3);
+ return [S.lesionX+c.dentinSite.side*span,y];
+}
+function updateDeepCells(dt){
+ if(S.level<3)return;
+ for(const c of S.cells){
+  if(c.zone===2&&!c.sealed){
+   const initial=c.route?c.route.p.at(-1):[c.x,c.y],side=initial[0]<180?-1:1;
+   if(!c.pulpSite)c.pulpSite={depth:clamp((initial[1]-414)/Math.max(1,Math.min(814,S.front-5)-414),0,1),side,offset:clamp(initial[0]-canal(initial[1],side),-3,3)};
+   const site=c.pulpSite,loss=S.tissue?.resorption[site.side<0?0:1]||0,bottom=Math.max(415,Math.min(814,S.front-5,837-68*loss));
+   const y=mix(414,bottom,site.depth),target=[canal(y,site.side)+site.offset,y];
+   if(c.route){
+    c.route.u+=dt/c.route.d;const track=[[180,413]];if(y>490)track.push([180,490]);if(y>590)track.push([180+site.side*52,590]);track.push(target);
+    [c.x,c.y,c.a]=pos(track,smooth(c.route.u));if(c.route.u>=1)c.route=null;
+   }else{const follow=1-Math.exp(-dt*2.6);c.x=mix(c.x,target[0],follow);c.y=mix(c.y,target[1],follow)}
+   c.y=clamp(c.y,414,bottom);c.x=canal(c.y,site.side)+clamp(c.x-canal(c.y,site.side),-3,3);continue;
+  }
+  if(c.zone!==1||c.sealed)continue;
+  if(!c.dentinSite)captureDentinSite(c,c.route?c.route.p.at(-1):[c.x,c.y]);
+  const target=dentinTarget(c);
+  if(c.route){
+   c.route.u+=dt/c.route.d;const start=c.route.p[0],r=dentinRange();
+   const track=[start,[S.lesionX,r.top],[mix(S.lesionX,target[0],.45),mix(r.top,target[1],.55)],target];
+   [c.x,c.y,c.a]=pos(track,smooth(c.route.u));if(c.route.u>=1)c.route=null;
+  }else{
+   const follow=1-Math.exp(-dt*2.6);c.x=mix(c.x,target[0],follow);c.y=mix(c.y,target[1],follow);
+  }
+  const r=dentinRange();c.y=clamp(c.y,r.top,r.bottom);
+  const span=Math.max(0,cavityHalfWidth(c.y)-2);c.x=S.lesionX+clamp(c.x-S.lesionX,-span,span);
+ }
+}
+const rootOuterPoints=[[62,342],[69,380],[80,430],[89,470],[94,560],[98,655],[102,755],[108,808],[117,831],[128,838]];
+function rootSurfaceX(y,side=-1){
+ y=clamp(y,342,838);let x=128;
+ for(let i=1;i<rootOuterPoints.length;i++){const a=rootOuterPoints[i-1],b=rootOuterPoints[i];if(y<=b[1]){x=mix(a[0],b[0],(y-a[1])/(b[1]-a[1]));break}}
+ return side<0?x:360-x;
+}
+function gingivalRecession(side){
+ const e=S?.ending;if(!e?.hasPeriodontitis)return 0;
+ return clamp((e.periodontal[side<0?'left':'right']-.18)*100,0,82);
+}
+function alveolarCrestY(side){
+ const e=S?.ending;return 413+(e?.hasPeriodontitis?e.periodontal[side<0?'left':'right']*135:0);
+}
+function tissueCutY(x){
+ const c=S.tissue?.collapse||0;if(c<.001)return surface(x)-2;
+ const spread=24+210*smooth(c),edge=Math.max(smooth((spread-Math.abs(x-S.lesionX))/70),smooth((c-.82)/.18));
+ return mix(surface(x)-2,343+1.8*Math.sin(x*.18),smooth(c)*edge);
+}
+function surfaceSupported(x){
+ if(tissueCutY(x)>=surface(x)+2)return false;
+ if(S.level<2||S.sourceControlled)return true;
+ return Math.abs(x-S.lesionX)>cavityHalfWidth(surface(x)+2)+2;
+}
+function detachUnsupportedBiofilm(){
+ if(S.level<2&&!S.tissue?.collapse)return;let deepCount=S.cells.filter(c=>c.zone===1).length;
+ S.cells=S.cells.filter(c=>{
+  if(c.zone!==0||c.sealed||surfaceSupported(c.x))return true;
+  if(!S.sourceControlled&&atlas[c.id].habitats.includes(1)&&deepCount<zoneCapacity(1)){
+   const old=[c.x,c.y],r=dentinRange(),u=(ecologyHash((c.colony||c.id+1)*73856093)%997)/997;
+   c.zone=1;c.adhesion=undefined;c.birth=null;c.settling=null;c.route={p:[old,[S.lesionX,mix(r.top,r.bottom,u)]],u:0,d:2.2+u};
+   captureDentinSite(c,c.route.p.at(-1));deepCount++;return true;
+  }
+  releaseSurfaceCell(c);return false;
+ });
+ for(let i=0;i<27;i++)if(!surfaceSupported(bx(i))){S.pellicle[i]=0;S.eps[i]=0;S.mature[i]=0;S.loose[i]=0}
+}
+/* Independent hard-tissue progression: rates are qualitative viewing parameters. */
+function updateTissueDamage(dt){
+ const t=S.tissue;if(!t||S.treatment)return;
+ const acidLoad=S.cells.filter(c=>c.zone===1&&!c.sealed).reduce((n,c)=>n+atlas[c.id].acid,0)/35;
+ const deepDrive=clamp(acidLoad*S.substrate/(S.substrate+.24)-protection()*.65,0,1);
+ const drive=Math.max(0,mineralDrive(),deepDrive);t.lastDrive=drive;
+ if(S.level>=3&&!S.sourceControlled){
+  t.age+=dt;t.enamel=clamp(t.enamel+dt*drive*.0022,0,1);t.dentin=clamp(t.dentin+dt*drive*.0025,0,1);
+  t.collapse=Math.max(t.collapse,smooth((t.dentin-.18)/.65)*(.35+.65*t.enamel));
+ }
+ if(S.ending.active){
+  for(let i=0;i<2;i++){
+   const f=S.ending.foci[i],susceptibility=(ecologyHash((S.seed||runSeed)^Math.imul(i+3,0x45d9f3b))%1000)/1000;
+   const inflammatory=S.ending.age>55&&endingSourcesActive()?Math.max(0,f.inflammation-.38):0;
+   if(susceptibility>.28)t.resorption[i]=clamp(t.resorption[i]+dt*inflammatory*.0014*susceptibility,0,.78);
+   const exposure=clamp((gingivalRecession(i===0?-1:1)-10)/50,0,1);
+   if(exposure>0)t.rootCaries[i]=clamp(t.rootCaries[i]+dt*drive*exposure*.0012,0,1);
+  }
+ }
+ detachUnsupportedBiofilm();
+}
+function rootCariesShape(i){
+ const side=i===0?-1:1,c=S.tissue.rootCaries[i],recession=gingivalRecession(side),y=342+recession*.42;
+ return {x:rootSurfaceX(y,side)+side*(3+7*c),y,rx:5+20*c,ry:8+Math.min(40,recession*.48)*c};
+}
+function hardTissueMask(){
+ const t=S.tissue;if(!t||t.collapse<.001&&t.resorption.every(v=>v<.002)&&t.rootCaries.every(v=>v<.004))return null;
+ const q=new Path2D();q.rect(-280,-150,1020,1700);
+ if(t.collapse>.001){
+  const cut=new Path2D();cut.moveTo(L-2,-120);cut.lineTo(R+2,-120);
+  for(let x=R+2;x>=L-2;x-=2)cut.lineTo(x,tissueCutY(clamp(x,L,R)));
+  cut.closePath();q.addPath(cut);
+ }
+ for(let i=0;i<2;i++){
+  const loss=t.resorption[i];if(loss>=.002){const p=new Path2D();p.ellipse(i===0?128:232,846,19+13*loss,5+68*loss,0,0,T);q.addPath(p)}
+  if(t.rootCaries[i]>=.004){const s=rootCariesShape(i),p=new Path2D();p.ellipse(s.x,s.y,s.rx,s.ry,0,0,T);q.addPath(p)}
+ }
+ return q;
+}
+let frameHardMask=null,frameCavity=null;
+function clipHardTissue(){const mask=frameHardMask||hardTissueMask();if(mask)g.clip(mask,'evenodd')}
+function drawRootTissueLoss(){
+ const t=S.tissue;if(!t)return;
+ for(let i=0;i<2;i++){
+  const c=t.rootCaries[i];if(c>.004){
+   const s=rootCariesShape(i);
+   g.save();g.clip(outer);oval(g,s.x,s.y,s.rx,s.ry,'#75573f','#bc9a74');g.restore();
+  }
+  const r=t.resorption[i];if(r>.02){
+   const x=i===0?128:232,y=841-68*r;
+   path(g,'M'+(x-13)+' '+(y+5)+' Q'+(x-7)+' '+(y-3)+' '+x+' '+(y+2)+' Q'+(x+7)+' '+(y-3)+' '+(x+13)+' '+(y+5),null,'#b89177',1.1);
+  }
+ }
+}
 function zone(){return S.level<3?0:S.level===3?1:S.level===4?2:S.level===5?3:4}
 function waveLegacy(z){
  if(S.sourceControlled||!z)return;let pool=habitatPool(z),existing=S.cells.filter(c=>c.zone===z),cap=zoneCapacity(z);if(!pool.length||existing.length>=cap)return;
  for(let i=0;i<Math.min(9,cap-existing.length);i++){let p,x,y,X=S.lesionX;
- if(z===1){if(S.front<dej(X)+9)continue;y=rand(dej(X)+4,Math.max(dej(X)+5,Math.min(402,S.front-5)));x=X+rand(-.8,.8)*opening(y);p=[[X,dej(X)],[x,y]]}
+  if(z===1){if(S.front<dej(X)+9)continue;const range=dentinRange();y=rand(range.top,range.bottom);x=X+rand(-.8,.8)*Math.max(0,cavityHalfWidth(y)-3);p=[[X,Math.max(dej(X),tissueCutY(X))],[x,y]]}
  if(z===2){let side=i%2?1:-1;y=rand(414,Math.max(415,Math.min(814,S.front-5)));x=canal(y,side)+rand(-3,3);p=[[180,413]];if(y>490)p.push([180,490]);if(y>590)p.push([180+side*52,590]);p.push([x,y])}
  if(z===3)p=[[128,824],[128+rand(-7,7),rand(836,854)]];
  if(z===4){let a=rand(0,T),r=rand(1,Math.max(2,S.abscess*.65));p=[[128,840],[128+Math.cos(a)*r,840+S.abscess*.35+Math.sin(a)*r*.65]]}
@@ -926,14 +1072,14 @@ function update(dt){
  if(S.mealPulse>(S.control>0?25:7)&&!S.sleep&&!S.brush&&S.regrow===0){S.mealPulse=0;S.substrate=Math.min(1,S.substrate+.65);S.sucrose=Math.min(1,S.sucrose+.3)}
  if(S.meal>(S.control>0?7:1.5)&&!S.sleep&&!S.brush&&S.regrow===0){S.meal=0;if(S.food.length<24)addFood(1)}
  if(S.wave>3.2){S.wave=0;if(S.level>=3)wave(zone());if(S.level>3)wave(1);if(S.level>4&&random()<.6)wave(2)}
- for(let f of S.food){if(!f.landed){f.y+=f.v*dt;let y=surface(f.x)-Math.max(3,height(f.x)*.6);if(f.y>=y){f.y=y;f.landed=true}}else{f.life-=dt*(.4+height(f.x)*.06);f.size-=dt*.25}if(S.water)f.life-=dt*4}S.food=S.food.filter(f=>f.life>0&&f.size>.4);
+  for(let f of S.food){const landing=surfaceSupported(f.x)?surface(f.x):Math.max(tissueCutY(f.x),dentinRange().top);if(!f.landed){f.y+=f.v*dt;let y=landing-Math.max(3,height(f.x)*.6);if(f.y>=y){f.y=y;f.landed=true}}else{if(landing>surface(f.x)+2)f.y=mix(f.y,landing-3,1-Math.exp(-dt*5));f.life-=dt*(.4+height(f.x)*.06);f.size-=dt*.25}if(S.water)f.life-=dt*4}S.food=S.food.filter(f=>f.life>0&&f.size>.4);
  updateBrush(dt);updateColonization(dt);
- for(let c of S.cells){if(!c.route)continue;c.route.u+=dt/c.route.d;[c.x,c.y,c.a]=pos(c.route.p,smooth(c.route.u));if(c.zone===1){c.y=Math.min(c.y,S.front);c.x=S.lesionX+clamp(c.x-S.lesionX,-opening(c.y)*.9,opening(c.y)*.9)}if(c.route.u>=1)c.route=null}
- biofilm(dt);progress(dt);immunity(dt);
+  for(let c of S.cells){if(!c.route||c.zone===1||c.zone===2)continue;c.route.u+=dt/c.route.d;[c.x,c.y,c.a]=pos(c.route.p,smooth(c.route.u));if(c.route.u>=1)c.route=null}
+  biofilm(dt);progress(dt);updateTissueDamage(dt);updateDeepCells(dt);immunity(dt);
  if(S.treatment){let t=S.treatment;t.time+=dt;if(t.time>=t.duration){S.treatment=null;finishTreatment(t)}}
  if(S.ph<5.5&&random()<dt*2){let x=S.lesionX+rand(-25,25);particle(x,surface(x)-rand(1,5),'#e2b77b',rand(-3,3),-2)}
  for(let p of S.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}S.particles=S.particles.filter(p=>p.life>0);
- for(let b of S.blood)b.u=(b.u+b.v*dt)%1;recordHistory();syncTray();maybePresentEnding()
+  for(let b of S.blood)b.u=(b.u+b.v*dt)%1;recordHistory();syncTray()
 }
 /* Improved matrix: irregular boundaries, channels and different layers */
 const undulation=x=>1+.10*Math.sin(x*.23)+.065*Math.cos(x*.51)+.04*Math.sin(x*.95);
@@ -949,7 +1095,7 @@ function drawBand(fn,col1,col2,base=()=>0){
 
 const spots=Array.from({length:190},()=>[sr()*2-1,sr(),sr(),1+sr()*1.5]);
 function cavityPath(x,level,p,depth){
- const e=surface(x),end=Math.max(e+2,Math.min(depth,410)),cap=Math.min(18,(end-e)*.45),w=y=>width(y,x,level,p)*Math.sqrt(clamp((end-y)/Math.max(.1,cap),0,1));
+ const e=surface(x),end=Math.max(e+2,Math.min(depth,410)),w=y=>cavityHalfWidth(y,x,level,p,depth);
  const n=Math.max(2,w(e)),points=[[x-n,e-3]],steps=Math.max(3,Math.ceil((end-e)/4));
  for(let i=0;i<=steps;i++){const y=mix(e,end,i/steps),r=w(y);points.push([x-r+Math.sin(y*.15)*Math.min(.7,r*.18),y])}
  for(let i=steps-1;i>=0;i--){const y=mix(e,end,i/steps),r=w(y);points.push([x+r+Math.cos(y*.13)*Math.min(.7,r*.18),y])}
@@ -966,7 +1112,7 @@ function drawLesion(){
   g.save();g.clip(enamel);g.clip(p);let z=g.createRadialGradient(x,y+d*.35,2,x,y+d*.35,d*.8);z.addColorStop(0,'#fffef1');z.addColorStop(.55,'#fffef0bc');z.addColorStop(1,'#f8f8e700');g.globalAlpha=.2+.55*k;rect(g,x-r,y-2,r*2,d+4,z);g.globalAlpha=.12+.10*k;for(let a of spots)if(a[2]<=k)oval(g,x+a[0]*r*.8,y+a[1]*d,a[3]*.6,a[3]*.45,a[2]>.3?'#fffef5':'#a8b9a8');g.restore()
  }
  if(S.level<2)return;
-  let q=cavityPath(x,S.level,S.p,S.front);g.save();g.clip(outer);g.lineJoin='round';g.strokeStyle=S.level===2?'#c0bdac':'#b89a7580';g.lineWidth=S.level===2?2:4.5;g.stroke(q);
+  let q=frameCavity||cavityPath(x,S.level,S.p,S.front);g.save();g.clip(outer);g.lineJoin='round';g.strokeStyle=S.level===2?'#c0bdac':'#b89a7580';g.lineWidth=S.level===2?2:4.5;g.stroke(q);
   const decay=g.createLinearGradient(x,e,x,Math.min(S.front,410));decay.addColorStop(0,'#725540');decay.addColorStop(.55,'#564333');decay.addColorStop(1,'#44382f');g.fillStyle=decay;g.fill(q);g.clip(q);
   for(let y=e;y<Math.min(S.front,410);y+=7)for(let X=x-100;X<x+100;X+=8)if(Math.sin(X*7+y*13)>.6)oval(g,X,y,.7,1.2,'#c7a57a28');g.restore()
 }
@@ -976,7 +1122,15 @@ function cellPos(c){const from=c.birth||c.settling,u=from?smooth(c.age/(c.birth?
 function entities(){
  drawColonization();
  for(let f of S.food){oval(g,f.x,f.y,f.size*.6,f.size*.5,'#d3b479');oval(g,f.x-1,f.y-1,1.3,1,'#fae4b0')}
- for(let c of S.cells){if(Math.abs(c.y-S.cy)>H/(2*S.scale)+40)continue;let [x,y]=cellPos(c),j=Math.sin(S.time*1.5+c.phase),s=mix(.46,1,smooth(c.age/1.15)),div=c.division>0?.12*Math.sin(c.division/.9*Math.PI):0;g.save();g.translate(x+j*.5,y+j*.3);g.rotate(c.a+j*.05);const visualScale=c.zone===0?(atlas[c.id].form==='chain'?.39:atlas[c.id].form==='branch'?.43:.48):.8;g.scale(s*(1+div)*visualScale,s*visualScale);if(c.adhesion==='reversible')g.globalAlpha=.65;if(c.bonus)g.globalAlpha=Math.min(1,c.life/1.5);g.drawImage(sprites[c.id][c.variant],-18,-12,36,24);g.restore()}
+ for(let c of S.cells){
+  if(Math.abs(c.y-S.cy)>H/(2*S.scale)+40)continue;
+  const [x,y]=cellPos(c),j=Math.sin(S.time*1.5+c.phase),s=mix(.46,1,smooth(c.age/1.15)),div=c.division>0?.12*Math.sin(c.division/.9*Math.PI):0;
+  g.save();if(c.zone===1){g.clip(outer);g.clip(frameCavity||cavityPath(S.lesionX,S.level,S.p,S.front));clipHardTissue()}else if(c.zone===2){g.clip(pulp);clipHardTissue()}
+  g.translate(x+j*.5,y+j*.3);g.rotate(c.a+j*.05);
+  const visualScale=c.zone===0?(atlas[c.id].form==='chain'?.39:atlas[c.id].form==='branch'?.43:.48):c.zone===1?Math.min(.8,Math.max(.34,cavityHalfWidth(c.y)/14)):.8;
+  g.scale(s*(1+div)*visualScale,s*visualScale);if(c.adhesion==='reversible')g.globalAlpha=.65;if(c.bonus)g.globalAlpha=Math.min(1,c.life/1.5);
+  g.drawImage(sprites[c.id][c.variant],-18,-12,36,24);g.restore();
+ }
  for(let q of S.white){let r=q.kind?10:7;oval(g,q.x,q.y,r,r*.94,'#dce5dc','#f0f3e6');if(q.kind)oval(g,q.x+1,q.y,5,6,'#6d788e');else for(let i=0;i<3;i++){let a=q.a+i*T/3;oval(g,q.x+Math.cos(a)*2.8,q.y+Math.sin(a)*2.8,2.8,2.8,'#77648c')}if(q.cool>1.3)oval(g,q.x,q.y,r+3,r+3,null,'#d9eac5')}
  for(let q of S.proteins){g.save();g.translate(q.x,q.y);g.rotate(q.a);if(q.kind)path(g,'M0 4V-1L-4 -5M0 -1L4 -5',null,'#9ed6e1',1.4);else for(let i=0;i<6;i++)line(g,0,0,Math.cos(i*T/6)*4,Math.sin(i*T/6)*4,'#bfd492',1.2);g.restore()}
  for(let p of S.particles){g.globalAlpha=clamp(p.life/p.max,0,1);oval(g,p.x,p.y,1.2,1.2,p.f);g.globalAlpha=1}
@@ -1074,8 +1228,15 @@ function drawAmbientAcidity(){
  rect(g,L,-120,R-L,310,z);g.restore();
 }
 function render(){
- rect(g,0,0,W,H,'#fff9f3');hits=[];
- if(isHost())host();else{g.save();g.translate(W/2,H/2);g.scale(-S.scale,S.scale);g.translate(-S.cx,-S.cy);drawRegionBackdrop();g.drawImage(art.bg,0,0);drawAmbientAcidity();g.drawImage(art.pdl,0,0);drawAbscess();blood();drawRegionalTeeth();g.drawImage(art.tooth,0,0);drawPeriodontalDetail();drawRegionalGingiva();drawPulp();drawFills();drawLesion();drawBiofilm();drawSurfaceMotion();entities();drawSealant();drawTreatment();g.restore();labels();anatomyLabels();regionLabels()}
+ rect(g,0,0,W,H,'#fff9f3');hits=[];frameHardMask=hardTissueMask();frameCavity=S.level>=2?cavityPath(S.lesionX,S.level,S.p,S.front):null;
+ if(isHost())host();else{
+  g.save();g.translate(W/2,H/2);g.scale(-S.scale,S.scale);g.translate(-S.cx,-S.cy);
+  drawRegionBackdrop();g.drawImage(art.bg,0,0);drawPeriodontalBoneLoss();drawAmbientAcidity();refreshPeriodontalFibers();
+  g.save();clipHardTissue();g.drawImage(art.pdl,0,0);g.restore();drawAbscess();blood();drawRegionalTeeth();
+  g.save();clipHardTissue();g.drawImage(art.tooth,0,0);drawPulp();drawFills();drawLesion();g.restore();
+  drawRootTissueLoss();drawPeriodontalDetail();drawRegionalGingiva();drawDrainageTracks();
+  drawBiofilm();drawSurfaceMotion();entities();drawSealant();drawTreatment();g.restore();labels();anatomyLabels();regionLabels();
+ }
  
  if(S.sleep&&S.level<3){rect(g,0,0,W,H,'#14274328');txt(g,'Z z z',W-56,97,'#9ab4c5',12)}
  if(S.toast&&S.toast.end>S.time&&!panel){let {a,b}=S.toast,y=$('tray').hidden?H-90:H-150;g.font='10px system-ui';let w=Math.min(344,Math.max(g.measureText(a).width,g.measureText(b).width)+20);rect(g,(W-w)/2,y,w,b?39:25,'#211521e8');txt(g,a,(W-w)/2+9,y+15);if(b)txt(g,b,(W-w)/2+9,y+29,'#b1c9b9',9)}
@@ -1299,7 +1460,7 @@ function open(type,title,html){
 }
 function sync(){
   icon('play',S.paused?'play':'pause');$('play').setAttribute('aria-label',S.paused?'Tiếp tục':'Tạm dừng');$('play').setAttribute('aria-pressed',String(S.paused));$('play').title=S.paused?'Đang tạm dừng; chạm để tiếp tục':'Tạm dừng để quan sát';
-  icon('camera',['normal','zoom','wide'][S.view]);$('camera').setAttribute('aria-label','Chọn góc nhìn');$('camera').title=['Răng mục tiêu','Cận cảnh','Toàn cảnh'][S.view];
+  icon('camera',['zoom','wide','normal'][S.view]);$('camera').setAttribute('aria-label',['Phóng gần','Toàn cảnh răng','Góc nhìn tự động'][S.view]);$('camera').title=['Răng mục tiêu','Cận cảnh','Toàn cảnh'][S.view]+'; chạm để đổi';
   icon('action',$('tray').hidden?'up':'down');$('action').setAttribute('aria-expanded',String(!$('tray').hidden));$('speedQuick').textContent='×'+speedLabel();$('speedQuick').setAttribute('aria-label','Tốc độ ×'+speedLabel()+'; chạm để đổi');$('musicPicker').innerHTML=svg('musicNotes')+'<span>Music</span>';$('book').innerHTML=svg('book')+(collected.size?`<span class="count">${collected.size}</span>`:'');
 }
 function suggestedAction(){
@@ -1311,7 +1472,13 @@ function suggestedAction(){
  if(S.level===2)return 'fill';if(S.level===3)return 'drill';if(S.level===4||S.level===5)return 'root';if(S.level===6)return S.drained?'root':'drain';return 'hospital';
 }
 function chooseHint(){
- if(S.ending.active&&!S.treatment&&!S.brush)return endingHint();
+ if(S.ending.active&&!S.treatment&&!S.brush){
+  const t=S.tissue,phase=Math.floor(S.time/9)%4;
+  if(!S.sourceControlled&&phase===1&&t.collapse>.08)return ['Thân răng tiếp tục mất mô','Khi hoạt tính sâu răng còn duy trì, ngà bị phá hủy làm men phía trên mất nâng đỡ; thân răng có thể sụp vỡ dù tổn thương quanh chóp đang diễn tiến.','caries'];
+  if(phase===2&&t.resorption.some(v=>v>.06))return ['Tiêu chân liên quan viêm kéo dài','Một phần tình huống có tiêu chân tại vùng viêm quanh chóp. Đây là diễn tiến có điều kiện, không phải hậu quả bắt buộc của mọi áp xe.','apicalPathology'];
+  if(phase===3&&t.rootCaries.some(v=>v>.04))return ['Bề mặt chân răng bị lộ','Tụt nướu làm lộ xê măng và ngà chân răng; môi trường sinh acid có thể tiếp tục gây sâu trên bề mặt này.','caries'];
+  return endingHint();
+ }
  if(S.treatment?.kind==='sealant')return ['Hàng rào tại hố rãnh','Vật liệu trám bít che phủ hố rãnh; bề mặt xung quanh vẫn cần được chăm sóc.','sealants'];
  if(S.treatment){const h={fill:['Khôi phục phần mô đã mất','Phục hồi bảo vệ và khôi phục cấu trúc răng. Kiểm soát mảng bám tiếp tục có vai trò sau điều trị.','caries'],root:['Xử lý phía trong răng','Điều trị ống tủy gồm làm sạch, khử khuẩn và trám bít; phục hồi thân răng là phần tiếp theo của kế hoạch giữ răng.','root'],drain:['Giải phóng ổ mủ','Dẫn lưu tác động vào ổ mủ; cần xử lý nguyên nhân duy trì nhiễm khuẩn.','abscess'],hospital:['Đánh giá và xử lý khẩn cấp','Nhiễm trùng lan rộng cần được đánh giá mức độ nặng và xử lý nguồn nhiễm phù hợp.','spread']};return h[S.treatment.kind]}
  if(S.brush)return ['Chải răng trên bề mặt','Bàn chải cuốn đi nhiều vi khuẩn ở phía ngoài. Một phần tế bào và ma trận bám sát men có thể còn lại và làm điểm tái lập mảng bám.','brushEvidence'];
@@ -1424,14 +1591,8 @@ function openEnvironment(kind='community'){
 const SPEED_STEPS=Object.freeze([1,2,4,6]);
 function speedLabel(){return String(S.speed/2)}
 function cycleSpeed(){S.speed=SPEED_STEPS[(SPEED_STEPS.indexOf(S.speed)+1)%SPEED_STEPS.length]}
-function selectView(view){
- if(!Number.isInteger(view)||view<0||view>2)return;
- S.ending.showHost=false;S.view=view;S.pin=null;close();
-}
-function cameraPicker(){
- const views=[{id:2,name:'Toàn cảnh',icon:'wide'},{id:0,name:'Răng mục tiêu',icon:'normal'},{id:1,name:'Cận cảnh',icon:'zoom'}];
- open('camera','GÓC NHÌN','<div class="viewChoices">'+views.map(v=>'<button class="viewChoice" data-view="'+v.id+'" aria-pressed="'+(S.view===v.id)+'">'+svg(v.icon)+'<span>'+v.name+'</span></button>').join('')+'</div>');
- $('panel').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>selectView(Number(b.dataset.view)));
+function cycleView(){
+ S.ending.showHost=false;S.view=(S.view+1)%3;S.pin=null;if(panel)close();else sync();
 }
 function showProgress(){
  open('progress','TIẾN TRIỂN MÔ PHỎNG','<section class="articleSection"><h3>'+chapterNames[S.level]+' · '+Math.floor(S.p*100)+'%</h3><p>Phần trăm biểu thị tiến triển trong giai đoạn đang quan sát. Mỗi giai đoạn bắt đầu lại từ 0%.</p><p class="note">Thời gian đã được rút gọn để quan sát; chỉ số này không dùng ước tính nguy cơ hay thời gian bệnh ở người.</p></section>');
@@ -1626,11 +1787,11 @@ function drawRegionalTeeth(){
    A: mào xương ổ (chéo về phía mào); B: bó ngang; C: bó chéo hướng về phía thân;
    D: bó chóp tỏa tia; E: bó liên chân ở vùng chẽ răng nhiều chân.
    Đây là cách biểu diễn 2D định tính, không phải đo chiều dài/góc của sợi thật. */
-function paintPeriodontalBundles(c,points,roots){
+function paintPeriodontalBundles(c,points,roots,crest=[413,413]){
  c.save();c.lineCap='round';
  const count=Math.max(100,Math.round(points.length*7));
  for(let i=1;i<count;i++){
-  const [x,y,a]=pos(points,i/count);if(y<413)continue;
+  const [x,y,a]=pos(points,i/count);if(y<crest[x<180?0:1])continue;
   const nx=-Math.sin(a),ny=Math.cos(a),fork=roots===2&&y>605&&y<810&&ny<.25&&Math.abs(x-(points[0][0]+points.at(-1)[0])/2)<45;
   // Mào xương ổ: chéo ngắn; nhóm ngang: gần ngang; nhóm chéo: hướng từ chân về phía mào.
   let dx=nx*12,dy=ny*12;if(y<440){dy-=4}else if(y<465){dy=0}else if(y<785&&!fork){dy-=6}
@@ -1640,43 +1801,112 @@ function paintPeriodontalBundles(c,points,roots){
  c.restore();
 }
 function rebuildPeriodontalFibers(){
- const c=art.pdl.getContext('2d');c.clearRect(0,0,art.pdl.width,art.pdl.height);c.save();c.beginPath();c.rect(0,398,art.pdl.width,490);c.clip();c.lineJoin='round';c.strokeStyle='#bb9f83';c.lineWidth=25;c.stroke(edge);c.strokeStyle='#bac4ab';c.lineWidth=17;c.stroke(edge);
+ const c=art.pdl.getContext('2d');c.clearRect(0,0,art.pdl.width,art.pdl.height);c.save();c.beginPath();c.rect(0,Math.max(398,alveolarCrestY(-1)),180,490);c.rect(180,Math.max(398,alveolarCrestY(1)),180,490);c.clip();c.lineJoin='round';c.strokeStyle='#bb9f83';c.lineWidth=25;c.stroke(edge);c.strokeStyle='#bac4ab';c.lineWidth=17;c.stroke(edge);
  // R46: mốc chân/chẽ/chóp kế thừa — KHÔNG thay đường biên đã ổn định.
- paintPeriodontalBundles(c,[[62,342],[69,380],[80,430],[89,470],[94,560],[98,655],[102,755],[108,808],[117,831],[128,838],[139,832],[148,807],[157,728],[166,640],[180,620],[194,640],[202,728],[211,807],[220,832],[232,838],[243,831],[252,808],[258,755],[262,655],[266,560],[271,470],[280,430],[291,380],[298,342]],2);c.restore();
+ paintPeriodontalBundles(c,[[62,342],[69,380],[80,430],[89,470],[94,560],[98,655],[102,755],[108,808],[117,831],[128,838],[139,832],[148,807],[157,728],[166,640],[180,620],[194,640],[202,728],[211,807],[220,832],[232,838],[243,831],[252,808],[258,755],[262,655],[266,560],[271,470],[280,430],[291,380],[298,342]],2,[alveolarCrestY(-1),alveolarCrestY(1)]);c.restore();
 }
-/* NƯỚU TỰ DO & NƯỚU DÍNH — mặt cắt gần-xa, nhú nướu nằm ở khoảng kẽ, không phủ múi.
-   Các đường Q/C phía trên: bờ nướu lượn qua cổ răng; đáy: mô liên kết nướu dính.
-   Giao diện cổ R45(-65), R46(62/298), R47(384); giữ các mốc này đồng bộ với thân/chân. */
-let regionalGingivaCache=null;
+
+let periodontalFiberKey='';
+function refreshPeriodontalFibers(){
+ const key=Math.round(alveolarCrestY(-1)/2)+':'+Math.round(alveolarCrestY(1)/2);
+ if(key!==periodontalFiberKey){periodontalFiberKey=key;rebuildPeriodontalFibers()}
+}
+function drawPeriodontalBoneLoss(){
+ if(!S.ending.hasPeriodontitis)return;
+ for(const side of [-1,1]){
+  const crest=alveolarCrestY(side),top=rootSurfaceX(413,side),low=rootSurfaceX(crest,side);
+  path(g,'M'+(top+side*11)+' 407 Q'+(top+side*44)+' '+(crest-12)+' '+(low+side*13)+' '+(crest+6)+' L'+low+' '+crest+' L'+top+' 407Z','#d2a4aa','#bfa78c',1);
+ }
+}
+/* One papilla beneath each proximal contact. Gingival and PDL fibers are separate. */
+let regionalGingivaCache=null,gingivaCacheKey='';
+function gingivalRegions(){
+ const rec=[gingivalRecession(-1),gingivalRecession(1)],left={x:rootSurfaceX(342+rec[0],-1),y:342+rec[0],dir:-1,side:-1};
+ const right={x:rootSurfaceX(342+rec[1],1),y:342+rec[1],dir:1,side:1};
+ const gap=(a,b,recession,crest)=>{
+  const px=(a.x+b.x)/2,py=Math.min(a.y,b.y)-60+recession*.5,base=Math.max(425,crest+11);
+  const ax=a.side?rootSurfaceX(base,a.side):a.x-a.dir*(base-a.y)*.18;
+  const bx=b.side?rootSurfaceX(base,b.side):b.x-b.dir*(base-b.y)*.17;
+  const d='M'+a.x+' '+a.y+
+   ' C'+(a.x+5)+' '+(a.y-17)+' '+(a.x+8)+' '+(a.y-28)+' '+(a.x+13)+' '+(a.y-23)+
+   ' Q'+(a.x+24)+' '+(a.y-12)+' '+(px-12)+' '+(py+10)+' Q'+px+' '+(py-4)+' '+(px+12)+' '+(py+10)+
+   ' Q'+(b.x-24)+' '+(b.y-12)+' '+(b.x-13)+' '+(b.y-23)+
+   ' C'+(b.x-8)+' '+(b.y-28)+' '+(b.x-5)+' '+(b.y-17)+' '+b.x+' '+b.y+
+   ' L'+bx+' '+base+' Q'+px+' '+(base+9)+' '+ax+' '+base+'Z';
+  return {d,anchors:[a,b],papilla:{x:px,y:py},base,transseptal:true};
+ };
+ return [
+  {d:'M-280 340 Q-231 331 -211 318 Q-195 294 -185 310 Q-180 318 -178 346 Q-171 386 -160 420 Q-220 426 -280 439Z',anchors:[{x:-178,y:346,dir:-1}],base:435},
+  gap({x:-65,y:346,dir:1},left,rec[0],alveolarCrestY(-1)),
+  gap(right,{x:384,y:348,dir:-1},rec[1],alveolarCrestY(1)),
+  {d:'M603 348 Q608 320 614 310 Q621 299 629 315 Q667 333 740 340 L740 440 Q674 430 590 422 Q599 384 603 348Z',anchors:[{x:603,y:348,dir:1}],base:435}
+ ];
+}
+function gingivalFiberGroups(c,r){
+ for(const a of r.anchors){
+  const {x,y,dir}=a,crest=a.side?alveolarCrestY(a.side):413;
+  // Dentogingival: cervical cementum to marginal/papillary connective tissue.
+  for(let i=0;i<6;i++)path(c,'M'+(x+dir*1.5)+' '+(y+12+i*1.8)+' Q'+(x+dir*(12+i*2))+' '+(y-3)+' '+(x+dir*(20+i*5))+' '+(y-11-i*4),null,'#f8e2d17a',1);
+  // Alveologingival: alveolar crest to the overlying gingiva.
+  const boneX=a.side?rootSurfaceX(crest,a.side)+dir*12:x-dir*2;
+  for(let i=0;i<4;i++)path(c,'M'+(boneX+dir*i*2)+' '+(crest+2)+' Q'+(x+dir*(18+i*4))+' '+(y+24)+' '+(x+dir*(20+i*5))+' '+(y-5-i*4),null,'#f5d1c970',.9);
+  // Circumferential collar is represented by short arcs in this longitudinal section.
+  for(let i=0;i<3;i++)path(c,'M'+(x+dir*(7+i*2))+' '+(y-22)+' Q'+(x+dir*(14+i*2))+' '+(y-9)+' '+(x+dir*(9+i*2))+' '+(y+5),null,'#f5d9c96b',.8);
+ }
+ if(r.transseptal){
+  const [a,b]=r.anchors;
+  for(let i=0;i<4;i++)path(c,'M'+(a.x+2)+' '+(a.y+21+i*3)+' Q'+r.papilla.x+' '+(Math.min(a.y,b.y)+11+i*3)+' '+(b.x-2)+' '+(b.y+21+i*3),null,'#f8d9c566',1);
+ }
+}
 function drawRegionalGingiva(){
- if(!regionalGingivaCache){
-  regionalGingivaCache=layer(1020,500);const c=regionalGingivaCache.getContext('2d');c.translate(280,0);
-  const regions=[
-    {d:'M-280 340 Q-231 331 -211 318 Q-195 294 -185 310 Q-180 318 -178 346 Q-171 386 -160 420 Q-220 426 -280 439Z',a:-280,b:-160,anchors:[[-178,346,-1]]},
-    {d:'M-65 346 Q-59 329 -56 315 Q-52 307 -46 316 Q-31 329 -17 311 Q-1 288 15 309 Q31 330 47 317 Q53 309 56 318 L62 342 Q68 383 78 420 Q1 437 -78 420 Q-73 383 -65 346Z',a:-78,b:78,anchors:[[-65,346,1],[62,342,-1]]},
-    {d:'M298 342 Q304 328 305 315 Q310 306 316 317 Q326 330 333 312 Q342 290 351 307 Q362 330 376 318 Q382 310 384 324 L384 348 Q391 383 403 421 Q341 437 282 420 Q290 381 298 342Z',a:282,b:403,anchors:[[298,342,1],[384,348,-1]]},
-    {d:'M603 348 Q608 320 614 310 Q621 299 629 315 Q667 333 740 340 L740 440 Q674 430 590 422 Q599 384 603 348Z',a:590,b:740,anchors:[[603,348,1]]}
-  ];
-  for(const r of regions){
-    const fill=c.createLinearGradient(0,290,0,445);fill.addColorStop(0,'#ecc2c0');fill.addColorStop(.30,'#dca9ae');fill.addColorStop(.72,'#c28e99');fill.addColorStop(1,'#b78791');
-   const q=path(c,r.d,fill,'#c38c95',1.15);c.save();c.clip(q);
-   // Các bó collagen nướu minh họa: đường cong mảnh, hướng từ cổ răng vào mô nướu; không phải các vạch ngang đều đặn.
-    for(const [x,y,side] of r.anchors)for(let i=0;i<8;i++){
-     const startY=y+4+i*7,len=24+i*3;
-     path(c,'M'+(x+side*2)+' '+startY+' Q'+(x+side*len*.48)+' '+(startY-9)+' '+(x+side*len)+' '+(startY+8+i*.8),null,'#f8dcd04a',.9);
-    }
-   c.restore();
+ const key=Math.round(gingivalRecession(-1)/2)+':'+Math.round(gingivalRecession(1)/2);
+ if(!regionalGingivaCache||key!==gingivaCacheKey){
+  gingivaCacheKey=key;regionalGingivaCache=layer(1020,650);const c=regionalGingivaCache.getContext('2d');c.translate(280,0);
+  for(const r of gingivalRegions()){
+   const fill=c.createLinearGradient(0,280,0,r.base+12);fill.addColorStop(0,'#edc2bf');fill.addColorStop(.35,'#dfaeb2');fill.addColorStop(1,'#bb8994');
+   const q=path(c,r.d,fill,'#c89097',1);c.save();c.clip(q);gingivalFiberGroups(c,r);c.restore();
+   for(const {x,y,dir} of r.anchors){
+    // Sulcus and junctional epithelium: a short interface attached to the tooth.
+    path(c,'M'+(x+dir*8)+' '+(y-24)+' Q'+(x+dir*3)+' '+(y-17)+' '+(x+dir*2)+' '+(y-9),null,'#a26772',1.25);
+    path(c,'M'+(x+dir*2)+' '+(y-9)+' Q'+(x+dir*1.5)+' '+(y+3)+' '+(x+dir*2)+' '+(y+13),null,'#f5d1c6',2.6);
+    path(c,'M'+(x+dir*1)+' '+(y-8)+' L'+(x+dir*1)+' '+(y+13),null,'#b77e88',.8);
+   }
   }
-  // Biểu mô khe nướu/tiếp giáp cổ răng: nét ngắn dọc theo mặt răng, tách khỏi bó collagen và PDL.
-  for(const d of ['M-185 310 Q-181 326 -178 346','M-56 310 Q-60 329 -65 346','M56 312 Q58 330 62 342','M305 311 Q303 329 298 342','M384 321 L384 348','M614 310 Q607 329 603 348'])path(c,d,null,'#9f626f',1.65);
  }
  g.drawImage(regionalGingivaCache,-280,0);
 }
 function drawPeriodontalDetail(){
- const e=S.ending;if(!e.active)return;
- for(const side of [-1,1]){const loss=side<0?e.periodontal.left:e.periodontal.right,x=side<0?76:284;path(g,`M${x} 414 Q${x-side*14} 450 ${x-side*20} ${460+loss*130}`,null,`rgba(72,40,54,${loss*.75})`,9)}
+ if(!S.ending.hasPeriodontitis)return;
+ for(const side of [-1,1]){
+  const crest=alveolarCrestY(side),margin=342+gingivalRecession(side),x=rootSurfaceX(margin,side)+side*4;
+  path(g,'M'+x+' '+margin+' Q'+(rootSurfaceX(crest,side)+side*6)+' '+((margin+crest)/2)+' '+(rootSurfaceX(crest,side)+side*8)+' '+crest,null,'#98647180',3);
+ }
 }
-function drainPath(f){const side=f.root===0?-1:1,X=x=>side<0?x:360-x;return f.drainRoute==='sulcus'?[[f.x,f.y],[X(91),820],[X(87),650],[X(79),450],[X(62),343],[X(55),315]]:[[f.x,f.y],[X(66),866],[X(40),708],[X(25),475],[X(17),357]]}
+function rootDrainTrack(root){
+ const points=[[128,846],[116,841],[105,826],[100,800],[94,755],[90,655],[86,560],[81,470],[72,430],[61,380],[54,344],[53,330],[55,315]];
+ return points.map(([x,y])=>[root===0?x:360-x,y]);
+}
+function drainPath(f){
+ const track=rootDrainTrack(f.root),resorption=S.tissue?.resorption[f.root]||0,tip=841-68*resorption;
+ const near=track.filter(p=>p[1]<=tip+5),start=[[f.x,f.y],...near];
+ if(f.drainRoute==='sulcus')return start;
+ // Both projections stay close to the root; the mucosal route leaves near the crest.
+ const side=f.root===0?-1:1,X=x=>side<0?x:360-x;
+ return start.filter(p=>p[1]>=430).concat([[X(62),411],[X(43),386],[X(23),358]]);
+}
+function roundedTrace(c,points){
+ if(points.length<2)return;c.beginPath();c.moveTo(...points[0]);
+ for(let i=1;i<points.length-1;i++){const a=points[i],b=points[i+1];c.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}
+ c.lineTo(...points.at(-1));
+}
+function drawDrainageTracks(){
+ if(!S.ending.active)return;
+ for(const f of S.ending.foci){
+  if(!f.drainRoute)continue;const pts=drainPath(f),count=Math.max(2,Math.ceil(f.drainProgress*36)),visible=Array.from({length:count},(_,i)=>pos(pts,f.drainProgress*i/(count-1)).slice(0,2));
+  roundedTrace(g,visible);g.strokeStyle='#a56f6c';g.lineWidth=4.6;g.stroke();roundedTrace(g,visible);g.strokeStyle='#ddc08e';g.lineWidth=1.8;g.stroke();
+  if(f.drainOpen){const p=pts.at(-1);oval(g,p[0],p[1],4,2.5,'#a85666','#e6b7a4');if(f.pus>.06){const q=pos(pts,(S.time*.16)%1);oval(g,q[0],q[1],1.8,1.8,'#e5cf9b')}}
+ }
+}
 function drawAbscess(){
  const e=S.ending;if(!e.active)return;
  for(const f of e.foci){
@@ -1686,14 +1916,14 @@ function drawAbscess(){
   if(f.epithelium>.1){oval(g,f.x,y,r*.83,r*.72,'#b8a078','#e4b39c');oval(g,f.x,y,r*.74,r*.64,'#998566','#d28d8c');for(let i=0;i<32;i++){const a=i*T/32;oval(g,f.x+Math.cos(a)*r*.79,y+Math.sin(a)*r*.68,1.5,1.8,'#dfaf9c')}}
   else if(f.granulation>.1){g.save();g.globalAlpha=f.granulation*.65;for(let i=0;i<29;i++){const a=i*2.4,d=r*Math.sqrt((i+.5)/29)*.8;oval(g,f.x+Math.cos(a)*d,y+Math.sin(a)*d*.8,2,2,'#d28f85')}g.restore()}
   if(f.pus>.02){const p=5+f.pus*38;oval(g,f.x,y,p,p*.78,'#ceb176','#d79077');for(let i=0;i<15;i++){const a=i*2.4,d=p*Math.sqrt(i/15)*.7;oval(g,f.x+Math.cos(a)*d,y+Math.sin(a)*d*.7,1.5,1.5,'#e4d19d')}}
-  if(f.drainRoute){const pts=drainPath(f),count=Math.max(2,Math.ceil(f.drainProgress*25)),visible=Array.from({length:count},(_,i)=>pos(pts,f.drainProgress*i/(count-1)).slice(0,2));trace(g,visible);g.strokeStyle='#8e5556';g.lineWidth=6;g.stroke();trace(g,visible);g.strokeStyle='#d2b17d';g.lineWidth=2;g.stroke();if(f.drainOpen){const p=pts.at(-1);oval(g,p[0],p[1],5,3,'#9e4b5c','#e2a793');if(f.pus>.06){const u=(S.time*.16)%1,q=pos(pts,u);oval(g,q[0],q[1],2,2,'#e6cf95')}}}
  }
 }
 
 
 discoveries.push(
  {id:'apicalBranches',icon:'root',title:'Nhiều diễn tiến quanh chóp',lead:'Nguồn nhiễm, vật chủ và dẫn lưu tương tác.',text:'Viêm quanh chóp có thể kéo dài khu trú, hình thành mô hạt, nang viêm hoặc có đợt cấp tạo mủ. Các đặc điểm có thể cùng tồn tại. Trong mô phỏng, điều kiện đầu thay đổi và bộ chọn chỉ xét những chuyển diễn tiến có điều kiện phù hợp. Các trọng số là tham số minh họa, không phải xác suất lâm sàng.',try:'Theo dõi hai chóp của R46. Mở thăm khám để đọc từng ổ và các điều kiện đang chi phối, rồi dùng mã khởi tạo để lặp lại cùng lượt.',refs:['apicalPathology','endoperio']},
- {id:'periodontalAttachment',icon:'wide',title:'Bám dính và nâng đỡ răng',lead:'Biểu mô nối và collagen có cấu trúc khác nhau.',text:'Biểu mô nối tạo bám dính biểu mô; hệ sợi nướu và dây chằng nha chu tổ chức phần nâng đỡ. Các bó dây chằng gồm nhóm mào xương ổ, ngang, chéo, chóp và liên chân. Đầu sợi vùi trong xê măng và xương là sợi Sharpey. Hướng sợi thay đổi theo vùng.',try:'Dùng toàn cảnh để xem chân răng và dây chằng. Phần giải phẫu được phóng đại để dễ quan sát; kích thước trên màn hình không dùng đo đạc.',refs:['attachment']},
+ {id:'periodontalAttachment',icon:'wide',title:'Bám dính và nâng đỡ răng',lead:'Biểu mô nối, sợi nướu và dây chằng có vị trí riêng.',text:'Gai nướu lấp khoảng kẽ dưới vùng tiếp xúc giữa hai răng. Biểu mô nối bám trên bề mặt răng ở đáy khe nướu. Trong mô liên kết nướu có sợi răng–nướu, xương ổ–nướu, vòng và xuyên vách. Dây chằng nha chu nằm giữa xê măng và xương ổ, có các nhóm mào xương ổ, ngang, chéo, chóp và liên chân; đầu sợi Sharpey vùi vào hai mô khoáng này.',try:'Dùng toàn cảnh để xem gai nướu và điểm bám của từng nhóm sợi. Sợi vòng là hình chiếu giản lược của cấu trúc ba chiều; kích thước trên hình không dùng đo đạc.',refs:['attachment']},
+ {id:'hardTissueProgression',icon:'zoom',title:'Mất mô răng tiếp diễn',lead:'Viêm quanh chóp không làm sâu răng tự dừng.',text:'Khi môi trường sinh acid còn duy trì, men và ngà tiếp tục mất mô song song với bệnh quanh chóp. Men mất nâng đỡ có thể sụp vỡ, để lại phần thân và chân răng còn lại. Sâu chân răng cần bề mặt bị lộ và điều kiện sâu răng thuận lợi. Tiêu chân liên quan viêm kéo dài là một cơ chế khác, chỉ xuất hiện trong một phần tình huống. Mô cứng đã mất không tự mọc lại khi giảm nhiễm khuẩn.',try:'Chuyển sang toàn cảnh sau giai đoạn áp xe để theo dõi thân răng, vùng cổ và chóp. Tốc độ mất mô đã rút gọn phục vụ quan sát; không quy đổi sang thời gian bệnh ở người.',refs:['caries','apicalPathology']},
  {id:'neighboringTeeth',icon:'wide',title:'Vùng tổn thương và răng kế cận',lead:'Mô quanh chân răng và tủy được theo dõi riêng.',text:'Một tổn thương rộng có thể liên quan vùng xương và nha chu quanh răng kế cận. Vị trí thấu quang chồng lên chóp răng không tự xác lập nguồn nội nha của răng đó; cần đối chiếu thăm khám, thử tủy và hình ảnh. Bản này thể hiện ảnh hưởng mô quanh răng kế cận, giữ tủy còn sống.',try:'R45 một chân ở phía gần R46; R47 hai chân ở phía xa. Hình đang được quan sát từ phía má hàm dưới phải. Chạm răng trong toàn cảnh để xem riêng trạng thái mô quanh chân và tủy.',refs:['adjacent','apicalDiagnosis']}
 );
 glossary.push(['Nang viêm quanh chóp','Khoang bệnh lý có biểu mô lót liên quan viêm quanh chóp. Hình ảnh thấu quang đơn thuần không xác định chắc chắn cấu trúc mô học.'],['Đường dò nguồn răng','Đường dẫn lưu từ ổ nhiễm tới bề mặt; vị trí lỗ mở có thể cách xa răng nguyên nhân.'],['Sợi Sharpey','Phần các bó sợi collagen vùi trong xê măng chân răng và xương ổ.'],['Tổn thương nội nha–nha chu','Tổn thương có thông thương bệnh lý giữa hệ thống nội nha và mô nha chu; cần đánh giá tình trạng tủy, mất bám dính và tổn thương chân răng.'],['Khu trú và lan rộng','Hai đặc điểm diễn tiến chịu ảnh hưởng nguồn nhiễm, mô, đáp ứng vật chủ và dẫn lưu; không phải hai mốc thời gian cố định.']);
@@ -1731,7 +1961,7 @@ rebuildPeriodontalFibers();
 
 $('hint').onclick=()=>{const n=$('hint').dataset.act;if(n)act(n)};
 $('play').onclick=()=>{if(panel==='special')return;S.paused=!S.paused;if(!S.paused)void Audio.resume().then(sync);sync()};
-$('camera').onclick=()=>{if(panel==='special')return;if(tourStep>=0)stopTour();if(panel==='camera')close();else cameraPicker()};
+$('camera').onclick=()=>{if(panel==='special')return;if(tourStep>=0)stopTour();cycleView()};
 $('percent').onclick=()=>{if(panel==='special')return;if(panel==='progress')close();else showProgress()};
 $('action').onclick=()=>{if(tourStep>=0)stopTour();if(panel)close();$('tray').hidden=!$('tray').hidden;syncTray(true);sync()};
 $('book').onclick=()=>{if(panel==='special')return;if(panel==='atlas')close();else book()};
