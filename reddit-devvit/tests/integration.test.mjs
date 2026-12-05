@@ -84,6 +84,6 @@ test("subreddit moderator menu creates a regular-height default custom post", as
   assert.match(serverText, /getModPermissionsForSubreddit/);
   assert.match(serverText, /permission === "all" \|\| permission === "posts"/);
   assert.match(serverText, /entry:\s*"default"/);
-  assert.match(serverText, /height:\s*"REGULAR"/);
+  assert.match(serverText, /textFallback:\s*\{\s*text:/);
   assert.match(serverText, /showToast:/);
 });

@@ -9,15 +9,13 @@ app.post("/internal/menu/create-post", async (c) => {
   const subredditName = context.subredditName;
   if (!subredditName) {
     return c.json(
-      { showToast: "This action must be run from a subreddit." } satisfies UiResponse,
-      400
+      { showToast: "This action must be run from a subreddit." } satisfies UiResponse
     );
   }
 
   if (!context.userId) {
     return c.json(
-      { showToast: "Sign in as a subreddit moderator to create this post." } satisfies UiResponse,
-      403
+      { showToast: "Sign in as a subreddit moderator to create this post." } satisfies UiResponse
     );
   }
 
@@ -30,8 +28,7 @@ app.post("/internal/menu/create-post", async (c) => {
 
     if (!canCreatePosts) {
       return c.json(
-        { showToast: "Moderator post permission is required to create HOST ZERO." } satisfies UiResponse,
-        403
+        { showToast: "Moderator post permission is required to create HOST ZERO." } satisfies UiResponse
       );
     }
 
@@ -39,12 +36,8 @@ app.post("/internal/menu/create-post", async (c) => {
       subredditName,
       title: "HOST ZERO",
       entry: "default",
-      textFallback:
-        "HOST ZERO - Interactive Scientific Simulation & Oral Health Education",
-      styles: {
-        backgroundColor: "#FFF8F1FF",
-        backgroundColorDark: "#211720FF",
-        height: "REGULAR",
+      textFallback: {
+        text: "HOST ZERO - Interactive Scientific Simulation & Oral Health Education",
       },
     });
 
@@ -52,8 +45,7 @@ app.post("/internal/menu/create-post", async (c) => {
   } catch (error) {
     console.error("HOST ZERO custom post creation failed.", error);
     return c.json(
-      { showToast: "HOST ZERO post could not be created." } satisfies UiResponse,
-      500
+      { showToast: "HOST ZERO post could not be created." } satisfies UiResponse
     );
   }
 });
