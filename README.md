@@ -6,6 +6,10 @@ Interactive Scientific Simulation & Oral Health Education
 
 ## HOST ZERO v0.3.5.0
 
+- Màng thụ đắc là một đường phủ rất mỏng sát men; tế bào tiên phong có điểm bám, vi cụm và mạng ma trận riêng. Một lượt chải làm giảm mạnh lớp ngoài nhưng còn một phần nền bám; các lượt chải tiếp theo tiếp tục làm giảm phần còn sót.
+- Bó collagen răng–nướu xuất phát từ bề mặt xê măng dưới biểu mô nối. Hình bám dính bám theo đường viền chân răng và thay đổi khi tụt nướu; hệ sợi nướu được phân biệt với dây chằng nha chu.
+- Nhánh nhiễm trùng lan rộng thể hiện đường lan mô mềm, vi khuẩn trong lòng mạch, đáp ứng toàn thân và khả năng suy chức năng cơ quan. Nút theo dõi toàn thân xuất hiện theo trạng thái và có đường trở về răng.
+- Vi khuẩn huyết, biểu hiện toàn thân và suy chức năng cơ quan có trạng thái riêng. Mô hình giữ khả năng khu trú và hồi phục; áp xe không bắt buộc đi qua mọi biến chứng.
 - Mô phỏng tiếp tục qua các nhánh quanh chóp, không tự bật bảng kết quả hoặc buộc bắt đầu lượt mới.
 - Vi khuẩn trong ngà theo cả chiều sâu và chiều rộng hốc; quần thể ống tủy tiếp tục đi xuống theo mặt tiến triển.
 - Men và ngà tiếp tục mất mô khi hoạt tính sâu răng còn duy trì, kể cả sau khi xuất hiện áp xe. Thân răng sụp vỡ dần; sâu chân bị lộ và tiêu chân do viêm được thể hiện theo điều kiện riêng.
@@ -61,6 +65,8 @@ node --test tests/*.test.cjs
 ```
 
 Bộ kiểm tra bao gồm sinh thái ban đầu, tính tái lập, định vị R46, hướng R45/R47, camera và kéo hình, cấu trúc điều khiển toàn màn hình, tour thao tác, các nhánh kết quả và điều kiện hồi phục. Kiểm tra logic và dựng ảnh Canvas2D không thay thế kiểm tra toàn bộ bố cục và âm thanh trên trình duyệt.
+
+Các kiểm tra bổ sung bao gồm phần còn sót sau chải, khả năng làm sạch tiếp bằng nhiều lượt, vị trí bám collagen dưới biểu mô nối, điều kiện lan vào máu, phân biệt vi khuẩn huyết với suy chức năng cơ quan, nhịp hồi phục sau can thiệp và xuất CSV với các trạng thái riêng.
 
 Mỗi lần đẩy `main`, workflow chạy bộ kiểm tra, đóng gói bản hiện hành và triển khai GitHub Pages. Workflow chụp ảnh giao diện là tác vụ thủ công riêng, không tự chạy.
 

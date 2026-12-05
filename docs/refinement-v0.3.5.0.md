@@ -1,5 +1,29 @@
 # HOST ZERO v0.3.5.0
 
+## Hiệu chỉnh màng bám, bám dính nướu và diễn tiến toàn thân · 05/12/2026
+
+Màng thụ đắc từ nước bọt được thể hiện bằng một đường phủ liên tục rất mỏng trên phần men còn tồn tại. Đây là thành phần khác với tế bào và EPS của biofilm. Các vi khuẩn bám đáy có nét neo ngắn vào lớp màng; vi cụm có ma trận và các liên kết đồng bám dính riêng. Độ tương phản được tăng trong khi bề dày hình học của nền EPS vẫn giới hạn ở 2,2 đơn vị đồ họa. Sự xuất hiện của loài cầu nối trong mô hình cần có đối tác tiên phong và ma trận tại chỗ; điều kiện này là giản lược sinh thái, không khẳng định mọi chủng đều phụ thuộc tuyệt đối như vậy.
+
+Một lượt chải cuốn phần bám lỏng và làm xáo trộn ma trận. Phần ma trận được che chở còn lại sau lượt đó được tính từ trạng thái bắt đầu lượt chải; lượt sau tính lại trên phần còn sót. Vì vậy có thể quan sát nền mỏng và tế bào còn lại mà không tạo lớp biofilm vĩnh viễn không thể làm sạch. Màng thụ đắc được giữ/tái lập trong độ phân giải thời gian hiện tại; mô hình không phân giải việc từng phân tử protein bị loại bỏ và hấp phụ lại. Các quá trình xâm nhập mô sâu tiếp tục được theo dõi riêng.
+
+Bám dính nướu gồm một dải biểu mô nối theo đường mặt răng và các bó collagen nằm về phía chóp của dải đó. Điểm xuất phát răng–nướu được đặt trên xê măng, thay vì cùng một tọa độ ngang cho mọi độ sâu. Các bó răng–màng xương được bổ sung; nhóm vòng và xuyên vách vẫn là hình chiếu giản lược trong lát cắt dọc. Bộ nhớ hình được cập nhật cả khi vị trí mào xương thay đổi. Những nét nhỏ sát dải biểu mô minh họa bám dính qua màng đáy trong/thể bán liên kết, không phải các dây chằng nối biểu mô với răng.
+
+Sau áp xe, điều kiện lan mô mềm và nguồn nhiễm có thể làm xuất hiện vi khuẩn trong lòng mạch. Những biểu tượng nhỏ này đi từ vùng chóp theo đường mạch, tách biệt với hồng cầu. Khi mới xuất hiện, góc tự động quan sát đường mạch trong một khoảng ngắn; góc cận cảnh, toàn cảnh và vị trí người dùng đã kéo tiếp tục có ưu tiên. Đường lan mô mềm là sơ đồ hình chiếu, không mô tả đầy đủ các khoang cân hoặc dự đoán khoang bị nhiễm trên một bệnh nhân.
+
+Ba biến độc lập được theo dõi: vi khuẩn huyết, đáp ứng toàn thân và suy chức năng cơ quan. Đáp ứng toàn thân nhận đóng góp từ viêm lan tại chỗ và vi khuẩn huyết; biến suy chức năng cơ quan phụ thuộc đáp ứng viêm và tính nhạy cảm của vật chủ. Vì vậy, vi khuẩn huyết không tự gán sepsis và không phải điều kiện bắt buộc của nhánh suy chức năng cơ quan. Nhãn chính dùng “biến chứng toàn thân nặng”; kho tri thức giải thích khái niệm sepsis. Đổi màu ở hình cơ quan minh họa rối loạn chức năng, không tự gán viêm nội tâm mạc hoặc ổ nhiễm thứ phát tại mọi cơ quan.
+
+Kiểm soát nguồn và chăm sóc khẩn cấp làm giảm các trạng thái theo nhịp riêng, không xóa tức thì mọi biến chứng. Nút theo dõi toàn thân xuất hiện khi có tình trạng tương ứng và cho phép trở về răng. Mô phỏng không tự mở bảng kết quả. Nhật ký bổ sung mốc vào máu, đáp ứng toàn thân và nhánh cơ quan; CSV quanh chóp có 13 cột, gồm hai chỉ số mới `bacteremia_relative` và `organ_dysfunction_relative`. Hai loại CSV ghi đúng bản 0.3.5.0.
+
+Các hệ số, ngưỡng hiển thị, màu và thời gian đều là lựa chọn minh họa định tính. Chúng không được dùng làm tần suất biến chứng, dấu hiệu sinh tồn, SOFA hay dự báo sepsis ở người.
+
+Nguồn đối chiếu bổ sung:
+
+- [Deep Proteomic Insights into the Individual Short-Term Pellicle Formation on Enamel—An In Situ Pilot Study](https://pubmed.ncbi.nlm.nih.gov/32237277/), DOI 10.1002/prca.201900090.
+- [Effect of mechanically stimulated saliva on initial human dental biofilm formation](https://www.nature.com/articles/s41598-019-48211-3), nghiên cứu tại chỗ về biofilm ban đầu.
+- [Digital Histology: Gingival Fibers](https://digitalhistology.org/organs-systems/digestive/oral-cavity/tooth/advanced/periodontium-4/), ảnh mô học và các nhóm sợi nướu.
+- [SDCEP: Dental abscess](https://www.sdcepdentalprescribing.nhs.scot/guidance/bacterial-infections/dental-abscess/), phân biệt nhiễm khuẩn khu trú, lan rộng và biểu hiện toàn thân.
+- [Singer và cộng sự, Sepsis-3, JAMA 2016](https://jamanetwork.com/journals/jama/fullarticle/2492881), DOI 10.1001/jama.2016.0287; dùng cho khái niệm đáp ứng mất điều hòa và suy chức năng cơ quan, không chuyển tiêu chuẩn điểm số ở người lớn thành tham số mô phỏng.
+
 ## Diễn tiến liên tục và vi khuẩn mô sâu
 
 Mô phỏng không còn tự mở bảng kết quả quan sát khi đạt một nhánh quanh chóp. Các nhánh khu trú, mô hạt, đáp ứng tạo nang, áp xe, đường dò, lan rộng, biểu hiện toàn thân và hồi phục vẫn được xét theo điều kiện mô hình; không phải một chuỗi bắt buộc cho mọi tình huống. Người dùng chủ động mở thăm khám, kiến thức hoặc tạm dừng.
@@ -28,7 +52,7 @@ Các hệ số mất men/ngà, mức sụp thân, sâu chân và tiêu chân là
 - Settings và Music có chiều cao theo nội dung. Khay tác vụ có chú thích ngắn. Hồ sơ loài giữ phần cơ bản và chuyên sâu.
 - Lời bình luân phiên các hiện tượng quanh chóp và mất mô cứng đang có; nội dung đầy đủ nằm trong kho tri thức.
 
-Hình thể nền R46, hoạt ảnh mở đầu, thuật toán bám dính/tăng trưởng bề mặt, chải răng, cân bằng khoáng sớm và trọng số chuyển nhánh quanh chóp được giữ. Bản này bổ sung diễn tiến mất mô cứng và sửa tọa độ vi khuẩn; không còn được mô tả là chỉ thay đổi giao diện.
+Hình thể nền R46, hoạt ảnh mở đầu, cân bằng khoáng sớm và trọng số chọn nhánh quanh chóp được giữ. Hiệu chỉnh ngày 05/12/2026 thay điều kiện bám của loài cầu nối, cách giữ phần ma trận sau mỗi lượt chải, hình bám dính nướu và đáp ứng toàn thân. Những thay đổi này cùng phần mất mô cứng và tọa độ vi khuẩn được mô tả như thay đổi cơ chế và hình biểu diễn, không chỉ thay giao diện.
 
 ## Kiểm tra và nguồn đối chiếu
 
