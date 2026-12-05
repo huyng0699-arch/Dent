@@ -1,0 +1,40 @@
+name: Validate HOST ZERO Devvit integration
+
+on:
+  push:
+    paths:
+      - "reddit-devvit/**"
+      - "HOST_ZERO_v*.html"
+      - "index.html"
+      - "tests/**"
+      - ".github/workflows/devvit-validation.yml"
+  pull_request:
+    paths:
+      - "reddit-devvit/**"
+      - "HOST_ZERO_v*.html"
+      - "index.html"
+      - "tests/**"
+      - ".github/workflows/devvit-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install Devvit dependencies
+        working-directory: reddit-devvit
+        run: npm install --no-audit --no-fund
+      - name: Test simulation and Devvit integration
+        working-directory: reddit-devvit
+        run: npm test
+      - name: Build Devvit app
+        working-directory: reddit-devvit
+        run: npm run build
+

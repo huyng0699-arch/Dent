@@ -1,0 +1,29 @@
+{
+  "name": "host-zero-devvit",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "prepare:game": "node scripts/prepare-game.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.server.json",
+    "build": "npm run prepare:game && npm run typecheck && vite build",
+    "build:watch": "npm run prepare:game && vite build --watch",
+    "dev": "devvit playtest",
+    "test": "node --test \"tests/*.test.mjs\" \"../tests/*.test.cjs\""
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.3",
+    "@devvit/web": "0.15.3",
+    "@hono/node-server": "2.1.6",
+    "devvit": "0.15.3",
+    "hono": "4.13.17"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "6.0.3",
+    "vite": "8.3.7"
+  }
+}

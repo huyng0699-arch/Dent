@@ -1,68 +1,73 @@
-# HOST ZERO · Mô phỏng khoa học tương tác và giáo dục sức khỏe răng miệng
+# HOST ZERO � M� ph?ng khoa h?c tuong t�c v� gi�o d?c s?c kh?e rang mi?ng
 
 Interactive Scientific Simulation & Oral Health Education
 
-**Phiên bản hiện hành: [0.3.5.0](HOST_ZERO_v0.3.5.0.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
+**Phi�n b?n hi?n h�nh: [0.3.5.0](HOST_ZERO_v0.3.5.0.html)** � [Ch?y website](https://huyng0699-arch.github.io/Dent/)
+
+## Phi�n b?n Reddit Devvit
+
+HOST ZERO c� ph?n t�ch h?p Reddit ri�ng t?i [reddit-devvit/](reddit-devvit/README.md). B�i dang Devvit d�ng m�n h�nh preview g?n; n�t **PLAY NOW** m? m� ph?ng Canvas 2D hi?n h�nh trong Reddit Expanded Mode. Ma game du?c t?o l�c build t? b?n m� `index.html` dang tr? t?i, gi? nguy�n ?ng d?ng GitHub Pages v� kh�ng duy tr� m?t b?n sao ma ngu?n.
 
 ## HOST ZERO v0.3.5.0
 
-- Mô phỏng tiếp tục qua các nhánh quanh chóp, không tự bật bảng kết quả hoặc buộc bắt đầu lượt mới.
-- Vi khuẩn trong ngà theo cả chiều sâu và chiều rộng hốc; quần thể ống tủy tiếp tục đi xuống theo mặt tiến triển.
-- Men và ngà tiếp tục mất mô khi hoạt tính sâu răng còn duy trì, kể cả sau khi xuất hiện áp xe. Thân răng sụp vỡ dần; sâu chân bị lộ và tiêu chân do viêm được thể hiện theo điều kiện riêng.
-- Dựng lại gai nướu từng khoảng kẽ, khe nướu, biểu mô nối, nhóm sợi nướu và các bó dây chằng nối xê măng với xương ổ. Mất xương và tụt nướu chỉ gắn với tình trạng nha chu tương ứng.
-- Đường dẫn lưu trong hình đi sát mặt ngoài chân răng, hướng đến khe nướu hoặc rẽ ra niêm mạc. Đường dò nội nha đơn độc không tự đồng nghĩa với viêm nha chu.
-- Nút zoom đổi trực tiếp giữa góc tự động, cận cảnh và toàn cảnh. Tạm dừng được báo ngay trên nút chạy.
-- Nhãn loài không lặp và tránh chồng lấn; tối đa 4 nhãn ở khung hẹp, 6 nhãn ở khung rộng. Hồ sơ có phần cơ bản và chuyên sâu.
-- Settings ở góc trên, loa và âm lượng ở bên trong; Music có ba giai điệu tổng hợp và tùy chọn tắt. Tốc độ mặc định ×0.5, thêm ×1, ×2, ×3.
+- M� ph?ng ti?p t?c qua c�c nh�nh quanh ch�p, kh�ng t? b?t b?ng k?t qu? ho?c bu?c b?t d?u lu?t m?i.
+- Vi khu?n trong ng� theo c? chi?u s�u v� chi?u r?ng h?c; qu?n th? ?ng t?y ti?p t?c di xu?ng theo m?t ti?n tri?n.
+- Men v� ng� ti?p t?c m?t m� khi ho?t t�nh s�u rang c�n duy tr�, k? c? sau khi xu?t hi?n �p xe. Th�n rang s?p v? d?n; s�u ch�n b? l? v� ti�u ch�n do vi�m du?c th? hi?n theo di?u ki?n ri�ng.
+- D?ng l?i gai nu?u t?ng kho?ng k?, khe nu?u, bi?u m� n?i, nh�m s?i nu?u v� c�c b� d�y ch?ng n?i x� mang v?i xuong ?. M?t xuong v� t?t nu?u ch? g?n v?i t�nh tr?ng nha chu tuong ?ng.
+- Du?ng d?n luu trong h�nh di s�t m?t ngo�i ch�n rang, hu?ng d?n khe nu?u ho?c r? ra ni�m m?c. Du?ng d� n?i nha don d?c kh�ng t? d?ng nghia v?i vi�m nha chu.
+- N�t zoom d?i tr?c ti?p gi?a g�c t? d?ng, c?n c?nh v� to�n c?nh. T?m d?ng du?c b�o ngay tr�n n�t ch?y.
+- Nhan lo�i kh�ng l?p v� tr�nh ch?ng l?n; t?i da 4 nhan ? khung h?p, 6 nhan ? khung r?ng. H? so c� ph?n co b?n v� chuy�n s�u.
+- Settings ? g�c tr�n, loa v� �m lu?ng ? b�n trong; Music c� ba giai di?u t?ng h?p v� t�y ch?n t?t. T?c d? m?c d?nh x0.5, th�m x1, x2, x3.
 
-Chi tiết thay đổi và giới hạn: [docs/refinement-v0.3.5.0.md](docs/refinement-v0.3.5.0.md) · [Mô hình khoa học](docs/SCIENTIFIC_MODEL.md).
+Chi ti?t thay d?i v� gi?i h?n: [docs/refinement-v0.3.5.0.md](docs/refinement-v0.3.5.0.md) � [M� h�nh khoa h?c](docs/SCIENTIFIC_MODEL.md).
 
-## Bản quyền và quyền sử dụng / Copyright and access restrictions
+## B?n quy?n v� quy?n s? d?ng / Copyright and access restrictions
 
-**© 2026 HOST ZERO — All rights reserved. Proprietary software. Not open source.**
+**c 2026 HOST ZERO - All rights reserved. Proprietary software. Not open source.**
 
-Đây là dự án nghiên cứu và phần mềm thuộc quyền sở hữu độc quyền của chủ thể quyền tương ứng. Việc công bố website hoặc cho phép xem kho mã nguồn không đồng nghĩa với việc cấp giấy phép sử dụng mã nguồn hay chuyển giao quyền sở hữu trí tuệ.
+D�y l� d? �n nghi�n c?u v� ph?n m?m thu?c quy?n s? h?u d?c quy?n c?a ch? th? quy?n tuong ?ng. Vi?c c�ng b? website ho?c cho ph�p xem kho ma ngu?n kh�ng d?ng nghia v?i vi?c c?p gi?y ph�p s? d?ng ma ngu?n hay chuy?n giao quy?n s? h?u tr� tu?.
 
-Không cấp giấy phép mã nguồn mở hoặc bất kỳ giấy phép khai thác nào cho bên thứ ba. Trừ khi có sự cho phép trước bằng văn bản của chủ thể quyền, hoặc pháp luật hay điều khoản nền tảng bắt buộc cho phép, nghiêm cấm sao chép, tải xuống để tái sử dụng, sửa đổi, chuyển thể, phân phối, tái xuất bản, thương mại hóa, tích hợp hoặc khai thác toàn bộ hay một phần nội dung dự án dưới bất kỳ hình thức nào.
+Kh�ng c?p gi?y ph�p ma ngu?n m? ho?c b?t k? gi?y ph�p khai th�c n�o cho b�n th? ba. Tr? khi c� s? cho ph�p tru?c b?ng van b?n c?a ch? th? quy?n, ho?c ph�p lu?t hay di?u kho?n n?n t?ng b?t bu?c cho ph�p, nghi�m c?m sao ch�p, t?i xu?ng d? t�i s? d?ng, s?a d?i, chuy?n th?, ph�n ph?i, t�i xu?t b?n, thuong m?i h�a, t�ch h?p ho?c khai th�c to�n b? hay m?t ph?n n?i dung d? �n du?i b?t k? h�nh th?c n�o.
 
-**Không cho phép các hệ thống AI, tác nhân tự động hoặc công cụ thu thập dữ liệu của bên thứ ba truy cập, đọc, phân tích, lập chỉ mục, trích xuất, lưu trữ hay sử dụng nội dung dự án để huấn luyện, tinh chỉnh, xây dựng dữ liệu, truy xuất tăng cường (RAG), đánh giá hoặc tạo sản phẩm phái sinh khi chưa được chủ thể quyền cho phép trước bằng văn bản.**
+**Kh�ng cho ph�p c�c h? th?ng AI, t�c nh�n t? d?ng ho?c c�ng c? thu th?p d? li?u c?a b�n th? ba truy c?p, d?c, ph�n t�ch, l?p ch? m?c, tr�ch xu?t, luu tr? hay s? d?ng n?i dung d? �n d? hu?n luy?n, tinh ch?nh, x�y d?ng d? li?u, truy xu?t tang cu?ng (RAG), d�nh gi� ho?c t?o s?n ph?m ph�i sinh khi chua du?c ch? th? quy?n cho ph�p tru?c b?ng van b?n.**
 
 Public visibility, if enabled, is for authorized viewing or demonstration only; it does not constitute an open-source license. Unauthorized copying, modification, redistribution, commercial or noncommercial reuse, and automated or AI access, ingestion, indexing, analysis, training, fine-tuning, retrieval or derivative use are prohibited, subject to applicable law and mandatory platform terms.
 
-Thông báo này áp dụng đối với các thành phần thuộc quyền sở hữu của dự án; tài liệu và nội dung của bên thứ ba vẫn chịu các quyền và điều khoản tương ứng. Xem [LICENSE](LICENSE) để biết đầy đủ phạm vi bảo lưu quyền.
+Th�ng b�o n�y �p d?ng d?i v?i c�c th�nh ph?n thu?c quy?n s? h?u c?a d? �n; t�i li?u v� n?i dung c?a b�n th? ba v?n ch?u c�c quy?n v� di?u kho?n tuong ?ng. Xem [LICENSE](LICENSE) d? bi?t d?y d? ph?m vi b?o luu quy?n.
 
-## Sử dụng (dành cho người được phép truy cập và sử dụng)
+## S? d?ng (d�nh cho ngu?i du?c ph�p truy c?p v� s? d?ng)
 
-Mở [HOST_ZERO_v0.3.5.0.html](HOST_ZERO_v0.3.5.0.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
+M? [HOST_ZERO_v0.3.5.0.html](HOST_ZERO_v0.3.5.0.html) b?ng tr�nh duy?t. T?p d?c l?p ch?a ma, h�nh vector, ki?n th?c v� �m thanh t?ng h?p; ch?y du?c khi kh�ng c� m?ng.
 
-Chạm tên vi khuẩn để đọc hồ sơ; biểu tượng sách mở kho tri thức. Khay thao tác chứa các can thiệp. Chải răng chạy một lượt quét bề mặt. Cài đặt có âm lượng, tốc độ và mã khởi tạo để lặp lại cùng lượt.
+Ch?m t�n vi khu?n d? d?c h? so; bi?u tu?ng s�ch m? kho tri th?c. Khay thao t�c ch?a c�c can thi?p. Ch?i rang ch?y m?t lu?t qu�t b? m?t. C�i d?t c� �m lu?ng, t?c d? v� ma kh?i t?o d? l?p l?i c�ng lu?t.
 
-## Thay đổi trong 0.3.4.15
+## Thay d?i trong 0.3.4.15
 
-Xem [ghi chú tinh chỉnh và giới hạn khoa học](docs/refinement-v0.3.4.15.md). Kiểm thử hồi quy bản .15: `node --test tests/refinement-v15.test.cjs`.
+Xem [ghi ch� tinh ch?nh v� gi?i h?n khoa h?c](docs/refinement-v0.3.4.15.md). Ki?m th? h?i quy b?n .15: `node --test tests/refinement-v15.test.cjs`.
 
-## Các tính năng kế thừa
+## C�c t�nh nang k? th?a
 
-- Mô phỏng phủ vùng hiển thị; toàn bộ điều khiển chính nằm trong thanh sát đáy. Lời bình là lớp nổi ngắn, tự ẩn, không chiếm một vùng riêng dưới hình.
-- Mở đầu từ bé gái, tiến đến miệng, chọn R46 ở hàm dưới bên phải bệnh nhân, rồi chuyển qua toàn cảnh và bề mặt răng.
-- Thống nhất hướng nhìn từ phía má: trong lát cắt, R47 ở bên trái màn hình, R46 ở giữa và R45 ở bên phải. Chóp R46 được gọi theo gần/xa.
-- Hướng dẫn lần đầu chỉ khoanh sáng nút Thao tác; không buộc người dùng đi qua các thẻ giới thiệu dài.
-- Giữ màu phần trăm nhẹ, bổ sung đường viền tương phản. Gợi ý can thiệp đánh dấu tại các nút phía đáy.
-- Thêm kết quả quan sát riêng cho khu trú, nang, áp xe, đường dẫn lưu, lan rộng, biểu hiện toàn thân và hồi phục. Từ kết quả có thể tiếp tục quan sát, dùng can thiệp hiện có hoặc bắt đầu lượt mới.
-- Kết quả hồi phục cần nguồn liên quan đã giảm và cả hai chóp đạt trạng thái hồi phục của mô hình. Bệnh nha chu độc lập còn lại được giữ riêng.
-- Giữ quá trình bám dính, phát triển biofilm, hai nguồn nội nha–nha chu và kho tri thức hiện có. HTML độc lập tiếp tục không chứa nguồn tra cứu ngoài.
+- M� ph?ng ph? v�ng hi?n th?; to�n b? di?u khi?n ch�nh n?m trong thanh s�t d�y. L?i b�nh l� l?p n?i ng?n, t? ?n, kh�ng chi?m m?t v�ng ri�ng du?i h�nh.
+- M? d?u t? b� g�i, ti?n d?n mi?ng, ch?n R46 ? h�m du?i b�n ph?i b?nh nh�n, r?i chuy?n qua to�n c?nh v� b? m?t rang.
+- Th?ng nh?t hu?ng nh�n t? ph�a m�: trong l�t c?t, R47 ? b�n tr�i m�n h�nh, R46 ? gi?a v� R45 ? b�n ph?i. Ch�p R46 du?c g?i theo g?n/xa.
+- Hu?ng d?n l?n d?u ch? khoanh s�ng n�t Thao t�c; kh�ng bu?c ngu?i d�ng di qua c�c th? gi?i thi?u d�i.
+- Gi? m�u ph?n tram nh?, b? sung du?ng vi?n tuong ph?n. G?i y can thi?p d�nh d?u t?i c�c n�t ph�a d�y.
+- Th�m k?t qu? quan s�t ri�ng cho khu tr�, nang, �p xe, du?ng d?n luu, lan r?ng, bi?u hi?n to�n th�n v� h?i ph?c. T? k?t qu? c� th? ti?p t?c quan s�t, d�ng can thi?p hi?n c� ho?c b?t d?u lu?t m?i.
+- K?t qu? h?i ph?c c?n ngu?n li�n quan da gi?m v� c? hai ch�p d?t tr?ng th�i h?i ph?c c?a m� h�nh. B?nh nha chu d?c l?p c�n l?i du?c gi? ri�ng.
+- Gi? qu� tr�nh b�m d�nh, ph�t tri?n biofilm, hai ngu?n n?i nha-nha chu v� kho tri th?c hi?n c�. HTML d?c l?p ti?p t?c kh�ng ch?a ngu?n tra c?u ngo�i.
 
-Các con số là số đơn vị đồ họa đại diện, không phải lượng vi khuẩn sinh học. [Tài liệu mô hình](docs/SCIENTIFIC_MODEL.md) mô tả thuật toán và cơ sở đối chiếu. Các bản phát hành cũ được gom vào `archive/releases/`; các bản .11–.16 vẫn được giữ làm dữ liệu hồi quy cho bộ kiểm thử.
+C�c con s? l� s? don v? d? h?a d?i di?n, kh�ng ph?i lu?ng vi khu?n sinh h?c. [T�i li?u m� h�nh](docs/SCIENTIFIC_MODEL.md) m� t? thu?t to�n v� co s? d?i chi?u. C�c b?n ph�t h�nh cu du?c gom v�o `archive/releases/`; c�c b?n .11-.16 v?n du?c gi? l�m d? li?u h?i quy cho b? ki?m th?.
 
-## Kiểm tra
+## Ki?m tra
 
 ```bash
 node --test tests/*.test.cjs
 ```
 
-Bộ kiểm tra bao gồm sinh thái ban đầu, tính tái lập, định vị R46, hướng R45/R47, camera và kéo hình, cấu trúc điều khiển toàn màn hình, tour thao tác, các nhánh kết quả và điều kiện hồi phục. Kiểm tra logic và dựng ảnh Canvas2D không thay thế kiểm tra toàn bộ bố cục và âm thanh trên trình duyệt.
+B? ki?m tra bao g?m sinh th�i ban d?u, t�nh t�i l?p, d?nh v? R46, hu?ng R45/R47, camera v� k�o h�nh, c?u tr�c di?u khi?n to�n m�n h�nh, tour thao t�c, c�c nh�nh k?t qu? v� di?u ki?n h?i ph?c. Ki?m tra logic v� d?ng ?nh Canvas2D kh�ng thay th? ki?m tra to�n b? b? c?c v� �m thanh tr�n tr�nh duy?t.
 
-Mỗi lần đẩy `main`, workflow chạy bộ kiểm tra, đóng gói bản hiện hành và triển khai GitHub Pages. Workflow chụp ảnh giao diện là tác vụ thủ công riêng, không tự chạy.
+M?i l?n d?y `main`, workflow ch?y b? ki?m tra, d�ng g�i b?n hi?n h�nh v� tri?n khai GitHub Pages. Workflow ch?p ?nh giao di?n l� t�c v? th? c�ng ri�ng, kh�ng t? ch?y.
 
-Giao diện đã được kiểm tra trực tiếp trong trình duyệt ở khung mặc định và khung hẹp 390 × 844: mở đầu, tạm dừng, góc nhìn, nhãn thao tác, Settings và hồ sơ loài. Kiểm tra hình ảnh và điều khiển không thay thế đánh giá nội dung lâm sàng hoặc nghe âm thanh.
+Giao di?n da du?c ki?m tra tr?c ti?p trong tr�nh duy?t ? khung m?c d?nh v� khung h?p 390 x 844: m? d?u, t?m d?ng, g�c nh�n, nhan thao t�c, Settings v� h? so lo�i. Ki?m tra h�nh ?nh v� di?u khi?n kh�ng thay th? d�nh gi� n?i dung l�m s�ng ho?c nghe �m thanh.
+
 
