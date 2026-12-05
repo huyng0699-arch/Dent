@@ -1,0 +1,6 @@
+node_modules/
+dist/
+src/client/game.html
+src/client/game-core.js
+src/client/game-core.css
+*.tsbuildinfo

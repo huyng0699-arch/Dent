@@ -4,6 +4,10 @@ Interactive Scientific Simulation & Oral Health Education
 
 **Phiên bản hiện hành: [0.3.5.0](HOST_ZERO_v0.3.5.0.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
 
+## Phiên bản Reddit Devvit
+
+HOST ZERO có phần tích hợp Reddit riêng tại [reddit-devvit/README.md](reddit-devvit/README.md). Bài đăng dùng preview gọn; **PLAY NOW** mở mô phỏng hiện hành trong Reddit Expanded Mode. Bản game được tạo lúc build từ bản phát hành mà `index.html` đang chọn, không duy trì một bản sao mã game.
+
 ## HOST ZERO v0.3.5.0
 
 - Mô phỏng tiếp tục qua các nhánh quanh chóp, không tự bật bảng kết quả hoặc buộc bắt đầu lượt mới.
