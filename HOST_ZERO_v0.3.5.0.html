@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mô phỏng vi sinh khoang miệng · 0.3.5.0</title><meta name="description" content="Interactive Scientific Simulation &amp; Oral Health Education. Mô phỏng khoa học tương tác và giáo dục sức khỏe răng miệng."></head><body style="margin:0;background:#211720">
+<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mô phỏng vi sinh khoang miệng · 0.3.5.0</title><meta name="host-zero-build" content="2026-12-05-attachment-systemic"><meta name="description" content="Interactive Scientific Simulation &amp; Oral Health Education. Mô phỏng khoa học tương tác và giáo dục sức khỏe răng miệng."></head><body style="margin:0;background:#211720">
 <div id="hz343" class="booting">
 <style>
 #hz343{position:relative;max-width:490px;margin:auto;background:#211720;overflow:hidden;border-radius:7px;color:#f5e3dc;font-family:monospace;isolation:isolate}
@@ -234,12 +234,21 @@ body{display:block;min-height:0}
  #hz343.tray-open .learn{bottom:112px}
  #hz343.tray-open.tray-tall .learn{bottom:166px}
 }
+/* Contextual systemic view appears only after vascular or systemic involvement. */
+#hz343 .systemicView{position:absolute;right:12px;top:76px;width:110px;padding:9px 8px;border:1px solid #cda9a28c;border-radius:14px;background:#fff9f1ed;color:#80525d;display:flex;align-items:center;gap:7px;font:11px system-ui;text-align:left;box-shadow:0 3px 16px #835b5910;cursor:pointer;z-index:8}
+#hz343 .systemicView[hidden]{display:none}
+#hz343 .systemicView svg{width:24px;height:38px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#hz343 .systemicView small{display:block;font-size:9px;line-height:1.5;color:#967576;margin-top:3px}
+#hz343 .systemicView[data-severity="severe"]{color:#9b4452;border-color:#bd7785;background:#fff1ecf5}
+#hz343 .systemicView:focus-visible{outline:2px solid #967287;outline-offset:3px}
+@media(max-width:380px){#hz343 .systemicView{width:100px;right:8px;font-size:10px}}
 </style>
 <div class="stage">
 <canvas id="h343cv" width="360" height="540" aria-label="VI SINH KHOANG MIỆNG"></canvas>
 <div id="h343level" class="levelTag" hidden></div>
 <div class="ver">V0.3.5.0</div>
 <button id="h343gear" class="ib gear" type="button" aria-label="Cài đặt"></button>
+<button id="h343systemicView" class="systemicView" type="button" aria-label="Xem diễn tiến toàn thân" hidden><svg viewBox="0 0 28 44" aria-hidden="true"><circle cx="14" cy="6" r="4"/><path d="M10 11h8l3 13-4 1-1 16h-4l-1-16-4-1 3-13M9 14 3 26m16-12 6 12M14 13v11m0-7-4 4m4-4 4 4"/></svg><span><span id="h343systemicLabel">Toàn thân</span><small id="h343systemicCaption">Xem diễn tiến</small></span></button>
 
 
 <button id="h343hint" class="hint" aria-label="Chải răng" hidden></button>
@@ -490,7 +499,13 @@ const Audio={
 
 
 function mineralDrive(){const a=Math.max(0,5.5-S.ph)/1.1,r=Math.max(0,S.ph-5.5)/1.5,f=protection();return a*(1-f)*(1-sealantAt(S.lesionX))-r*(.28+.5*f)}
-function startBrush(){S.lastBrush=S.time;S.fluoride=Math.max(S.fluoride,.55);S.fluorideGlow=2;if(S.brush){S.brushQueue=true;return}S.brush=.001;S.brushX=-110;S.brushManual=false;S.brushPointer=false;S.brushVisited.fill(0);logAction('brush')}
+function startBrush(){
+ S.lastBrush=S.time;S.fluoride=Math.max(S.fluoride,.55);S.fluorideGlow=2;if(S.brush){S.brushQueue=true;return}
+ // A single sweep disrupts exposed matrix more than the sheltered interface.
+ // This residual is recalculated for every sweep; repeated cleaning can remove it.
+ S.brushMatrix={eps:Float32Array.from(S.eps,(v,i)=>v*(.25+.4*S.mature[i])),mature:Float32Array.from(S.mature,v=>v*.55)};
+ S.brush=.001;S.brushX=-110;S.brushManual=false;S.brushPointer=false;S.brushVisited.fill(0);logAction('brush');
+}
 
 
 function brushFromPointer(){}
@@ -559,7 +574,10 @@ function spawnSurfaceArrival(){
  S.surfaceFlux.push({c,p:[[fromX,79],[x+(left?-22:22),Math.min(112,surface(x)-18)],[x,y]],u:0,d:rand(2.5,4.2),outgoing:false,host});
 }
 function adhesionAffinity(id,x){
- const h=surfaceNeighborhood(x);let affinity=id<=3?.63:id===4?.08+.28*clamp(h.donors/2,0,1):id===15?.035+.48*clamp(h.partners/3,0,1)*(1-h.oxygen*.75):.12+.68*h.eps;
+ const h=surfaceNeighborhood(x);
+ // In this succession model the bridging taxon establishes after pioneer partners.
+ if(id===15&&(h.partners<.5||h.eps<.025))return 0;
+ let affinity=id<=3?.63:id===4?.08+.28*clamp(h.donors/2,0,1):id===15?.035+.48*clamp(h.partners/3,0,1)*(1-h.oxygen*.75):.12+.68*h.eps;
  return clamp(affinity*(.12+.88*h.pellicle)+h.eps*.08,.01,.93);
 }
 function releaseSurfaceCell(c){
@@ -676,13 +694,15 @@ function updateBrush(dt){
  S.food=S.food.filter(f=>Math.abs(f.x-x)>45);
  for(let i=0;i<27;i++)if(Math.abs(bx(i)-x)<47){
   S.loose[i]*=Math.exp(-dt*12);
-  S.eps[i]*=Math.exp(-dt*.65);S.mature[i]*=Math.exp(-dt*.16);
+  const retained=S.brushMatrix,baseEPS=retained?.eps[i]??S.eps[i]*.35,baseMature=retained?.mature[i]??S.mature[i]*.55;
+  S.eps[i]=baseEPS+(S.eps[i]-baseEPS)*Math.exp(-dt*.95);
+  S.mature[i]=baseMature+(S.mature[i]-baseMature)*Math.exp(-dt*.32);
   S.brushVisited[i]=Math.min(1,S.brushVisited[i]+dt*2.8);
  }
  if(S.brush>=3)finishBrush();
 }
 function finishBrush(){
- S.surfaceFlux=S.surfaceFlux.filter(a=>a.outgoing);S.substrate*=.22;S.sucrose*=.22;S.bloom=0;S.bloomDelay=0;S.regrow=0;S.growthClock=0;S.brush=0;S.brushPointer=false;S.brushManual=false;
+ S.surfaceFlux=S.surfaceFlux.filter(a=>a.outgoing);S.substrate*=.22;S.sucrose*=.22;S.bloom=0;S.bloomDelay=0;S.regrow=0;S.growthClock=0;S.brush=0;S.brushPointer=false;S.brushManual=false;S.brushMatrix=null;
  if(S.brushQueue){S.brushQueue=false;startBrush()}
 }
 function drawColonization(){
@@ -697,7 +717,7 @@ function matrixEdges(cells){
   const eps=Math.min(interpolate(S.eps,a.x),interpolate(S.eps,b.x)),weight=coadhesionWeight(a.id,b.id);
   const clonal=a.id===b.id&&a.colony!==undefined&&a.colony===b.colony;
   const type=clonal?'clonal':weight&&dist<=10?'coadhesion':'matrix';
-  if(type==='matrix'&&(eps<.12||dist>11))continue;
+  if(type==='matrix'&&(eps<.06||dist>11))continue;
   if(type==='clonal'&&eps<.018)continue;
   const age=clamp(Math.min(a.attachedAge??0,b.attachedAge??0)/5,0,1);if(age<=0)continue;
   candidates.push({a,b,type,eps,dist,age,score:dist-(clonal?4:type==='coadhesion'?2:0)});
@@ -710,15 +730,26 @@ function matrixEdges(cells){
 }
 function drawBiofilm(){
  g.save();const supported=new Path2D();for(let x=L;x<R;x+=4)if(surfaceSupported(x+2))supported.rect(x,-120,4,610);g.clip(supported);
- g.save();g.beginPath();
- for(let x=L;x<=R;x+=2){const y=surface(x)-.55;x===L?g.moveTo(x,y):g.lineTo(x,y)}
- g.strokeStyle='#d7b989';g.lineWidth=.65;g.globalAlpha=interpolate(S.pellicle,S.lesionX)*.48;g.stroke();g.restore();
-  drawBand(basalHeight,'#d7c5b32c','#b7a89770');
+ // The salivary pellicle is a continuous, extremely thin coating, before bacteria.
+ // Thickness is exaggerated for visibility, separately from bacterial EPS.
+ g.save();g.lineCap='round';
+ for(let i=0;i<27;i++){
+  const a=L+i*(R-L)/27,b=L+(i+1)*(R-L)/27,p=S.pellicle[i];if(p<.01)continue;
+  g.beginPath();for(let x=a;x<b+1;x+=1){const y=surface(Math.min(x,R))-.55;x===a?g.moveTo(x,y):g.lineTo(x,y)}
+  g.globalAlpha=p*.85;g.strokeStyle='#b49b67';g.lineWidth=.9;g.stroke();
+ }g.restore();
+ drawBand(basalHeight,'#dac6a36e','#998a5da6');
  const cells=S.cells.filter(stableSurface);
  // Irregular translucent microcolony matrix, clipped to the tooth exterior.
  g.save();const exterior=new Path2D();exterior.moveTo(L,-120);exterior.lineTo(R,-120);
  for(let x=R;x>=L;x-=2)exterior.lineTo(x,surface(x)-.4);exterior.closePath();g.clip(exterior);
  for(const c of cells){
+  // Short attachment strands anchor basal pioneers to the pellicle, not to air.
+  if(isBasal(c)){
+   const [x,y]=cellPos(c),age=clamp((c.attachedAge??0)/3,0,1);g.save();g.globalAlpha=.28+.4*age;
+   for(const d of [-1.6,1.6])path(g,`M${x+d*.6} ${y+1} Q${x+d} ${surface(x)-2} ${x+d*1.5} ${surface(x)-.7}`,null,'#9b8c60',.7);
+   g.restore();
+  }
   const eps=interpolate(S.eps,c.x),age=clamp((c.attachedAge??0)/6,0,1);if(eps<.018||age<=0)continue;
    const [x,y]=cellPos(c),r=3.2+5.5*eps;
    g.save();g.globalAlpha=age;const z=g.createRadialGradient(x,y,.3,x,y,r);z.addColorStop(0,'#b9ac8874');z.addColorStop(.7,'#c9bd9b50');z.addColorStop(1,'#c9bd9b00');
@@ -726,7 +757,7 @@ function drawBiofilm(){
  }
  for(const e of matrixEdges(cells)){
   const A=cellPos(e.a),B=cellPos(e.b),dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);if(d<2)continue;
-   g.save();g.globalAlpha=e.age*Math.min(.58,.18+e.eps*.48);g.lineCap='round';g.beginPath();
+   g.save();g.globalAlpha=e.age*Math.min(.8,.35+e.eps*.5);g.lineCap='round';g.beginPath();
   if(e.type==='coadhesion'){g.moveTo(mix(A[0],B[0],.34),mix(A[1],B[1],.34));g.lineTo(mix(A[0],B[0],.66),mix(A[1],B[1],.66));g.strokeStyle='#b09982';g.lineWidth=.8}
   else{g.moveTo(A[0],A[1]);g.quadraticCurveTo((A[0]+B[0])/2,(A[1]+B[1])/2-.9,B[0],B[1]);g.strokeStyle='#c3b18e';g.lineWidth=1.15+e.eps*.65}
    const stroke=g.strokeStyle,lw=g.lineWidth;g.strokeStyle='#d1c4a88c';g.lineWidth=lw+2.6;g.stroke();g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();g.restore();
@@ -736,7 +767,7 @@ function drawBiofilm(){
 function colonizationHint(){
  const attached=S.cells.filter(stableSurface),matrix=S.eps.reduce((a,b)=>a+b,0)/27;
  if(!attached.length)return ['Lớp màng từ nước bọt','Protein và glycoprotein nước bọt hấp phụ lên men, tạo màng thụ đắc. Màng này có trước mảng bám vi khuẩn.','pellicle'];
- if(attached.length<12&&matrix<.035)return ['Bám dính và thiết lập','Một số vi khuẩn tiếp xúc rồi rời bề mặt; các tế bào bám ổn định có thể phân chia và tạo chỗ bám cho tế bào khác.','adhesion'];
+ if(attached.length<12&&matrix<.035)return ['Vi khuẩn tiên phong bám lên màng','Các liên cầu và Actinomyces bám lên màng thụ đắc, rồi tạo vi cụm và ma trận ngoại bào. Những đối tác phù hợp bám tiếp vào mạng này.','adhesion'];
  if(matrix<.12)return ['Đồng bám dính','Phân chia tại chỗ và đồng bám dính tạo các cụm nhỏ. Thành phần cộng đồng phụ thuộc các đối tác và nguồn dinh dưỡng tại vùng bám.','coadhesion'];
  return ['Ma trận phát triển quanh vi cụm','Ma trận ngoại bào giữ và tổ chức các tế bào. Khi có sucrose, glucan do một số liên cầu tổng hợp góp phần tăng tích lũy và độ bám của cộng đồng. Vi khuẩn phân chia tại chỗ tạo vi cụm, đồng thời liên kết với những tế bào bên cạnh.','matrix'];
 }
@@ -781,6 +812,7 @@ function placeTour(){
 function narrationText(h){const s=h[1].trim();const first=s.match(/^.*?[.!?](?=\s|$)/u);return first?first[0]:s}
 function narrationDuration(s){const tokens=s.trim().split(/\s+/u).filter(Boolean).length;return clamp(900+tokens*60000/220,2600,10000)}
 function renderHud(){
+ syncSystemicView();
   $('level').hidden=S.level===0;$('level').textContent=S.level===0?'':endingTitle();$('percent').hidden=S.ending.active;$('percent').title='Tiến triển trong giai đoạn mô phỏng; chạm để đọc';$('percent').setAttribute('aria-label','Tiến triển giai đoạn mô phỏng: '+Math.floor(S.p*100)+'%; chạm để đọc');
  let n=suggestedAction();if(!actions().includes(n))n='';$('hint').hidden=!n||tourStep>=0;
  $('action').classList.toggle('recommended',Boolean(n)&&!introActive&&tourStep<0);$('tray').querySelectorAll('[data-act]').forEach(b=>b.classList.toggle('recommended',b.dataset.act===n));
@@ -794,6 +826,7 @@ function camera(dt){
  if(introActive&&introJourneyStart>=0)return;
  let x=180,y=188,s=1.7,focus=S.rootTreated?600:S.level<5?S.front:850;
  if(S.level===3){s=mix(1.7,1.2,smooth(S.p));y=mix(188,335,smooth(S.p))}if(S.level===4){s=1;y=clamp(focus-10,270,WH-270)}if(S.ending.active){const wide=S.ending.neighbors.some(n=>n.inflammation>.08)||S.ending.foci.some(f=>f.spread>.2);s=wide?Math.min(.4,(W-26)/1000):.9;x=180;y=wide?535:800}
+ if(S.ending.active&&S.view===0&&S.time<S.ending.vascularFocusUntil){s=.43;x=180;y=1030}
  if(S.view===1){s=S.ending.active?1.2:2.75;x=S.level<4?S.lesionX:180;y=S.level<=1?surface(S.lesionX)-4:focus}
  if(S.view===2){s=Math.min((W-26)/1000,.4);x=180;y=490}
  if(S.brush){x=180;y=188;s=1.7}else if(S.pin&&S.view!==2){x=S.pin.x;y=S.pin.y;if(S.pin.s)s=S.pin.s}
@@ -818,10 +851,21 @@ function anatomyLabels(){
  if(yy===null)continue;line(g,p[0],p[1],X<W/2?X+w:X,yy-4,'#c3a39c8a',.8);rect(g,X,yy-14,w,20,'#fffaf4ef');txt(g,name,X+6,yy,'#75515c',10);tissueHits.push({x:X-3,y:yy-18,w:w+6,h:28,tissue:id})}
 
 }
-function host(){const z=g.createRadialGradient(W/2,220,15,W/2,220,Math.max(260,W*.55));z.addColorStop(0,'#fff4e5');z.addColorStop(1,'#f6ddd1');rect(g,0,0,W,H,z);g.save();g.translate(W/2-180,0);g.drawImage(art.host,0,0);for(let i=0;i<72;i++){const p=pos(sys[i%sys.length],(i*.137+S.time*.065)%1);g.globalAlpha=.16+.7*S.systemic;oval(g,p[0],p[1],1.2+S.systemic*.7,1.2+S.systemic*.7,'#c98779')}g.globalAlpha=1;g.restore()}
+function host(){
+ const e=S.ending,z=g.createRadialGradient(W/2,220,15,W/2,220,Math.max(260,W*.55));z.addColorStop(0,'#fff4e5');z.addColorStop(1,'#f6ddd1');rect(g,0,0,W,H,z);
+ g.save();g.translate(W/2-180,0);g.drawImage(art.host,0,0);
+ // Circulating cells are distinct from the inflammatory response of the host.
+ for(let i=0;i<48;i++){const p=pos(sys[i%sys.length],(i*.137+S.time*.065)%1);g.globalAlpha=.32;oval(g,p[0],p[1],1.4,1,'#bc7779')}
+ for(let i=0;i<Math.ceil(e.bacteremia*52);i++){const p=pos(sys[i%sys.length],(i*.173+S.time*.08)%1);g.globalAlpha=.5+.35*e.bacteremia;oval(g,p[0],p[1],1.6,1.3,'#826744');oval(g,p[0]+2.2,p[1]+.7,1.4,1.1,'#b49b5f')}
+ if(e.systemic>.18){const pulse=.7+.3*Math.sin(S.time*3.5);g.globalAlpha=e.systemic*.25*pulse;oval(g,180,193,37,48,'#d98078');oval(g,180,66,24,28,'#d98078')}
+ if(e.organDysfunction>.18){g.globalAlpha=clamp(e.organDysfunction*.65,0,.5);for(const [x,y,rx,ry] of [[161,182,19,31],[199,182,19,31],[156,263,12,18],[204,263,12,18]])oval(g,x,y,rx,ry,'#916c9e')}
+ g.globalAlpha=.85;oval(g,174,99,4.5,3,'#b76c59');g.restore();
+ // The shared stage label and one-at-a-time narration describe this view.
+}
 function endingCheckpoint(){
  const e=S.ending;if(!e.active||S.treatment)return null;const max=k=>Math.max(...e.foci.map(f=>f[k]));
- if(endingInRecovery()&&e.rootSource<.01&&e.source<.01&&e.foci.every(f=>f.outcome==='repaired')){
+ if(e.organDysfunction>.18&&!S.medicalCare)return {key:'severe',title:'Biến chứng toàn thân nặng',text:'Đáp ứng viêm đang ảnh hưởng chức năng cơ quan trong nhánh minh họa. Cần đánh giá và điều trị khẩn cấp.',action:'hospital'};
+ if(endingInRecovery()&&e.rootSource<.01&&e.source<.01&&e.systemic<=.18&&e.bacteremia<=.035&&e.organDysfunction<=.18&&e.foci.every(f=>f.outcome==='repaired')){
   if(e.hasPeriodontitis&&!e.periodontalTreated&&e.periodontalSource>=.01)return {key:'apical-repaired-perio',title:'Quanh chóp đã hồi phục trong mô hình',text:'Nguồn nội nha đã được kiểm soát. Tình trạng nha chu có từ trước vẫn cần được theo dõi riêng.',action:'perio'};
   if(!e.periodontal.communication||e.periodontalSource<.01)return {key:'repaired',title:'Theo dõi sau can thiệp',text:'Các nguồn liên quan đã được kiểm soát. Mô hình ghi nhận giảm viêm và hồi phục vùng quanh chóp.',action:''};
  }
@@ -1117,7 +1161,20 @@ function drawLesion(){
   for(let y=e;y<Math.min(S.front,410);y+=7)for(let X=x-100;X<x+100;X+=8)if(Math.sin(X*7+y*13)>.6)oval(g,X,y,.7,1.2,'#c7a57a28');g.restore()
 }
 function drawPulp(){g.save();g.clip(pulp);let k=S.necrosis,z=g.createLinearGradient(0,350,0,830);z.addColorStop(0,k>.35?'#49343f':'#ce6975');z.addColorStop(clamp(k,.02,.98),'#77404e');z.addColorStop(1,'#c45664');rect(g,88,345,185,495,S.rootTreated?'#5b625e':k>0?z:'#c65b6a');for(let side of [-1,1]){let x=180+side*52,tracks=S.rootTreated?[[0,'#dbaf80',9],[0,'#f5d0a5',3]]:[[0,'#733943',8],[-3,'#f08b81',3],[3,'#799dc4',3],[0,'#f1cc80',1.5]];for(let [off,f,w] of tracks)path(g,`M${x+off} 830 Q${x+off} 605 ${180+off+side*20} 520 Q${180+off} 470 ${180+off+side*64} 372`,null,f,w)}if(k&&!S.rootTreated){g.globalAlpha=.68*k;rect(g,90,345,180,495,'#24232c');g.globalAlpha=1}g.restore()}
-function blood(){g.drawImage(art.vessel,0,0);for(let b of S.blood){let r=routes[b.j],p=pos(r.p,b.u),off=b.off*r.w*.55,s=b.j===0?1:r.w>10?.65:.35;g.save();g.translate(p[0]+Math.sin(p[2])*off,p[1]-Math.cos(p[2])*off);g.rotate(p[2]);oval(g,0,0,8*s,4.5*s,'#d97876','#ef9a89');oval(g,0,0,3.8*s,1.7*s,'#98434c');g.restore()}}
+function blood(){
+ g.drawImage(art.vessel,0,0);for(let b of S.blood){let r=routes[b.j],p=pos(r.p,b.u),off=b.off*r.w*.55,s=b.j===0?1:r.w>10?.65:.35;g.save();g.translate(p[0]+Math.sin(p[2])*off,p[1]-Math.cos(p[2])*off);g.rotate(p[2]);oval(g,0,0,8*s,4.5*s,'#d97876','#ef9a89');oval(g,0,0,3.8*s,1.7*s,'#98434c');g.restore()}
+ drawVascularDissemination();
+}
+function bloodstreamRoute(root){return [...routes[root+1].p].reverse().concat(routes[0].p.slice(root+2))}
+function drawVascularDissemination(){
+ const e=S.ending;if(!e.active||e.bacteremia<.01)return;
+ const root=e.foci[0].spread>=e.foci[1].spread?0:1,track=bloodstreamRoute(root);
+ g.save();g.globalAlpha=clamp(e.bacteremia*1.8,.1,.8);
+ for(let i=0;i<Math.ceil(e.bacteremia*48);i++){
+  const p=pos(track,(S.time*.055+i*.381966)%1);g.save();g.translate(p[0],p[1]);g.rotate(p[2]);
+  oval(g,-1.4,0,1.6,1.4,'#8e7849','#d6bd79');oval(g,1.5,.5,1.5,1.3,'#9b8150','#dec889');g.restore();
+ }g.restore();
+}
 function cellPos(c){const from=c.birth||c.settling,u=from?smooth(c.age/(c.birth?1.15:.45)):1;return from?[mix(from.x,c.x,u),mix(from.y,c.y,u)]:[c.x,c.y]}
 function entities(){
  drawColonization();
@@ -1465,7 +1522,7 @@ function sync(){
 }
 function suggestedAction(){
  if(introActive||panel||S.paused||S.treatment||S.brush)return '';
- if(S.ending.active&&S.systemic>.18)return 'hospital';
+ if(S.ending.active&&(S.systemic>.18||S.ending.organDysfunction>.18))return 'hospital';
  if(S.ending.active&&S.sourceControlled&&periodontalSourceActive())return 'perio';
  if(S.sourceControlled)return S.time-S.lastBrush>25&&S.coverage>.25?'brush':'';
  if(S.level<=1)return S.acidTime>3&&S.time-S.lastBrush>13?'brush':'';
@@ -1473,6 +1530,7 @@ function suggestedAction(){
 }
 function chooseHint(){
  if(S.ending.active&&!S.treatment&&!S.brush){
+  if(S.ending.systemic>.18||S.ending.bacteremia>.035||S.ending.organDysfunction>.18)return endingHint();
   const t=S.tissue,phase=Math.floor(S.time/9)%4;
   if(!S.sourceControlled&&phase===1&&t.collapse>.08)return ['Thân răng tiếp tục mất mô','Khi hoạt tính sâu răng còn duy trì, ngà bị phá hủy làm men phía trên mất nâng đỡ; thân răng có thể sụp vỡ dù tổn thương quanh chóp đang diễn tiến.','caries'];
   if(phase===2&&t.resorption.some(v=>v>.06))return ['Tiêu chân liên quan viêm kéo dài','Một phần tình huống có tiêu chân tại vùng viêm quanh chóp. Đây là diễn tiến có điều kiện, không phải hậu quả bắt buộc của mọi áp xe.','apicalPathology'];
@@ -1577,7 +1635,7 @@ function paintHistory(kind='ph'){
 }
 function modelCSV(){
  const rows=[['model_version','seed','time_model_s','pH_model_mean','pH_model_lesion','saliva_relative','lactate_relative','stage_index','displayed_cells']];
- for(const p of S.history)rows.push(['0.3.4.15',S.seed,p.t.toFixed(3),p.ph.toFixed(4),p.local.toFixed(4),p.flow.toFixed(4),p.lactate.toFixed(4),p.level,p.counts.reduce((a,b)=>a+b,0)]);
+ for(const p of S.history)rows.push(['0.3.5.0',S.seed,p.t.toFixed(3),p.ph.toFixed(4),p.local.toFixed(4),p.flow.toFixed(4),p.lactate.toFixed(4),p.level,p.counts.reduce((a,b)=>a+b,0)]);
  return rows.map(r=>r.join(',')).join('\r\n');
 }
 function downloadModelData(){const url=URL.createObjectURL(new Blob(['\ufeff'+modelCSV()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`oral_microbiology_${S.seed}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
@@ -1594,6 +1652,21 @@ function cycleSpeed(){S.speed=SPEED_STEPS[(SPEED_STEPS.indexOf(S.speed)+1)%SPEED
 function cycleView(){
  S.ending.showHost=false;S.view=(S.view+1)%3;S.pin=null;if(panel)close();else sync();
 }
+function systemicStatus(){
+ const e=S.ending;
+ if(e.organDysfunction>.18)return {key:'severe',title:'BIẾN CHỨNG TOÀN THÂN NẶNG',caption:'Đáp ứng viêm gây suy chức năng cơ quan',label:'Toàn thân',short:'Suy cơ quan'};
+ if(e.systemic>.18)return {key:'systemic',title:'BIỂU HIỆN TOÀN THÂN',caption:'Sốt, mệt và tăng nhịp tim được minh họa',label:'Toàn thân',short:'Sốt · mệt'};
+ if(e.bacteremia>.035)return {key:'blood',title:'VI KHUẨN VÀO MÁU',caption:'Vi khuẩn theo dòng tuần hoàn; vật chủ tiếp tục thanh thải',label:'Vào máu',short:'Theo dòng máu'};
+ return {key:'local',title:'ĐÁP ỨNG ĐANG GIẢM',caption:'Tiếp tục theo dõi sau kiểm soát nguồn nhiễm',label:'Toàn thân',short:'Đang hồi phục'};
+}
+function syncSystemicView(){
+ const e=S.ending,b=$('systemicView'),shown=e.active&&(e.bacteremia>.035||e.systemic>.18||e.organDysfunction>.18||isHost());
+ b.hidden=!shown||introActive||tourStep>=0||Boolean(panel);if(b.hidden)return;
+ const status=systemicStatus(),hostView=isHost();b.dataset.severity=status.key;
+ $('systemicLabel').textContent=hostView?'Về răng':status.label;$('systemicCaption').textContent=hostView?'Ổ nhiễm ban đầu':status.short;
+ b.setAttribute('aria-label',hostView?'Trở về quan sát răng':'Xem diễn tiến toàn thân: '+status.title);
+}
+$('systemicView').onclick=()=>{const e=S.ending;e.showHost=!isHost();S.view=0;S.pin=null;if(!e.showHost)e.vascularFocusUntil=0;sync()};
 function showProgress(){
  open('progress','TIẾN TRIỂN MÔ PHỎNG','<section class="articleSection"><h3>'+chapterNames[S.level]+' · '+Math.floor(S.p*100)+'%</h3><p>Phần trăm biểu thị tiến triển trong giai đoạn đang quan sát. Mỗi giai đoạn bắt đầu lại từ 0%.</p><p class="note">Thời gian đã được rút gọn để quan sát; chỉ số này không dùng ước tính nguy cơ hay thời gian bệnh ở người.</p></section>');
 }
@@ -1654,8 +1727,9 @@ const regionAnatomy=Object.freeze([
 ]);
 function endingRandom(){const e=S.ending;e.rng=(e.rng+0x6D2B79F5)>>>0;let t=e.rng;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
 function initializeEnding(){
- S.ending={rng:(runSeed^0xA341316C)>>>0,active:false,age:0,source:0,rootSource:0,periodontalSource:0,systemic:0,bacteremia:0,softTissue:0,healing:0,events:[],history:[],clock:0,selected:6,foci:[],neighbors:regionAnatomy.filter(t=>t.id!==6).map(t=>({id:t.id,exposure:0,inflammation:0,boneLoss:0,pulpVitality:1})),periodontal:{left:0,right:0,communication:false},host:0,aggression:0,epithelial:0,drainage:0,cortex:0,lateral:[0,0]};
+ S.ending={rng:(runSeed^0xA341316C)>>>0,active:false,age:0,source:0,rootSource:0,periodontalSource:0,systemic:0,bacteremia:0,organDysfunction:0,dysregulation:0,vascularSeen:false,systemicSeen:false,severeSeen:false,vascularFocusUntil:0,softTissue:0,healing:0,events:[],history:[],clock:0,selected:6,foci:[],neighbors:regionAnatomy.filter(t=>t.id!==6).map(t=>({id:t.id,exposure:0,inflammation:0,boneLoss:0,pulpVitality:1})),periodontal:{left:0,right:0,communication:false},host:0,aggression:0,epithelial:0,drainage:0,cortex:0,lateral:[0,0]};
  const e=S.ending;e.host=.52+endingRandom()*.9;e.aggression=.65+endingRandom()*.85;e.epithelial=endingRandom();e.drainage=.15+endingRandom()*.85;e.cortex=.35+endingRandom()*.65;e.lateral=[.5+endingRandom()*.7,.5+endingRandom()*.7];e.hasPeriodontitis=endingRandom()<.28;e.pocketBaseline=e.hasPeriodontitis?.28+endingRandom()*.24:.03+endingRandom()*.06;e.periodontalTreated=false;
+ e.dysregulation=clamp((1.35-e.host)*.7+(e.aggression-.65)*.25,0,1);
  for(const [i,p] of regionAnatomy[1].roots.entries())e.foci.push({root:i,x:p.x,y:p.y,age:0,activity:0,inflammation:0,pus:0,epithelium:0,granulation:0,boneLoss:0,radius:4,spread:0,drainProgress:0,drainOpen:false,drainRoute:'',outcome:'localized',lastEvent:-100});
 }
 function endingLog(kind,focus=null){const e=S.ending;e.events.push({time:S.time,kind,root:focus?.root??null});if(e.events.length>32)e.events.shift()}
@@ -1721,11 +1795,24 @@ function updatePeriapical(dt){
   // Extension of the periapical field alone does not establish pulpal necrosis.
   n.pulpVitality=1;
  }
- e.softTissue=mix(e.softTissue,maxSpread,1-Math.exp(-dt*.05));e.bacteremia=clamp(e.bacteremia+dt*(maxSpread>.45?maxSpread*e.source*.007:0)-dt*e.bacteremia*(.012*e.host+(recovering?.06:0)),0,1);
- const systemicTarget=maxSpread>.6?clamp((maxSpread-.5)*e.source/(e.host+.2),0,1):0;e.systemic=mix(e.systemic,recovering?0:systemicTarget,1-Math.exp(-dt*(recovering?.04:.012)));
+ e.softTissue=mix(e.softTissue,maxSpread,1-Math.exp(-dt*.05));updateSystemic(dt,maxSpread,recovering);
  e.healing=recovering?clamp(1-maxInflammation,0,1):0;S.abscess=maxPus*110;S.systemic=e.systemic;S.p=0;S.hold=0;S.front=825;S.ended=false;
  const next=e.systemic>.18?7:maxPus>.22||maxSpread>.2?6:5;if(S.level!==next){S.level=next;S.pin=null;syncTray(true)}
- e.clock+=dt;if(e.clock>=2){e.clock=0;e.history.push({t:S.time,source:e.source,rootSource:e.rootSource,periodontalSource:e.periodontalSource,pus:maxPus,spread:e.softTissue,systemic:e.systemic,left:e.neighbors[0].inflammation,right:e.neighbors[1].inflammation});if(e.history.length>180)e.history.shift()}
+ e.clock+=dt;if(e.clock>=2){e.clock=0;e.history.push({t:S.time,source:e.source,rootSource:e.rootSource,periodontalSource:e.periodontalSource,pus:maxPus,spread:e.softTissue,bacteremia:e.bacteremia,systemic:e.systemic,organDysfunction:e.organDysfunction,left:e.neighbors[0].inflammation,right:e.neighbors[1].inflammation});if(e.history.length>180)e.history.shift()}
+}
+/* Distinct educational indices: bloodstream organisms, systemic response, organ dysfunction.
+   Sepsis does not require detectable bacteremia. None of these indices is a clinical score. */
+function updateSystemic(dt,maxSpread,recovering){
+ const e=S.ending,influx=!recovering&&maxSpread>.45?(maxSpread-.35)*e.source*.012:0;
+ e.bacteremia=clamp(e.bacteremia+dt*influx-dt*e.bacteremia*(.012*e.host+(recovering?.06:0)+(S.medicalCare?.045:0)),0,1);
+ const localDrive=maxSpread>.35?(maxSpread-.35)*e.source/(e.host+.2):0;
+ const target=recovering?e.bacteremia*.25:clamp(localDrive+e.bacteremia*.3,0,1);
+ e.systemic=mix(e.systemic,target,1-Math.exp(-dt*(S.medicalCare?.055:recovering?.025:.012)));
+ const organTarget=recovering?0:clamp(Math.max(0,e.systemic-.42)*e.dysregulation*1.5,0,1);
+ e.organDysfunction=mix(e.organDysfunction,organTarget,1-Math.exp(-dt*(S.medicalCare?.018:recovering?.008:.004)));
+ if(e.bacteremia>.035&&!e.vascularSeen){e.vascularSeen=true;e.vascularFocusUntil=S.time+12;endingLog('bacteremia')}
+ if(e.systemic>.18&&!e.systemicSeen){e.systemicSeen=true;endingLog('systemic_response')}
+ if(e.organDysfunction>.18&&e.systemic>.18&&!e.severeSeen){e.severeSeen=true;endingLog('organ_dysfunction')}
 }
 function progress(dt){
  if(S.treatment)return;
@@ -1736,7 +1823,7 @@ function progress(dt){
  syncDepth();if(S.level>=4)S.necrosis=clamp(S.necrosis+dt/40,0,1);if(S.p>=1&&!(S.level===0&&d<=0))S.hold=.45;
 }
 const outcomeNames={localized:'VIÊM QUANH CHÓP',granuloma:'VIÊM KHU TRÚ KÉO DÀI',cyst:'NANG VIÊM QUANH CHÓP',abscess:'ÁP XE QUANH CHÓP',draining:'ÁP XE CÓ ĐƯỜNG DÒ',spreading:'NHIỄM KHUẨN LAN RỘNG',healing:'ĐANG HỒI PHỤC',repaired:'THEO DÕI SAU ĐIỀU TRỊ'};
-function endingTitle(){const e=S.ending;if(!e.active)return chapterNames[S.level];if(e.systemic>.18)return 'BIỂU HIỆN TOÀN THÂN';if(endingInRecovery())return e.foci.every(f=>f.outcome==='repaired')?outcomeNames.repaired:outcomeNames.healing;if(e.foci.some(f=>f.spread>.25))return outcomeNames.spreading;if(S.sourceControlled&&periodontalSourceActive())return 'TỔN THƯƠNG NỘI NHA–NHA CHU';const rank={localized:0,granuloma:1,cyst:2,abscess:3,draining:4,spreading:5,healing:6,repaired:7};return outcomeNames[e.foci.reduce((a,b)=>rank[a.outcome]>=rank[b.outcome]?a:b).outcome]}
+function endingTitle(){const e=S.ending;if(!e.active)return chapterNames[S.level];if(e.organDysfunction>.18||e.systemic>.18||e.bacteremia>.035)return systemicStatus().title;if(endingInRecovery())return e.foci.every(f=>f.outcome==='repaired')?outcomeNames.repaired:outcomeNames.healing;if(e.foci.some(f=>f.spread>.25))return outcomeNames.spreading;if(S.sourceControlled&&periodontalSourceActive())return 'TỔN THƯƠNG NỘI NHA–NHA CHU';const rank={localized:0,granuloma:1,cyst:2,abscess:3,draining:4,spreading:5,healing:6,repaired:7};return outcomeNames[e.foci.reduce((a,b)=>rank[a.outcome]>=rank[b.outcome]?a:b).outcome]}
 function endingTreatment(t){
  const e=S.ending;if(!e.active)return;
  if(t.kind==='drain'){for(const f of e.foci){if(f.pus<.05)continue;f.pus*=.32;f.drainRoute='mucosa';f.drainProgress=1;f.drainOpen=true}endingLog('clinical_drainage')}
@@ -1842,34 +1929,48 @@ function gingivalRegions(){
   {d:'M603 348 Q608 320 614 310 Q621 299 629 315 Q667 333 740 340 L740 440 Q674 430 590 422 Q599 384 603 348Z',anchors:[{x:603,y:348,dir:1}],base:435}
  ];
 }
+function attachmentToothX(a,y){
+ if(a.side)return y>=342?rootSurfaceX(y,a.side):(a.side<0?62:298)+a.dir*(342-y)*.35;
+ return a.x-a.dir*(y-a.y)*.18;
+}
+function gingivalAttachment(a){
+ const start=a.y-9,end=a.y+13,points=[];
+ for(let y=start;y<=end;y+=2)points.push([attachmentToothX(a,y)+a.dir*1.4,y]);
+ return {junction:points,connective:Array.from({length:7},(_,i)=>{const y=end+4+i*2.2;return {x:attachmentToothX(a,y)+a.dir*.6,y}})};
+}
+function gingivalBundle(c,d){
+ path(c,d,null,'#916e6c55',2.6);path(c,d,null,'#fff0d4df',1.05);
+}
 function gingivalFiberGroups(c,r){
  for(const a of r.anchors){
   const {x,y,dir}=a,crest=a.side?alveolarCrestY(a.side):413;
   // Dentogingival: cervical cementum to marginal/papillary connective tissue.
-  for(let i=0;i<6;i++)path(c,'M'+(x+dir*1.5)+' '+(y+12+i*1.8)+' Q'+(x+dir*(12+i*2))+' '+(y-3)+' '+(x+dir*(20+i*5))+' '+(y-11-i*4),null,'#f8e2d17a',1);
+  for(const [i,o] of gingivalAttachment(a).connective.entries())gingivalBundle(c,'M'+o.x+' '+o.y+' Q'+(x+dir*(12+i*2))+' '+(y+10)+' '+(x+dir*(20+i*4))+' '+(y-5-i*2.5));
   // Alveologingival: alveolar crest to the overlying gingiva.
   const boneX=a.side?rootSurfaceX(crest,a.side)+dir*12:x-dir*2;
-  for(let i=0;i<4;i++)path(c,'M'+(boneX+dir*i*2)+' '+(crest+2)+' Q'+(x+dir*(18+i*4))+' '+(y+24)+' '+(x+dir*(20+i*5))+' '+(y-5-i*4),null,'#f5d1c970',.9);
+  for(let i=0;i<4;i++)gingivalBundle(c,'M'+(boneX+dir*i*2)+' '+(crest+2)+' Q'+(x+dir*(18+i*4))+' '+(y+29)+' '+(x+dir*(20+i*5))+' '+(y-2-i*3));
+  // Dentoperiosteal fibers pass from cervical cementum over the alveolar crest.
+  for(let i=0;i<3;i++){const Y=y+26+i*3,X=attachmentToothX(a,Y)+dir*.6;gingivalBundle(c,'M'+X+' '+Y+' Q'+(boneX+dir*(11+i*3))+' '+(crest-14)+' '+(boneX+dir*(20+i*3))+' '+(crest+7))}
   // Circumferential collar is represented by short arcs in this longitudinal section.
-  for(let i=0;i<3;i++)path(c,'M'+(x+dir*(7+i*2))+' '+(y-22)+' Q'+(x+dir*(14+i*2))+' '+(y-9)+' '+(x+dir*(9+i*2))+' '+(y+5),null,'#f5d9c96b',.8);
+  for(let i=0;i<3;i++)path(c,'M'+(x+dir*(7+i*2))+' '+(y-19)+' Q'+(x+dir*(14+i*2))+' '+(y-7)+' '+(x+dir*(9+i*2))+' '+(y+7),null,'#f9e4cbcf',.85);
  }
  if(r.transseptal){
   const [a,b]=r.anchors;
-  for(let i=0;i<4;i++)path(c,'M'+(a.x+2)+' '+(a.y+21+i*3)+' Q'+r.papilla.x+' '+(Math.min(a.y,b.y)+11+i*3)+' '+(b.x-2)+' '+(b.y+21+i*3),null,'#f8d9c566',1);
+  for(let i=0;i<4;i++){const ay=a.y+22+i*3,by=b.y+22+i*3;gingivalBundle(c,'M'+attachmentToothX(a,ay)+' '+ay+' Q'+r.papilla.x+' '+Math.min(r.base-20,Math.max(a.y,b.y)+35+i*2)+' '+attachmentToothX(b,by)+' '+by)}
  }
 }
 function drawRegionalGingiva(){
- const key=Math.round(gingivalRecession(-1)/2)+':'+Math.round(gingivalRecession(1)/2);
+ const key=[gingivalRecession(-1),gingivalRecession(1),alveolarCrestY(-1),alveolarCrestY(1)].map(v=>Math.round(v/2)).join(':');
  if(!regionalGingivaCache||key!==gingivaCacheKey){
   gingivaCacheKey=key;regionalGingivaCache=layer(1020,650);const c=regionalGingivaCache.getContext('2d');c.translate(280,0);
   for(const r of gingivalRegions()){
    const fill=c.createLinearGradient(0,280,0,r.base+12);fill.addColorStop(0,'#edc2bf');fill.addColorStop(.35,'#dfaeb2');fill.addColorStop(1,'#bb8994');
    const q=path(c,r.d,fill,'#c89097',1);c.save();c.clip(q);gingivalFiberGroups(c,r);c.restore();
-   for(const {x,y,dir} of r.anchors){
+   for(const a of r.anchors){const {x,y,dir}=a;
     // Sulcus and junctional epithelium: a short interface attached to the tooth.
     path(c,'M'+(x+dir*8)+' '+(y-24)+' Q'+(x+dir*3)+' '+(y-17)+' '+(x+dir*2)+' '+(y-9),null,'#a26772',1.25);
-    path(c,'M'+(x+dir*2)+' '+(y-9)+' Q'+(x+dir*1.5)+' '+(y+3)+' '+(x+dir*2)+' '+(y+13),null,'#f5d1c6',2.6);
-    path(c,'M'+(x+dir*1)+' '+(y-8)+' L'+(x+dir*1)+' '+(y+13),null,'#b77e88',.8);
+    const attachment=gingivalAttachment(a);trace(c,attachment.junction);c.strokeStyle='#f8dbc3';c.lineWidth=2.7;c.stroke();
+    for(const [X,Y] of attachment.junction.filter((_,i)=>i%2===0))line(c,X-dir*.8,Y,X+dir*.65,Y,'#a8777e',.7);
    }
   }
  }
@@ -1909,6 +2010,7 @@ function drawDrainageTracks(){
 }
 function drawAbscess(){
  const e=S.ending;if(!e.active)return;
+ drawSoftTissueSpread();
  for(const f of e.foci){
   if(f.inflammation<.012&&f.boneLoss<.02)continue;const r=Math.max(5,f.radius),y=f.y+8;
   const z=g.createRadialGradient(f.x,y,1,f.x,y,r*1.4);z.addColorStop(0,'#703a4399');z.addColorStop(.7,'#a8625960');z.addColorStop(1,'#a8625900');rect(g,f.x-r*1.4,y-r*1.4,r*2.8,r*2.8,z);
@@ -1918,20 +2020,35 @@ function drawAbscess(){
   if(f.pus>.02){const p=5+f.pus*38;oval(g,f.x,y,p,p*.78,'#ceb176','#d79077');for(let i=0;i<15;i++){const a=i*2.4,d=p*Math.sqrt(i/15)*.7;oval(g,f.x+Math.cos(a)*d,y+Math.sin(a)*d*.7,1.5,1.5,'#e4d19d')}}
  }
 }
+function softTissueRoute(root){const X=x=>root===0?x:360-x;return [[X(128),846],[X(84),881],[X(31),865],[X(-28),820],[X(-48),770]]}
+function drawSoftTissueSpread(){
+ const e=S.ending;
+ for(const f of e.foci){
+  if(f.spread<.15)continue;const points=softTissueRoute(f.root),end=pos(points,clamp(f.spread*1.4,0,1));
+  g.save();g.globalAlpha=f.spread*.2;roundedTrace(g,points);g.lineWidth=8+f.spread*20;g.strokeStyle='#bd716c';g.lineCap='round';g.stroke();
+  const z=g.createRadialGradient(end[0],end[1],3,end[0],end[1],25+f.spread*40);z.addColorStop(0,'#c87872');z.addColorStop(1,'#c8787200');
+  oval(g,end[0],end[1],25+f.spread*40,34+f.spread*50,z);g.restore();
+ }
+}
 
 
 discoveries.push(
+ {id:'vascularSpread',icon:'hospital',title:'Từ áp xe đến biểu hiện toàn thân',lead:'Lan mô mềm, vào máu và đáp ứng vật chủ là các quá trình khác nhau.',text:'Ổ nhiễm quanh chóp có thể vượt hàng rào mô và lan sang mô mềm; vi khuẩn cũng có thể xâm nhập mạch tại vùng viêm. Hệ tuần hoàn vận chuyển vi khuẩn nhưng cơ thể có thể thanh thải chúng. Sốt, mệt và tăng nhịp tim phản ánh đáp ứng toàn thân. Sepsis là suy chức năng cơ quan đe dọa tính mạng do đáp ứng mất điều hòa với nhiễm trùng; vi khuẩn huyết không tự đồng nghĩa sepsis, và sepsis không bắt buộc có vi khuẩn được phát hiện trong máu. Các hình đổi màu cơ quan minh họa rối loạn chức năng, không khẳng định đã có ổ nhiễm thứ phát tại cơ quan đó.',try:'Khi có lan nhiễm, quan sát vi khuẩn nhỏ đi trong lòng mạch cùng hồng cầu. Nút Toàn thân mở hình cơ thể và cho phép trở về răng. Dẫn lưu, kiểm soát nguồn và chăm sóc khẩn cấp tác động vào những phần khác nhau của diễn tiến.',refs:['spread','sepsisDefinition']},
  {id:'apicalBranches',icon:'root',title:'Nhiều diễn tiến quanh chóp',lead:'Nguồn nhiễm, vật chủ và dẫn lưu tương tác.',text:'Viêm quanh chóp có thể kéo dài khu trú, hình thành mô hạt, nang viêm hoặc có đợt cấp tạo mủ. Các đặc điểm có thể cùng tồn tại. Trong mô phỏng, điều kiện đầu thay đổi và bộ chọn chỉ xét những chuyển diễn tiến có điều kiện phù hợp. Các trọng số là tham số minh họa, không phải xác suất lâm sàng.',try:'Theo dõi hai chóp của R46. Mở thăm khám để đọc từng ổ và các điều kiện đang chi phối, rồi dùng mã khởi tạo để lặp lại cùng lượt.',refs:['apicalPathology','endoperio']},
  {id:'periodontalAttachment',icon:'wide',title:'Bám dính và nâng đỡ răng',lead:'Biểu mô nối, sợi nướu và dây chằng có vị trí riêng.',text:'Gai nướu lấp khoảng kẽ dưới vùng tiếp xúc giữa hai răng. Biểu mô nối bám trên bề mặt răng ở đáy khe nướu. Trong mô liên kết nướu có sợi răng–nướu, xương ổ–nướu, vòng và xuyên vách. Dây chằng nha chu nằm giữa xê măng và xương ổ, có các nhóm mào xương ổ, ngang, chéo, chóp và liên chân; đầu sợi Sharpey vùi vào hai mô khoáng này.',try:'Dùng toàn cảnh để xem gai nướu và điểm bám của từng nhóm sợi. Sợi vòng là hình chiếu giản lược của cấu trúc ba chiều; kích thước trên hình không dùng đo đạc.',refs:['attachment']},
  {id:'hardTissueProgression',icon:'zoom',title:'Mất mô răng tiếp diễn',lead:'Viêm quanh chóp không làm sâu răng tự dừng.',text:'Khi môi trường sinh acid còn duy trì, men và ngà tiếp tục mất mô song song với bệnh quanh chóp. Men mất nâng đỡ có thể sụp vỡ, để lại phần thân và chân răng còn lại. Sâu chân răng cần bề mặt bị lộ và điều kiện sâu răng thuận lợi. Tiêu chân liên quan viêm kéo dài là một cơ chế khác, chỉ xuất hiện trong một phần tình huống. Mô cứng đã mất không tự mọc lại khi giảm nhiễm khuẩn.',try:'Chuyển sang toàn cảnh sau giai đoạn áp xe để theo dõi thân răng, vùng cổ và chóp. Tốc độ mất mô đã rút gọn phục vụ quan sát; không quy đổi sang thời gian bệnh ở người.',refs:['caries','apicalPathology']},
  {id:'neighboringTeeth',icon:'wide',title:'Vùng tổn thương và răng kế cận',lead:'Mô quanh chân răng và tủy được theo dõi riêng.',text:'Một tổn thương rộng có thể liên quan vùng xương và nha chu quanh răng kế cận. Vị trí thấu quang chồng lên chóp răng không tự xác lập nguồn nội nha của răng đó; cần đối chiếu thăm khám, thử tủy và hình ảnh. Bản này thể hiện ảnh hưởng mô quanh răng kế cận, giữ tủy còn sống.',try:'R45 một chân ở phía gần R46; R47 hai chân ở phía xa. Hình đang được quan sát từ phía má hàm dưới phải. Chạm răng trong toàn cảnh để xem riêng trạng thái mô quanh chân và tủy.',refs:['adjacent','apicalDiagnosis']}
 );
 glossary.push(['Nang viêm quanh chóp','Khoang bệnh lý có biểu mô lót liên quan viêm quanh chóp. Hình ảnh thấu quang đơn thuần không xác định chắc chắn cấu trúc mô học.'],['Đường dò nguồn răng','Đường dẫn lưu từ ổ nhiễm tới bề mặt; vị trí lỗ mở có thể cách xa răng nguyên nhân.'],['Sợi Sharpey','Phần các bó sợi collagen vùi trong xê măng chân răng và xương ổ.'],['Tổn thương nội nha–nha chu','Tổn thương có thông thương bệnh lý giữa hệ thống nội nha và mô nha chu; cần đánh giá tình trạng tủy, mất bám dính và tổn thương chân răng.'],['Khu trú và lan rộng','Hai đặc điểm diễn tiến chịu ảnh hưởng nguồn nhiễm, mô, đáp ứng vật chủ và dẫn lưu; không phải hai mốc thời gian cố định.']);
+tissues.gingiva.text='Nướu bao quanh cổ răng với khe nướu ở phía thân. Biểu mô nối bám lên bề mặt răng qua màng đáy trong và các thể bán liên kết. Phía chóp của biểu mô nối, các bó collagen răng–nướu xuất phát từ xê măng và tỏa trong mô liên kết; còn có nhóm vòng, xương ổ–nướu, răng–màng xương và xuyên vách. Dây chằng nha chu nối chân răng với xương ổ ở vùng sâu hơn.';tissues.gingiva.refs=['attachment'];
 tissues.pdl.text='Dây chằng nha chu nằm giữa xê măng và xương ổ, có tế bào, mạch máu, thần kinh và các bó sợi collagen. Năm nhóm bó chính là mào xương ổ, ngang, chéo, chóp và liên chân. Đầu sợi Sharpey vùi trong xê măng và xương. Mất bám dính được theo dõi theo vùng; chiều rộng trên hình được phóng đại.';tissues.pdl.refs=['attachment','endoperio'];
 function endingHint(){
- const e=S.ending;if(e.systemic>.18&&!S.medicalCare)return ['Có biểu hiện toàn thân','Cần đánh giá mức độ nặng và xử lý nguồn nhiễm. Biểu hiện toàn thân không tự đồng nghĩa với sepsis.','sepsisDefinition'];if(S.sourceControlled&&periodontalSourceActive())return ['Còn nguồn nha chu thông thương','Nguồn trong ống tủy đã được xử lý; nguồn nha chu độc lập vẫn cần được đánh giá và chăm sóc.','endoperio'];if(endingInRecovery())return ['Theo dõi nhiều mô sau điều trị','Nguồn nhiễm giảm trước; đường dò, mô viêm và xương quanh chóp hồi phục theo các nhịp khác nhau.','sinus'];
+ const e=S.ending;
+ if(e.organDysfunction>.18)return ['Biến chứng toàn thân nặng','Đáp ứng viêm mất điều hòa có thể gây suy chức năng cơ quan, là cơ chế trung tâm của sepsis. Mô phỏng đang minh họa nhánh cần đánh giá và điều trị khẩn cấp.','sepsisDefinition'];
+ if(e.systemic>.18)return ['Có biểu hiện toàn thân','Nhiễm trùng lan rộng có thể gây sốt, mệt và nhịp tim nhanh. Cần đánh giá mức độ nặng và kiểm soát nguồn nhiễm.','sepsisDefinition'];
+ if(e.bacteremia>.035)return ['Vi khuẩn theo dòng máu','Vi khuẩn từ vùng nhiễm có thể vào mạch và được dòng máu vận chuyển. Vi khuẩn huyết có thể được thanh thải; mức đáp ứng toàn thân được theo dõi riêng.','spread'];
+ if(S.sourceControlled&&periodontalSourceActive())return ['Còn nguồn nha chu thông thương','Nguồn trong ống tủy đã được xử lý; nguồn nha chu độc lập vẫn cần được đánh giá và chăm sóc.','endoperio'];if(endingInRecovery())return ['Theo dõi nhiều mô sau điều trị','Nguồn nhiễm giảm trước; đường dò, mô viêm và xương quanh chóp hồi phục theo các nhịp khác nhau.','sinus'];
  if(e.neighbors.some(n=>n.inflammation>.12))return ['Vùng tổn thương chạm răng kế cận','Tổn thương mô quanh chân răng và tình trạng tủy được đánh giá riêng. Tủy R45 và R47 vẫn còn sống trong tình huống này.','apicalDiagnosis'];
- if(e.systemic>.18)return ['Có biểu hiện toàn thân','Cần đánh giá mức độ nặng và xử lý nguồn nhiễm. Biểu hiện toàn thân không tự đồng nghĩa với sepsis.','sepsisDefinition'];
  if(e.periodontal.communication)return ['Thông thương nội nha–nha chu','Có tổn thương bám dính nha chu cùng thông thương với vùng nội nha. Cần đánh giá cả hai nguồn.','endoperio'];
  const title=endingTitle(),f=e.foci.find(f=>outcomeNames[f.outcome]===title)||e.foci[0];
  const messages={localized:['Viêm quanh chóp có thể khu trú','Đáp ứng vật chủ có thể giới hạn tổn thương dù nguồn nhiễm trong ống tủy vẫn còn.','apicalPathology'],granuloma:['Một vùng viêm kéo dài','Mô hạt và đáp ứng miễn dịch có thể duy trì tổn thương khu trú quanh chóp.','apicalPathology'],cyst:['Một khoang có lớp biểu mô lót','Di tích biểu mô Malassez có thể tham gia hình thành nang viêm. Hình mô học đang được minh họa, không suy ra từ phim.','apicalPathology'],abscess:['Ổ mủ được hình thành','Mủ tích tụ tại mô quanh chóp; kích thước và diễn tiến liên quan nguồn nhiễm, đáp ứng vật chủ và khả năng dẫn lưu.','abscess'],draining:['Mủ có đường thoát','Đường dò dẫn lưu ra niêm mạc hoặc khe nướu. Giảm sưng không đồng nghĩa nguồn nhiễm đã hết.','apicalDiagnosis'],spreading:['Vượt khỏi vùng quanh chóp','Giới hạn xương, mô mềm và hiệu quả dẫn lưu ảnh hưởng hướng lan của nhiễm khuẩn.','spread']};return messages[f.outcome]||messages.localized;
@@ -1939,23 +2056,23 @@ function endingHint(){
 function exam(){
  if(!S.ending.active){examEarly();return}const e=S.ending;
  const index=(label,value)=>`<div><small>${label}</small><strong>${value.toFixed(2)}</strong></div>`;
- open('exam','THEO DÕI QUANH CHÓP',`<div class="name" style="font-style:normal">${endingTitle()}</div><div class="facts">${index('Nguồn nội nha',e.rootSource)}${e.hasPeriodontitis?index('Nguồn nha chu',e.periodontalSource):''}${index('Lan mô mềm tương đối',e.softTissue)}${index('Đáp ứng toàn thân',e.systemic)}${index('Mất bám dính đại diện',Math.max(e.periodontal.left,e.periodontal.right))}</div>${e.foci.map(f=>`<section class="articleSection"><h3>Chóp ${rootName(f.root)} R46</h3><p>${outcomeNames[f.outcome]}. ${f.drainRoute?`Đường dẫn lưu ${f.drainRoute==='sulcus'?'qua khe nướu':'ra niêm mạc'} ${f.drainOpen?'đang mở':'đang hình thành'}.`:''}</p></section>`).join('')}<p class="sub">${e.periodontal.communication?'Có tình trạng thông thương nội nha–nha chu trên nền mất bám dính.':e.hasPeriodontitis?'Có mất bám dính nha chu trong điều kiện đầu.':'Chưa có thông thương nội nha–nha chu phối hợp trong tình huống này.'}</p><div class="atlasNav">${[5,6,7].map(id=>`<button data-tooth="${id}">R${toothFDI(id)}</button>`).join('')}</div>${e.systemic>.18?'<button id="h343hostView" class="backButton">Xem phản ứng toàn thân</button>':''}<details class="controlsDetails"><summary>Vì sao diễn tiến này được chọn?</summary><p class="sub">Bộ chọn xét nguồn nhiễm, khả năng khu trú của vật chủ, xu hướng tạo mủ, đáp ứng biểu mô, hàng rào mô và khả năng dẫn lưu. Nang chỉ được xét sau giai đoạn viêm kéo dài có mô hạt; đường dò và lan rộng cần có điều kiện tổn thương phù hợp.</p><p class="sub">Mã khởi tạo: ${S.seed}. Trọng số và chỉ số là tham số minh họa; không phải tỷ lệ bệnh ở người.</p></details><details class="controlsDetails"><summary>Diễn biến đã ghi nhận</summary>${e.events.slice(-8).map(a=>`<p class="sub">${a.time.toFixed(1)} s · ${endingEventNames[a.kind]||a.kind}${a.root===null?'':` · chóp ${rootName(a.root)}`}</p>`).join('')}</details><button id="h343endingExport" class="backButton">Xuất diễn tiến CSV</button>`);
- $('panel').querySelectorAll('[data-tooth]').forEach(b=>b.onclick=()=>inspectRegionalTooth(Number(b.dataset.tooth)));$('endingExport').onclick=downloadEndingData;if(e.systemic>.18)$('hostView').onclick=()=>{e.showHost=true;S.view=0;S.pin=null;close()};
+ open('exam','THEO DÕI QUANH CHÓP',`<div class="name" style="font-style:normal">${endingTitle()}</div><div class="facts">${index('Nguồn nội nha',e.rootSource)}${e.hasPeriodontitis?index('Nguồn nha chu',e.periodontalSource):''}${index('Lan mô mềm tương đối',e.softTissue)}${index('Vi khuẩn trong máu',e.bacteremia)}${index('Đáp ứng toàn thân',e.systemic)}${index('Suy chức năng cơ quan',e.organDysfunction)}${index('Mất bám dính đại diện',Math.max(e.periodontal.left,e.periodontal.right))}</div><p class="note">Các chỉ số tương đối phục vụ quan sát; không phải xét nghiệm, dấu hiệu sinh tồn hay thang điểm chẩn đoán.</p>${e.foci.map(f=>`<section class="articleSection"><h3>Chóp ${rootName(f.root)} R46</h3><p>${outcomeNames[f.outcome]}. ${f.drainRoute?`Đường dẫn lưu ${f.drainRoute==='sulcus'?'qua khe nướu':'ra niêm mạc'} ${f.drainOpen?'đang mở':'đang hình thành'}.`:''}</p></section>`).join('')}<p class="sub">${e.periodontal.communication?'Có tình trạng thông thương nội nha–nha chu trên nền mất bám dính.':e.hasPeriodontitis?'Có mất bám dính nha chu trong điều kiện đầu.':'Chưa có thông thương nội nha–nha chu phối hợp trong tình huống này.'}</p><div class="atlasNav">${[5,6,7].map(id=>`<button data-tooth="${id}">R${toothFDI(id)}</button>`).join('')}</div>${e.bacteremia>.035||e.systemic>.18||e.organDysfunction>.18?'<button id="h343hostView" class="backButton">Xem phản ứng toàn thân</button>':''}<details class="controlsDetails"><summary>Vì sao diễn tiến này được chọn?</summary><p class="sub">Bộ chọn xét nguồn nhiễm, khả năng khu trú của vật chủ, xu hướng tạo mủ, đáp ứng biểu mô, hàng rào mô và khả năng dẫn lưu. Nang chỉ được xét sau giai đoạn viêm kéo dài có mô hạt; đường dò và lan rộng cần có điều kiện tổn thương phù hợp.</p><p class="sub">Mã khởi tạo: ${S.seed}. Trọng số và chỉ số là tham số minh họa; không phải tỷ lệ bệnh ở người.</p></details><details class="controlsDetails"><summary>Diễn biến đã ghi nhận</summary>${e.events.slice(-8).map(a=>`<p class="sub">${a.time.toFixed(1)} s · ${endingEventNames[a.kind]||a.kind}${a.root===null?'':` · chóp ${rootName(a.root)}`}</p>`).join('')}</details><button id="h343endingExport" class="backButton">Xuất diễn tiến CSV</button>`);
+ $('panel').querySelectorAll('[data-tooth]').forEach(b=>b.onclick=()=>inspectRegionalTooth(Number(b.dataset.tooth)));$('endingExport').onclick=downloadEndingData;if(e.bacteremia>.035||e.systemic>.18||e.organDysfunction>.18)$('hostView').onclick=()=>{e.showHost=true;S.view=0;S.pin=null;close()};
 }
-const endingEventNames={apical:'Bắt đầu theo dõi quanh chóp',granulation:'Hình thành mô hạt',cyst:'Đáp ứng biểu mô tạo nang',suppuration:'Đợt cấp tạo mủ',drainage:'Hình thành đường dẫn lưu',spread:'Lan sang mô lân cận',drain_open:'Đường dẫn lưu mở',drain_closed:'Đường dẫn lưu đóng',clinical_drainage:'Đã dẫn lưu',endodontic_control:'Đã xử lý nguồn nội nha',periodontal_care:'Đã chăm sóc nha chu'};
+const endingEventNames={apical:'Bắt đầu theo dõi quanh chóp',granulation:'Hình thành mô hạt',cyst:'Đáp ứng biểu mô tạo nang',suppuration:'Đợt cấp tạo mủ',drainage:'Hình thành đường dẫn lưu',spread:'Lan sang mô lân cận',drain_open:'Đường dẫn lưu mở',drain_closed:'Đường dẫn lưu đóng',bacteremia:'Vi khuẩn đi vào máu',systemic_response:'Xuất hiện đáp ứng toàn thân',organ_dysfunction:'Nhánh suy chức năng cơ quan',clinical_drainage:'Đã dẫn lưu',endodontic_control:'Đã xử lý nguồn nội nha',periodontal_care:'Đã chăm sóc nha chu'};
 function inspectRegionalTooth(id){
  const t=regionAnatomy.find(t=>t.id===id);if(!t)return;if(id===6){if(S.ending.active)exam();else examEarly();return}
  const n=S.ending.neighbors.find(n=>n.id===id),affected=n.inflammation>.08;
  open('tooth','RĂNG '+toothFDI(id),`<div class="name" style="font-style:normal">${t.roots.length===1?'Một chân răng':'Hai chân răng'} · ${id===5?'phía gần R46':'phía xa R46'}</div><section class="articleSection"><h3>Mô quanh chân răng</h3><p>${affected?'Vùng tổn thương lân cận đã ảnh hưởng mô quanh chân răng này.':'Chưa ghi nhận ảnh hưởng đáng kể của vùng tổn thương lân cận trong mô hình.'}</p><h3>Tủy</h3><p>Tủy còn sống trong tình huống này. Hình tổn thương quanh chóp chồng lên một răng không tự xác định răng đó là nguồn nhiễm.</p></section><div class="facts"><div><small>Viêm tương đối</small><strong>${n.inflammation.toFixed(2)}</strong></div><div><small>Mất xương tương đối</small><strong>${n.boneLoss.toFixed(2)}</strong></div></div><button id="h343focusTooth" class="backButton">Quan sát gần</button>`);$('focusTooth').onclick=()=>{S.ending.showHost=false;S.view=1;S.pin={x:t.x,y:620,s:.9};close()};
 }
-function endingCSV(){const rows=[['model_version','seed','time_model_s','source_relative','root_source_relative','periodontal_source_relative','pus_relative','soft_tissue_relative','systemic_response_relative','tooth45_periodontal_inflammation','tooth47_periodontal_inflammation']];for(const p of S.ending.history)rows.push(['0.3.4.15',S.seed,p.t.toFixed(3),...['source','rootSource','periodontalSource','pus','spread','systemic','left','right'].map(k=>p[k].toFixed(5))]);return rows.map(row=>row.join(',')).join('\r\n')}
+function endingCSV(){const rows=[['model_version','seed','time_model_s','source_relative','root_source_relative','periodontal_source_relative','pus_relative','soft_tissue_relative','bacteremia_relative','systemic_response_relative','organ_dysfunction_relative','tooth45_periodontal_inflammation','tooth47_periodontal_inflammation']];for(const p of S.ending.history)rows.push(['0.3.5.0',S.seed,p.t.toFixed(3),...['source','rootSource','periodontalSource','pus','spread','bacteremia','systemic','organDysfunction','left','right'].map(k=>p[k].toFixed(5))]);return rows.map(row=>row.join(',')).join('\r\n')}
 function downloadEndingData(){const url=URL.createObjectURL(new Blob(['\ufeff'+endingCSV()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`periapical_${S.seed}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 icons.perio='<path d="M4 4q4-3 8 0 4-3 8 0v6l-3 11h-3l-2-7-2 7H7L4 10M2 11q5-5 10 0 5-5 10 0"/>';
 actionInfo.perio='Chăm sóc nha chu';actionInfo.root='Điều trị nội nha R46';
 function actions(){
  if(S.level<5&&!S.ending.active)return actionsEarly();const e=S.ending,list=['exam'];
  if(!S.sourceControlled)list.push('medicine','root');else{list.push('water','brush');if(periodontalSourceActive())list.push('medicine')}
- if(S.abscess>20||e.foci.some(f=>f.pus>.18))list.push('drain');if(e.hasPeriodontitis&&!e.periodontalTreated)list.push('perio');if(S.level===7||e.systemic>.18||e.softTissue>.65)list.push('hospital');return list;
+ if(S.abscess>20||e.foci.some(f=>f.pus>.18))list.push('drain');if(e.hasPeriodontitis&&!e.periodontalTreated)list.push('perio');if(S.level===7||e.systemic>.18||e.organDysfunction>.18||e.softTissue>.65)list.push('hospital');return list;
 }
 rebuildPeriodontalFibers();
 

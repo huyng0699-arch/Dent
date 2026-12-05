@@ -14,7 +14,7 @@ function runtime(AudioContext){
  }
  const sandbox={performance:{now:()=>clock},setTimeout:()=>1,clearTimeout(){},requestAnimationFrame(){},Path2D:class{constructor(){return new Proxy({},{get:()=>()=>{}})}},document:{hidden:false,activeElement:element('focus'),getElementById:element,createElement:()=>element(),addEventListener(){}},window:{devicePixelRatio:1,AudioContext},localStorage:{getItem:()=>null,setItem(){}},__exports:{}};
  let code=html.match(/<script>([\s\S]*)<\/script>/)[1];
- code=code.replace('reset();render();let last=performance.now()',`Object.assign(__exports,{state:()=>S,dej,canal,syncDepth,panel:()=>panel,updateDeepCells,captureDentinSite,dentinRange,dentinTarget,cavityHalfWidth,updateTissueDamage,tissueCutY,surfaceSupported,rootCariesShape,anatomyLabelEntries,hardTissueMask,rootSurfaceX,rootDrainTrack,drainPath,gingivalRegions,gingivalRecession,alveolarCrestY,ecologyHash,labelEpoch,labelViewLimit,labelBounds,layoutSpeciesLabels,cycleView,showProgress,syncTray,speedLabel,cycleSpeed,musicPicker,settings,drawRegionalGingiva,paintPeriodontalBundles,habitatPool,zoneCapacity,labelBudget,labelLayer,labelCandidates,narrationText,narrationDuration,coadhesionWeight,matrixEdges,cellPos,ambientAcidStrength,surface,basalHeight,isBasal,updateBrush,drawAmbientAcidity,resizeViewport,dentalFocus,openingPose,beginOpening,advanceOpening,startTour,stopTour,nextTour,tour:()=>tourStep,endingCheckpoint,presentEnding,maybePresentEnding,reset,update,grow,biofilm,mineralDrive,updateColonization,growthRate,arrivalWeights,stableSurface,contactSurface,physiology,epsHeight,rebuildSurfaceNeighborhood,act,actions,suggestedAction,chooseHint,finishOpening,finishBrush,startBrush,wave,recordHistory,inspect,book,open,close,profiles,atlas,discoveries,discoveryPanel,inspectTissue,tissues,glossary,render,Audio,paintHistory,openEnvironment,modelCSV,setSeed:n=>{runSeed=n},initializeEnding,updatePeriapical,endingRates,applyEndingEvent,regionAnatomy,focusOutcome,endingCSV,exam,inspectRegionalTooth,camera,project,endingTitle,endingTreatment,resetFreshRun,endingSourcesActive,endingInRecovery,periodontalSourceActive,endingHint});runSeed=3437;reset();let last=performance.now()`);
+ code=code.replace('reset();render();let last=performance.now()',`Object.assign(__exports,{state:()=>S,updateSystemic,systemicStatus,syncSystemicView,drawBiofilm,attachmentToothX,gingivalAttachment,bloodstreamRoute,softTissueRoute,isHost,drawSoftTissueSpread,drawVascularDissemination,adhesionAffinity,colonizationHint,dej,canal,syncDepth,panel:()=>panel,updateDeepCells,captureDentinSite,dentinRange,dentinTarget,cavityHalfWidth,updateTissueDamage,tissueCutY,surfaceSupported,rootCariesShape,anatomyLabelEntries,hardTissueMask,rootSurfaceX,rootDrainTrack,drainPath,gingivalRegions,gingivalRecession,alveolarCrestY,ecologyHash,labelEpoch,labelViewLimit,labelBounds,layoutSpeciesLabels,cycleView,showProgress,syncTray,speedLabel,cycleSpeed,musicPicker,settings,drawRegionalGingiva,paintPeriodontalBundles,habitatPool,zoneCapacity,labelBudget,labelLayer,labelCandidates,narrationText,narrationDuration,coadhesionWeight,matrixEdges,cellPos,ambientAcidStrength,surface,basalHeight,isBasal,updateBrush,drawAmbientAcidity,resizeViewport,dentalFocus,openingPose,beginOpening,advanceOpening,startTour,stopTour,nextTour,tour:()=>tourStep,endingCheckpoint,presentEnding,maybePresentEnding,reset,update,grow,biofilm,mineralDrive,updateColonization,growthRate,arrivalWeights,stableSurface,contactSurface,physiology,epsHeight,rebuildSurfaceNeighborhood,act,actions,suggestedAction,chooseHint,finishOpening,finishBrush,startBrush,wave,recordHistory,inspect,book,open,close,profiles,atlas,discoveries,discoveryPanel,inspectTissue,tissues,glossary,render,Audio,paintHistory,openEnvironment,modelCSV,setSeed:n=>{runSeed=n},initializeEnding,updatePeriapical,endingRates,applyEndingEvent,regionAnatomy,focusOutcome,endingCSV,exam,inspectRegionalTooth,camera,project,endingTitle,endingTreatment,resetFreshRun,endingSourcesActive,endingInRecovery,periodontalSourceActive,endingHint});runSeed=3437;reset();let last=performance.now()`);
  vm.runInContext(code,vm.createContext(sandbox));const t=sandbox.__exports;
  return {...t,elements,listeners,setClock:n=>{clock=n},run(seconds,renderEvery=0){for(let i=0;i<Math.ceil(seconds*60);i++){t.update(1/60);if(renderEvery&&i%renderEvery===0)t.render()}},fixture(id=5,n=90){t.reset();const s=t.state();s.cells=[];for(let i=0;i<n;i++)s.cells.push({id,x:20+i%27*12,y:135,zone:0,age:1,a:0,phase:0,variant:0,division:0,birth:null,bonus:false,life:Infinity,route:null,adhesion:'attached',attachedAge:12,growthProgress:0,cycle:10,detachBudget:100,detachLoad:0,colony:i+1});s.substrate=1;return s}};
 }
@@ -26,7 +26,90 @@ test('technical labels removed and Settings outside dock',()=>{assert.ok(!html.i
 test('speed cycle preserves old real-time default and resets correctly',()=>{const r=active();assert.equal(r.state().speed,1);assert.equal(r.speedLabel(),'0.5');for(const [v,label] of [[2,'1'],[4,'2'],[6,'3'],[1,'0.5']]){r.cycleSpeed();assert.equal(r.state().speed,v);assert.equal(r.speedLabel(),label)}r.cycleSpeed();r.reset();assert.equal(r.speedLabel(),'0.5')});
 test('music picker accepts tracks and does not toggle global audio preference',()=>{const r=active();const pref=r.Audio.preferred;for(const id of ['morning','cloud','off','original']){r.Audio.selectTrack(id);assert.equal(r.Audio.track,id);assert.equal(r.Audio.preferred,pref)}r.Audio.selectTrack('invalid');assert.equal(r.Audio.track,'original');r.musicPicker();assert.ok(r.elements.get('h343panel').innerHTML.includes('data-track="morning"'));r.close()});
 test('the current version renders all three views using original model and periodontal illustration',()=>{const r=active();for(const v of [0,1,2]){r.state().view=v;r.camera(1);r.render()}r.state().level=6;r.state().ending.active=true;r.render();assert.ok(html.includes('drawRegionalGingiva();drawDrainageTracks()'));assert.ok(html.includes('function paintPeriodontalBundles('))});
-test('approved R46 geometry, opening animation, biological rates and camera are unchanged',()=>{for(const [a,b] of [['function surface(x){','const gums='],['function openingPose(seconds){','function finishOpening('],['function biofilm(dt){','function observeEnvironment(dt){'],['function updateBrush(dt){','function drawColonization(){'],['function updatePeriapical(dt){','const outcomeNames='],['function camera(dt){','function regionLabels(){']])assert.equal(block(html,a,b),block(previous,a,b),a)});
+test('approved R46 geometry, opening animation and mineral biofilm dynamics are preserved',()=>{for(const [a,b] of [['function surface(x){','const gums='],['function openingPose(seconds){','function finishOpening('],['function biofilm(dt){','function observeEnvironment(dt){']])assert.equal(block(html,a,b),block(previous,a,b),a)});
+
+test('a thin salivary pellicle forms before the first established bacteria',()=>{
+ const r=active(),s=r.state();assert.equal(s.cells.length,0);assert.ok(s.pellicle.every(v=>v===0));
+ r.updateColonization(.2);assert.ok(s.pellicle.every(v=>v>0&&v<.12));assert.equal(s.cells.length,0);assert.ok(s.eps.every(v=>v===0));
+});
+function layeredPlaque(r){
+ const s=r.fixture(0,0);r.finishOpening();s.pellicle.fill(.9);s.eps.fill(.8);s.mature.fill(.7);s.loose.fill(6);
+ for(let i=0;i<24;i++){const x=25+i*13;for(const depth of [3.5,19])s.cells.push({id:i%2?0:2,x,y:r.surface(x)-depth,zone:0,age:20,a:0,phase:0,variant:0,division:0,birth:null,bonus:false,life:Infinity,route:null,adhesion:'attached',attachedAge:20,growthProgress:0,cycle:10,detachBudget:100,detachLoad:0,colony:i+1})}
+ return s;
+}
+function sweep(r){r.startBrush();for(let i=0;i<190;i++)r.updateBrush(1/60)}
+test('one sweep removes exposed plaque while the thin interface, basal cells and deep cells remain',()=>{
+ const r=active(),s=layeredPlaque(r),deep={...s.cells[0],zone:2,x:128,y:620};s.cells.push(deep);
+ const beforeEPS=s.eps.reduce((a,b)=>a+b,0);sweep(r);
+ const basal=s.cells.filter(r.isBasal),outer=s.cells.filter(c=>c.zone===0&&!r.isBasal(c));
+ assert.ok(basal.length>12);assert.ok(outer.length<basal.length);assert.ok(s.cells.includes(deep));
+ assert.ok(s.pellicle.every(v=>v>.899));assert.ok(s.eps.every(v=>v>0));assert.ok(s.eps.reduce((a,b)=>a+b,0)<beforeEPS);
+ assert.ok(s.loose.every(v=>v<.1));assert.ok(r.basalHeight(180)<=2.2);assert.equal(s.brushMatrix,null);r.render();
+});
+test('residual matrix is removable by repeated sweeps, rather than an indestructible biofilm',()=>{
+ const r=active(),s=layeredPlaque(r);sweep(r);const residual=s.eps.reduce((a,b)=>a+b,0);
+ for(let i=0;i<9;i++)sweep(r);assert.ok(s.eps.reduce((a,b)=>a+b,0)<residual*.4);assert.ok(s.pellicle.every(v=>v>.899));
+});
+test('a naturally developed pioneer network is reduced but still present after one brushing',()=>{
+ const r=active(),s=r.state();r.run(90);const count=s.cells.filter(r.stableSurface).length,edges=r.matrixEdges(s.cells.filter(r.stableSurface)).length;
+ assert.ok(count>10&&edges>0);r.act('brush');r.run(4);
+ assert.ok(s.cells.filter(r.stableSurface).length<count);assert.ok(s.cells.some(r.isBasal));assert.ok(r.matrixEdges(s.cells.filter(r.stableSurface)).length>0);assert.ok(s.eps.some(v=>v>0));
+});
+test('bridging colonizers need established pioneer partners in the succession model',()=>{
+ const r=active(),s=r.fixture(0,0);s.pellicle.fill(1);s.eps.fill(.3);r.rebuildSurfaceNeighborhood();assert.equal(r.adhesionAffinity(15,180),0);
+ for(const x of [176,184])s.cells.push({id:2,x,y:r.surface(x)-3.5,zone:0,adhesion:'attached'});
+ r.rebuildSurfaceNeighborhood();assert.ok(r.adhesionAffinity(15,180)>0);s.eps.fill(0);assert.equal(r.adhesionAffinity(15,180),0);
+});
+test('connective gingival fiber insertions follow cervical cementum below junctional epithelium',()=>{
+ const r=active(),s=r.state();
+ for(const recession of [0,.7]){
+  s.ending.hasPeriodontitis=recession>0;s.ending.periodontal.left=s.ending.periodontal.right=recession;
+  for(const region of r.gingivalRegions())for(const a of region.anchors){
+   const {junction,connective}=r.gingivalAttachment(a),end=junction.at(-1)[1];
+   assert.ok(junction.length>5);for(const p of connective){assert.ok(p.y>end&&p.y>342);assert.ok(Math.abs(p.x-r.attachmentToothX(a,p.y))<1)}
+   if(a.side)for(const p of connective)assert.ok(Math.abs(p.x-r.rootSurfaceX(p.y,a.side))<1);
+  }
+ }
+});
+test('a contained local infection does not automatically become bloodstream infection or sepsis',()=>{
+ const r=active(),e=r.state().ending;e.active=true;e.source=1;
+ for(let i=0;i<600;i++)r.updateSystemic(1,.2,false);
+ assert.equal(e.bacteremia,0);assert.equal(e.systemic,0);assert.equal(e.organDysfunction,0);assert.equal(e.events.length,0);
+});
+test('uncontrolled spread produces distinct bloodstream, systemic and organ response milestones',()=>{
+ const r=active(),s=r.state(),e=s.ending;Object.assign(e,{active:true,source:1,host:.55,dysregulation:.85});
+ for(let i=0;i<1200;i++){s.time+=.5;r.updateSystemic(.5,.95,false)}
+ assert.ok(e.bacteremia>.1);assert.ok(e.systemic>.18);assert.ok(e.organDysfunction>.18);assert.equal(r.systemicStatus().key,'severe');
+ const milestones=['bacteremia','systemic_response','organ_dysfunction'].map(k=>e.events.filter(a=>a.kind===k));
+ assert.ok(milestones.every(a=>a.length===1));assert.ok(milestones[0][0].time<milestones[1][0].time);assert.ok(milestones[1][0].time<milestones[2][0].time);
+ assert.equal(r.endingCheckpoint().action,'hospital');assert.equal(r.suggestedAction(),'hospital');
+});
+test('bacteremia alone is distinct from severe systemic dysfunction, and is not required for it',()=>{
+ const r=active(),e=r.state().ending;e.active=true;e.bacteremia=.3;
+ assert.equal(r.systemicStatus().key,'blood');assert.equal(e.organDysfunction,0);
+ e.bacteremia=0;e.systemic=.8;e.organDysfunction=.3;assert.equal(r.systemicStatus().key,'severe');
+ e.organDysfunction=0;e.dysregulation=1;r.updateSystemic(10,.2,false);assert.equal(e.bacteremia,0);assert.ok(e.organDysfunction>0);
+});
+test('source control and emergency care reduce systemic burden with slower organ recovery',()=>{
+ const r=active(),s=r.state(),e=s.ending;Object.assign(e,{active:true,source:0,host:.7,bacteremia:.6,systemic:.8,organDysfunction:.5});s.medicalCare=true;s.sourceControlled=true;
+ r.updateSystemic(1,1,true);assert.ok(e.bacteremia>0&&e.systemic>0&&e.organDysfunction>0);
+ for(let i=0;i<120;i++)r.updateSystemic(1,1,true);
+ assert.ok(e.bacteremia<.01);assert.ok(e.systemic<.02);assert.ok(e.organDysfunction<.1);assert.ok(e.organDysfunction>e.systemic);
+});
+test('bloodstream routes start at the infected apex and join the supplying vascular trunk',()=>{
+ const r=active();for(const root of [0,1]){const track=r.bloodstreamRoute(root);assert.equal(track[0][0],root===0?128:232);assert.equal(track[0][1],838);assert.equal(track.at(-1)[0],360);assert.equal(track.at(-1)[1],1350)}
+});
+test('the contextual systemic control opens the host and offers a direct return to the tooth',()=>{
+ const r=active(),s=r.state(),e=s.ending;e.active=true;r.syncSystemicView();assert.equal(r.elements.get('h343systemicView').hidden,true);
+ e.bacteremia=.2;r.syncSystemicView();assert.equal(r.elements.get('h343systemicView').hidden,false);
+ r.elements.get('h343systemicView').onclick();assert.ok(r.isHost());r.syncSystemicView();assert.equal(r.elements.get('h343systemicLabel').textContent,'Về răng');r.render();
+ r.elements.get('h343systemicView').onclick();assert.equal(r.isHost(),false);
+});
+test('the apical export keeps bloodstream and organ response separate and identifies the current build',()=>{
+ const r=active(),s=r.state();s.level=5;s.necrosis=.9;for(let i=0;i<12;i++){s.time+=.5;r.updatePeriapical(.5)}
+ const rows=r.endingCSV().split('\r\n');assert.ok(rows.length>1);assert.ok(rows[0].includes('bacteremia_relative'));assert.ok(rows[0].includes('organ_dysfunction_relative'));
+ for(const row of rows)assert.equal(row.split(',').length,13);assert.ok(rows[1].startsWith('0.3.5.0,'));assert.ok(!r.endingCSV().includes('NaN'));
+});
 
 test('dense mixed-species labels stay inside narrow and wide viewports without duplicates or overlap',()=>{
  const r=active();
