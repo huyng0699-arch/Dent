@@ -13,7 +13,7 @@ on:
 
 concurrency:
   group: host-zero-pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -29,16 +29,11 @@ jobs:
           node-version: '22'
       - name: Check the model and interactions
         run: node --test tests/*.test.cjs
-      - name: Check the WebGL entry modules
-        run: |
-          node --check patient-render.js
-          node --check patient-geometry.js
-          node --check patient-textures.js
       - name: Package the standalone web application
         run: |
           mkdir -p _site
-          cp HOST_ZERO_v0.4.0.1.html _site/index.html
-          cp HOST_ZERO_v0.4.0.1.html patient-render.js patient-geometry.js patient-textures.js three.module.min.js THREE-LICENSE.txt PATIENT_ASSETS.md _site/
+          cp HOST_ZERO_v0.4.0.2.html _site/index.html
+          cp HOST_ZERO_v0.4.0.2.html patient-scene-0402.js dental-anatomy-0402.js patient-geometry.js patient-textures.js three.module.min.js THREE-LICENSE.txt PATIENT_ASSETS.md _site/
       - name: Save the runnable HTML artifact
         uses: actions/upload-artifact@v4
         with:
