@@ -6,6 +6,8 @@ Lát cắt giúp người sử dụng liên hệ một thao tác với thay đ�
 
 ## Hiệu chỉnh hiện hành trong 0.3.5.0
 
+Hiệu chỉnh ngày 05/12/2026 tách rõ hình màng thụ đắc, vi khuẩn tiên phong và ma trận ngoại bào; tăng khả năng nhìn thấy nền bám mỏng sau một lượt chải nhưng vẫn cho phép nhiều lượt làm sạch tiếp. Điểm bám collagen nướu theo xê măng nằm về phía chóp của biểu mô nối. Diễn tiến sau áp xe có hình lan mô mềm, vận chuyển vi khuẩn trong mạch và ba trạng thái riêng cho vi khuẩn huyết, đáp ứng toàn thân và suy chức năng cơ quan. Các nhánh còn phụ thuộc nguồn nhiễm và đáp ứng vật chủ. Mô hình không dùng một ngưỡng vi khuẩn trong máu để chẩn đoán sepsis. Chi tiết giả định, kiểm tra và nguồn bổ sung nằm trong [ghi chú 0.3.5.0](refinement-v0.3.5.0.md).
+
 Diễn tiến quanh chóp không tự mở bảng kết quả hay buộc bắt đầu lại. Các trạng thái bệnh là các nhánh có điều kiện. Đồng thời, mất men–ngà tiếp tục nếu môi trường sâu răng còn hoạt động; thân răng mất nâng đỡ có thể sụp vỡ. Phần mất mô cứng là trạng thái không đảo ngược bằng tái khoáng hoặc giảm nhiễm khuẩn đơn thuần. Cơ sở: [NIDCR về tiến trình sâu răng](https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process).
 
 Sâu chân răng trong bản này cần tụt nướu làm lộ bề mặt cùng hoạt tính sinh acid. Tiêu chân quanh chóp được xét riêng khi viêm kéo dài và nguồn hoạt động; không gán bắt buộc cho mọi áp xe. Nghiên cứu [Vier & Figueiredo (2004), DOI 10.1111/j.1365-2591.2004.00830.x](https://doi.org/10.1111/j.1365-2591.2004.00830.x) là cơ sở cho khả năng tiêu chân đi kèm tổn thương quanh chóp, không cung cấp xác suất hoặc tốc độ mô phỏng. Hệ số và mặt cắt sụp thân/tiêu chân chỉ là lựa chọn triển khai định tính, chưa mô hình hóa cơ học gãy răng.
