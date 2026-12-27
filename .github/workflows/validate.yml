@@ -32,12 +32,13 @@ jobs:
       - name: Package the standalone web application
         run: |
           mkdir -p _site
-          cp HOST_ZERO_v0.3.5.0.html _site/index.html
+          cp HOST_ZERO_v0.4.0.1.html _site/index.html
+          cp HOST_ZERO_v0.4.0.1.html patient-render.js patient-geometry.js patient-textures.js three.module.min.js THREE-LICENSE.txt PATIENT_ASSETS.md _site/
       - name: Save the runnable HTML artifact
         uses: actions/upload-artifact@v4
         with:
           name: oral-simulation
-          path: _site/index.html
+          path: _site
           if-no-files-found: error
       - name: Prepare the GitHub Pages artifact
         if: github.event_name == 'push' || inputs.publish

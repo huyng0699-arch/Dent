@@ -11,7 +11,7 @@ const repositoryRoot = path.resolve(appRoot, "..");
 
 test("Devvit generator follows the release selected by the Pages index", async () => {
   const { sourcePath } = await resolveCurrentRelease(repositoryRoot);
-  assert.equal(path.basename(sourcePath), "HOST_ZERO_v0.3.5.0.html");
+  assert.equal(path.basename(sourcePath), "HOST_ZERO_v0.4.0.1.html");
 });
 
 test("generated expanded entry preserves the current game while externalizing CSS and JavaScript", async () => {
@@ -41,6 +41,8 @@ test("generated expanded entry preserves the current game while externalizing CS
     assert.doesNotMatch(generatedHtml, /<body\b[^>]*\sstyle=/i);
     assert.doesNotMatch(generatedHtml, /<(?:script|link|img|iframe)\b[^>]*(?:src|href)=["']https?:/i);
     assert.doesNotMatch(generatedScript, /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b/);
+    assert.match(generatedHtml, /<script type="module" src="\.\/patient-render\.js"><\/script>/);
+    for (const f of ["patient-render.js", "patient-geometry.js", "patient-textures.js", "three.module.min.js"]) assert.ok((await readFile(path.join(outputDirectory, f), "utf8")).length > 0);
     assert.match(generatedScript, /AudioContext/);
     assert.match(generatedScript, /getContext\(['"]2d['"]\)/);
     assert.match(generatedScript, /document\.addEventListener\(['"]visibilitychange['"]/);

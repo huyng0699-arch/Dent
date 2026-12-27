@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, copyFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -31,7 +31,7 @@ export async function prepareGame({
   const { sourcePath } = await resolveCurrentRelease(repositoryRoot);
   const html = await readFile(sourcePath, "utf8");
   const styleBlocks = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)];
-  const scriptBlocks = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+  const scriptBlocks = [...html.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)];
 
   if (styleBlocks.length !== 1 || scriptBlocks.length !== 1) {
     throw new Error(
@@ -71,6 +71,12 @@ export async function prepareGame({
   const gameHtmlPath = resolve(clientDirectory, "game.html");
   const cssPath = resolve(clientDirectory, "game-core.css");
   const javascriptPath = resolve(clientDirectory, "game-core.js");
+
+  // The current release uses local WebGL modules; keep the same files available in Devvit.
+  const graphics = ["patient-render.js", "patient-geometry.js", "patient-textures.js", "three.module.min.js"];
+  if (html.includes('src="./patient-render.js"')) {
+    await Promise.all(graphics.map(name => copyFile(resolve(repositoryRoot, name), resolve(clientDirectory, name))));
+  }
 
   await Promise.all([
     writeFile(gameHtmlPath, gameHtml, "utf8"),
