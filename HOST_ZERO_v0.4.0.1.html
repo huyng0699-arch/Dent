@@ -2101,7 +2101,28 @@ requestAnimationFrame(loop)
 })();
 </script>
 </div>
-</body></html>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const svg=document.getElementById('h343openingScene'), intro=document.getElementById('h343intro');
+try {
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0';intro.insertBefore(renderer.domElement,svg);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,12);
+scene.add(new THREE.HemisphereLight(0xfff4e8,0x9a8490,2.1));const key=new THREE.DirectionalLight(0xffeee0,3);key.position.set(-4,6,8);scene.add(key);
+const head=new THREE.Group();scene.add(head);
+const mat=(color,roughness=.65)=>new THREE.MeshStandardMaterial({color,roughness});
+const skin=mat(0xe9b89a),hair=mat(0x292126),white=mat(0xfff8ed,.3),iris=mat(0x503522,.3),black=mat(0x21191b),lip=mat(0xb96968),shirt=mat(0x83aeb9);
+function ell(parent,m,x,y,z,a,b,c){const o=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),m);o.position.set(x,y,z);o.scale.set(a,b,c);parent.add(o);return o;}
+ell(head,skin,0,.65,0,1.22,1.48,1.02);ell(head,skin,0,-.13,.19,1.02,.85,.86);
+ell(head,skin,-1.19,.48,0,.23,.38,.25);ell(head,skin,1.19,.48,0,.23,.38,.25);
+ell(head,skin,0,-1.05,-.1,.45,.62,.46);ell(head,shirt,0,-2.05,-.15,1.65,1.15,.72);
+ell(head,hair,0,1.45,-.17,1.29,.85,1.03);for(let i=0;i<9;i++){const x=(i-4)*.24;const h=ell(head,hair,x,1.54-.22*Math.abs(x),.58,.31,.55,.45);h.rotation.z=-.45+x*.25;}
+for(const sign of [-1,1]){const x=sign*.46;ell(head,white,x,.72,.88,.28,.16,.13);ell(head,iris,x,.72,1.005,.115,.125,.045);ell(head,black,x,.72,1.043,.055,.075,.025);ell(head,white,x-.025,.76,1.066,.026,.026,.012);const brow=ell(head,hair,x,.99,.84,.29,.055,.075);brow.rotation.z=sign*.12;}
+ell(head,skin,0,.36,1.01,.19,.26,.25);ell(head,skin,0,.24,1.12,.22,.12,.16);
+const mouth=ell(head,black,0,-.28,.98,.43,.13,.12);const upper=ell(head,lip,0,-.17,1.015,.44,.075,.1);const lower=ell(head,lip,0,-.39,1.015,.42,.08,.1);
+for(let i=0;i<6;i++)ell(head,white,(i-2.5)*.105,-.23,1.09,.053,.055,.035);
+function frame(){if(!intro.isConnected)return;const w=intro.clientWidth,h=intro.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const journey=intro.dataset.phase==='journey';renderer.domElement.style.display=journey?'none':'block';svg.style.visibility=journey?'visible':'hidden';if(!journey)renderer.render(scene,camera);}requestAnimationFrame(frame);}frame();
+}catch(e){console.warn('3D patient fallback',e);}
+</script></body></html>
 
 
 
