@@ -32,8 +32,9 @@ jobs:
       - name: Package the standalone web application
         run: |
           mkdir -p _site
-          cp HOST_ZERO_v0.4.0.3.html _site/index.html
-          cp HOST_ZERO_v0.4.0.3.html patient-scene-0403.js clinic-0403.js sim-3d-0403.js classical-0403.js dental-anatomy-0402.js patient-geometry.js patient-textures.js three.module.min.js THREE-LICENSE.txt PATIENT_ASSETS.md _site/
+          cp HOST_ZERO_v0.4.0.4.html _site/index.html
+          cp HOST_ZERO_v0.4.0.4.html patient-scene-0404.js clinic-0403.js sim-3d-0404.js dental-anatomy-0402.js patient-geometry.js patient-textures.js three.module.min.js THREE-LICENSE.txt PATIENT_ASSETS.md _site/
+          cp -r music _site/
       - name: Save the runnable HTML artifact
         uses: actions/upload-artifact@v4
         with:

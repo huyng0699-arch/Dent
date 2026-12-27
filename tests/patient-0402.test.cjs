@@ -31,7 +31,7 @@ test('one child mixed dentition has unique FDI crowns and an articulated R46 cam
 });
 test('Pages publishes only the current release and all required local modules',()=>{
  const ci=read('.github/workflows/validate.yml');
- assert.match(ci,/cp HOST_ZERO_v0\.4\.0\.3\.html _site\/index\.html/);
- assert.match(ci,/patient-scene-0403\.js clinic-0403\.js sim-3d-0403\.js classical-0403\.js dental-anatomy-0402\.js/);
+ assert.match(ci,/cp HOST_ZERO_v0\.4\.0\.4\.html _site\/index\.html/);
+ assert.match(ci,/patient-scene-0404\.js clinic-0403\.js sim-3d-0404\.js dental-anatomy-0402\.js/);
  assert.doesNotMatch(ci,/0\.4\.0\.1|patient-render\.js/);
 });

@@ -1,4 +1,4 @@
-import { readFile, writeFile, copyFile } from "node:fs/promises";
+import { readFile, writeFile, copyFile, cp } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -73,8 +73,9 @@ export async function prepareGame({
   const javascriptPath = resolve(clientDirectory, "game-core.js");
 
   // The current release uses local WebGL modules; keep the same files available in Devvit.
-  const graphics = ["patient-scene-0403.js", "clinic-0403.js", "sim-3d-0403.js", "classical-0403.js", "dental-anatomy-0402.js", "patient-geometry.js", "patient-textures.js", "three.module.min.js"];
-  if (html.includes('src="./patient-scene-0403.js"')) {
+  const graphics = ["patient-scene-0404.js", "clinic-0403.js", "sim-3d-0404.js", "dental-anatomy-0402.js", "patient-geometry.js", "patient-textures.js", "three.module.min.js"];
+  if (html.includes('src="./patient-scene-0404.js"')) {
+    await cp(resolve(repositoryRoot, "music"), resolve(clientDirectory, "music"), { recursive: true });
     await Promise.all(graphics.map(name => copyFile(resolve(repositoryRoot, name), resolve(clientDirectory, name))));
   }
 

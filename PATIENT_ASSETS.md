@@ -17,3 +17,6 @@ The original HOST ZERO simulator and its scientific model remain unchanged. The 
   - Mozart, Rondo alla Turca, K.331: Mozart's Werke, Serie XX, Breitkopf & Härtel, 1878, p.126. https://imslp.org/wiki/Piano_Sonata_No.11_in_A_major,_K.331/300i_(Mozart,_Wolfgang_Amadeus)
   - Bach, Prelude BWV 846: Franz Kroll, Bach-Gesellschaft Ausgabe, Band 14, 1866, pp.1–5. https://imslp.org/wiki/Prelude_and_Fugue_in_C_major,_BWV_846_(Bach,_Johann_Sebastian)
   - These are short game-loop arrangements, not claims of complete performances or identical editions. No protected recording is used.
+
+## v0.4.0.4
+Local CC0 recordings replace the synthesized background music. See [music/LICENSES.md](music/LICENSES.md). Cutaway and patient rendering use new lightweight cached passes; the educational biological model remains illustrative, not a clinical prediction.
