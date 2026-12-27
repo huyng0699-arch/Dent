@@ -73,8 +73,8 @@ export async function prepareGame({
   const javascriptPath = resolve(clientDirectory, "game-core.js");
 
   // The current release uses local WebGL modules; keep the same files available in Devvit.
-  const graphics = ["patient-scene-0402.js", "dental-anatomy-0402.js", "patient-geometry.js", "patient-textures.js", "three.module.min.js"];
-  if (html.includes('src="./patient-scene-0402.js"')) {
+  const graphics = ["patient-scene-0403.js", "clinic-0403.js", "sim-3d-0403.js", "classical-0403.js", "dental-anatomy-0402.js", "patient-geometry.js", "patient-textures.js", "three.module.min.js"];
+  if (html.includes('src="./patient-scene-0403.js"')) {
     await Promise.all(graphics.map(name => copyFile(resolve(repositoryRoot, name), resolve(clientDirectory, name))));
   }
 
