@@ -2,11 +2,18 @@
 
 Interactive Scientific Simulation & Oral Health Education
 
-**Phiên bản hiện hành: [0.3.5.0](HOST_ZERO_v0.3.5.0.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
+**Phiên bản hiện hành: [0.3.5.1](HOST_ZERO_v0.3.5.1.html)** · [Chạy website](https://huyng0699-arch.github.io/Dent/)
 
 ## Phiên bản Reddit Devvit
 
 HOST ZERO có phần tích hợp Reddit riêng tại [reddit-devvit/README.md](reddit-devvit/README.md). Bài đăng dùng preview gọn; **PLAY NOW** mở mô phỏng hiện hành trong Reddit Expanded Mode. Bản game được tạo lúc build từ bản phát hành mà `index.html` đang chọn, không duy trì một bản sao mã game.
+
+## HOST ZERO v0.3.5.1
+
+- Tăng gấp đôi động học hình thành mảng bám trước khi mất khoáng bắt đầu; giữ nguyên hệ số tiến triển tổn thương.
+- Tốc độ mặc định ×1; giữ ×0.5, ×1, ×2, ×3.
+- Tăng âm lượng đầu ra và khôi phục âm thanh sau tương tác; nhạc nền tiếp tục khi mở bảng điều khiển.
+- Bản gốc v0.3.5.0 được lưu tại nhánh `freeze-v0.3.5.0-final`.
 
 ## HOST ZERO v0.3.5.0
 
@@ -41,7 +48,7 @@ Thông báo này áp dụng đối với các thành phần thuộc quyền sở
 
 ## Sử dụng (dành cho người được phép truy cập và sử dụng)
 
-Mở [HOST_ZERO_v0.3.5.0.html](HOST_ZERO_v0.3.5.0.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
+Mở [HOST_ZERO_v0.3.5.1.html](HOST_ZERO_v0.3.5.1.html) bằng trình duyệt. Tệp độc lập chứa mã, hình vector, kiến thức và âm thanh tổng hợp; chạy được khi không có mạng.
 
 Chạm tên vi khuẩn để đọc hồ sơ; biểu tượng sách mở kho tri thức. Khay thao tác chứa các can thiệp. Chải răng chạy một lượt quét bề mặt. Cài đặt có âm lượng, tốc độ và mã khởi tạo để lặp lại cùng lượt.
 
